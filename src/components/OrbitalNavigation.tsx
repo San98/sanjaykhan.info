@@ -16,7 +16,7 @@ const navItems: NavItem[] = [
   { id: 'resume', label: 'Resume', icon: FileText, path: '/resume', angle: 60 },
   { id: 'projects', label: 'Projects', icon: Code, path: '/projects', angle: 120 },
   { id: 'linkedin', label: 'LinkedIn', icon: Linkedin, path: 'https://www.linkedin.com/in/sanjay-khan-a90363104', angle: 180 },
-  { id: 'learn', label: 'Learn with Me', icon: GraduationCap, path: 'https://learn.sanjaykhan.info/', angle: 240 },
+  { id: 'flowforge', label: 'FlowForgeAI - Coming Soon', icon: GraduationCap, path: 'https://learn.sanjaykhan.info/', angle: 240 },
   { id: 'contact', label: 'Contact', icon: Mail, path: '/contact', angle: 300 },
 ];
 
@@ -102,20 +102,24 @@ export const OrbitalNavigation = () => {
               onMouseLeave={() => setHoveredItem(null)}
               onClick={() => handleNavigation(item.path)}
             >
-              <div
+               <div
                 className={`w-full h-full rounded-full border-2 flex items-center justify-center transition-all duration-300 ${
-                  hoveredItem === item.id
-                    ? 'border-accent bg-accent/10 shadow-glow-accent scale-110'
-                    : 'border-primary/50 bg-card hover:border-primary hover:bg-primary/5'
+                  item.id === 'flowforge' 
+                    ? 'border-accent bg-accent/20 shadow-glow-accent animate-pulse' 
+                    : hoveredItem === item.id
+                      ? 'border-accent bg-accent/10 shadow-glow-accent scale-110'
+                      : 'border-primary/50 bg-card hover:border-primary hover:bg-primary/5'
                 }`}
-              >
-                <item.icon 
-                  size={24} 
-                  className={`transition-all duration-300 ${
-                    hoveredItem === item.id ? 'text-accent scale-110' : 'text-foreground'
-                  }`} 
-                />
-              </div>
+               >
+                 <item.icon 
+                   size={24} 
+                   className={`transition-all duration-300 ${
+                     item.id === 'flowforge'
+                       ? 'text-accent animate-pulse'
+                       : hoveredItem === item.id ? 'text-accent scale-110' : 'text-foreground'
+                   }`} 
+                 />
+               </div>
 
               {/* Label that appears on hover */}
               <div
