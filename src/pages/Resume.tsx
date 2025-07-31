@@ -59,7 +59,7 @@ const Resume = () => {
               <div className="bg-card p-6 rounded-lg border border-border shadow-elegant">
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
                   <div>
-                    <h3 className="text-xl font-semibold text-foreground">Assistant Manager - Rating System</h3>
+                    <h3 className="text-xl font-semibold text-foreground">Product Manager - Motor</h3>
                     <p className="text-primary font-medium">Alrajhi Takaful Insurance</p>
                   </div>
                   <div className="flex items-center text-muted-foreground text-sm mt-2 md:mt-0">
