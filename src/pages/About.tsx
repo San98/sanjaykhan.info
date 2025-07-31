@@ -23,7 +23,7 @@ const About = () => {
             <div className="flex-1 text-center lg:text-left">
               <h1 className="text-5xl font-bold mb-4">
                 <span className="bg-gradient-primary bg-clip-text text-transparent">
-                  Technology Leader
+                  Insurance Technology Leader
                 </span>
               </h1>
               <p className="text-xl text-muted-foreground mb-6 max-w-2xl">

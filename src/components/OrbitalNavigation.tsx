@@ -38,24 +38,36 @@ export const OrbitalNavigation = () => {
   const orbitItemSize = 80;
 
   return (
-    <div className="relative w-full h-screen flex items-center justify-center overflow-hidden bg-background">
+    <div className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden bg-background">
+      {/* Main title and subtitle - moved to top */}
+      <div className={`absolute top-16 left-1/2 transform -translate-x-1/2 text-center transition-all duration-1000 z-20 ${
+        isAnimating ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'
+      }`}>
+        <h1 className="text-5xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">
+          Sanjay Khan
+        </h1>
+        <p className="text-xl text-muted-foreground">
+          Insurance Technology Leader
+        </p>
+      </div>
+
       {/* Background orbital rings for visual effect */}
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="absolute w-96 h-96 rounded-full border border-border/20 animate-spin-slow" style={{ animationDuration: '30s' }} />
         <div className="absolute w-[500px] h-[500px] rounded-full border border-border/10 animate-spin-slow" style={{ animationDuration: '45s', animationDirection: 'reverse' }} />
       </div>
 
-      {/* Central profile image */}
-      <div className="relative z-10">
+      {/* Central profile image - properly centered */}
+      <div className="relative z-10 flex items-center justify-center">
         <div 
-          className={`relative w-[${centerSize}px] h-[${centerSize}px] rounded-full overflow-hidden border-4 border-primary shadow-glow-primary transition-all duration-1000 ${
+          className={`relative rounded-full overflow-hidden border-4 border-primary shadow-glow-primary transition-all duration-1000 ${
             isAnimating ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
           }`}
           style={{ width: `${centerSize}px`, height: `${centerSize}px` }}
         >
           <img
             src={profileImage}
-            alt="Professional Profile"
+            alt="Sanjay Khan - Professional Profile"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-primary opacity-10" />
@@ -138,18 +150,6 @@ export const OrbitalNavigation = () => {
           );
         })}
       </svg>
-
-      {/* Main title and subtitle */}
-      <div className={`absolute top-20 left-1/2 transform -translate-x-1/2 text-center transition-all duration-1000 ${
-        isAnimating ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'
-      }`}>
-        <h1 className="text-5xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">
-          Sanjay Khan
-        </h1>
-        <p className="text-xl text-muted-foreground">
-          Technology Leader & AI Consultant
-        </p>
-      </div>
 
       {/* Instruction text */}
       <div className={`absolute bottom-20 left-1/2 transform -translate-x-1/2 text-center transition-all duration-1000 ${
