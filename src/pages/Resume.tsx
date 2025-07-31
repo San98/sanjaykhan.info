@@ -1,5 +1,5 @@
 import Navigation from '@/components/Navigation';
-import { Download, Calendar, MapPin } from 'lucide-react';
+import { Download, Calendar, MapPin, Mail, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const Resume = () => {
@@ -11,87 +11,114 @@ const Resume = () => {
         <div className="max-w-4xl mx-auto px-6">
           {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-              Professional Resume
+            <h1 className="text-4xl font-bold mb-2 bg-gradient-primary bg-clip-text text-transparent">
+              Sanjay Khan
             </h1>
-            <p className="text-muted-foreground mb-6">
-              A comprehensive overview of my professional experience and achievements
+            <p className="text-xl text-muted-foreground mb-4">
+              Product Manager / Insurance Technology Consultant
             </p>
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-6 text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <Mail className="w-4 h-4" />
+                <span>snj.khan@gmail.com</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Phone className="w-4 h-4" />
+                <span>0532759478</span>
+              </div>
+            </div>
             <Button className="bg-gradient-primary hover:opacity-90">
               <Download className="w-4 h-4 mr-2" />
               Download PDF
             </Button>
           </div>
 
+          {/* Summary Section */}
+          <section className="mb-12">
+            <h2 className="text-3xl font-bold mb-6 text-foreground">Professional Summary</h2>
+            <div className="bg-card p-6 rounded-lg border border-border shadow-elegant">
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Accomplished Insurance Product Manager with over 10 years of experience in the General Insurance domain, with deep specialization in Motor Insurance and exposure to multiple lines of business including Health, Travel, Cyber, and Medical Malpractice. Extensive expertise in product lifecycle management, business process modeling, digital transformation, and system integration across complex insurance ecosystems.
+              </p>
+              <ul className="text-muted-foreground space-y-2 list-disc pl-6">
+                <li>Strong domain expertise in pricing, underwriting, claims, fraud detection, and reinsurance systems, with a proven ability to align product features and technical implementations to business goals, regulatory requirements, and customer needs.</li>
+                <li>Successfully managed end-to-end integration of rating and underwriting systems with diverse sales and service channels including web, agent portals, customer portals, aggregators, leasing, bancassurance, affinity programs, and government platforms.</li>
+                <li>Hands-on experience in conceptualizing, modeling, and launching insurance products using low-code/no-code platforms, enabling rapid deployment and iteration in fast-paced markets.</li>
+                <li>Demonstrated collaboration with underwriting, pricing, actuarial, and compliance teams to build innovative, scalable, and regulation-compliant insurance offerings.</li>
+                <li>Worked on optimizing operational processes using AI and generative AI, including use cases like intelligent document processing, customer interaction automation, and insights-driven decision-making to improve efficiency and service delivery.</li>
+              </ul>
+            </div>
+          </section>
+
           {/* Experience Section */}
           <section className="mb-12">
             <h2 className="text-3xl font-bold mb-8 text-foreground">Professional Experience</h2>
             
             <div className="space-y-8">
-              {/* Job 1 */}
+              {/* Current Role */}
               <div className="bg-card p-6 rounded-lg border border-border shadow-elegant">
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
                   <div>
-                    <h3 className="text-xl font-semibold text-foreground">Senior Technology Leader</h3>
-                    <p className="text-primary font-medium">Tech Innovation Corp</p>
+                    <h3 className="text-xl font-semibold text-foreground">Assistant Manager - Rating System</h3>
+                    <p className="text-primary font-medium">Alrajhi Takaful Insurance</p>
                   </div>
                   <div className="flex items-center text-muted-foreground text-sm mt-2 md:mt-0">
                     <Calendar className="w-4 h-4 mr-1" />
-                    <span className="mr-4">2022 - Present</span>
+                    <span className="mr-4">Feb 2021 - Present</span>
                     <MapPin className="w-4 h-4 mr-1" />
-                    <span>San Francisco, CA</span>
+                    <span>Riyadh, Saudi Arabia</span>
                   </div>
                 </div>
                 <ul className="text-muted-foreground space-y-2">
-                  <li>• Led cross-functional teams to deliver enterprise AI solutions, resulting in 40% efficiency gains</li>
-                  <li>• Architected and implemented machine learning pipelines serving 1M+ daily active users</li>
-                  <li>• Established technical vision and roadmap for AI product suite, securing $10M in new revenue</li>
-                  <li>• Mentored 15+ engineers and data scientists, with 90% promotion rate within 2 years</li>
+                  <li>• Successfully managed insurance products end-to-end as a Product Manager, from ideation to launch and continuous improvement—focusing on optimizing sales journeys, claims processes, and digital channel performance to drive product adoption and customer satisfaction.</li>
+                  <li>• Led the successful replacement of a legacy claims fraud detection system (FRISS) with an advanced AI-driven platform, resulting in a 45% reduction in false positives.</li>
+                  <li>• Led the Enterprise Master Data Management (MDM) project, building a company-wide MDM platform to ensure unified, accurate, and consistent data across multiple insurance lines and operational systems.</li>
+                  <li>• Managed the migration of the legacy core insurance system to a new, cutting-edge Policy Administration System for Motor Insurance, involved throughout the project lifecycle—from Proof of Concept (POC) through to live deployment.</li>
+                  <li>• Collaborated closely with Heads of Underwriting across various lines of business (Motor, Health, Travel, Cyber, Medical Malpractice) to conceptualize, model, and design new insurance products, ensuring alignment with business goals and regulatory requirements.</li>
+                  <li>• Led end-to-end integration of rating and pricing systems (iFoundry, FICO Blaze) with multiple digital and offline distribution channels, including web sales, agent portals, aggregators, bancassurance, leasing partners, and government platforms.</li>
                 </ul>
               </div>
 
-              {/* Job 2 */}
+              {/* Previous Role */}
               <div className="bg-card p-6 rounded-lg border border-border shadow-elegant">
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
                   <div>
-                    <h3 className="text-xl font-semibold text-foreground">Principal Software Engineer</h3>
-                    <p className="text-primary font-medium">Digital Solutions Inc</p>
+                    <h3 className="text-xl font-semibold text-foreground">Business Analyst</h3>
+                    <p className="text-primary font-medium">ValueMomentum Software Services Pvt Ltd</p>
                   </div>
                   <div className="flex items-center text-muted-foreground text-sm mt-2 md:mt-0">
                     <Calendar className="w-4 h-4 mr-1" />
-                    <span className="mr-4">2019 - 2022</span>
+                    <span className="mr-4">Dec 2016 - May 2021</span>
                     <MapPin className="w-4 h-4 mr-1" />
-                    <span>Seattle, WA</span>
+                    <span>Hyderabad, India</span>
                   </div>
                 </div>
-                <ul className="text-muted-foreground space-y-2">
-                  <li>• Designed and built scalable microservices architecture handling 100M+ requests daily</li>
-                  <li>• Led technical due diligence for 3 strategic acquisitions totaling $50M</li>
-                  <li>• Implemented DevOps practices reducing deployment time by 80% and improving reliability</li>
-                  <li>• Collaborated with product teams to define technical requirements for new market initiatives</li>
-                </ul>
-              </div>
-
-              {/* Job 3 */}
-              <div className="bg-card p-6 rounded-lg border border-border shadow-elegant">
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                <div className="space-y-4">
                   <div>
-                    <h3 className="text-xl font-semibold text-foreground">Lead Developer</h3>
-                    <p className="text-primary font-medium">Startup Ventures LLC</p>
+                    <h4 className="text-lg font-medium text-foreground mb-2">Client: Reliance General Insurance, Mumbai</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      Modeling business requirements in IFoundry Rating Engine for all RGI web applications to call core premium calculation logic. RGI has 24 Line of Business maintained by iFoundry, including Motor, Health and Marine insurance.
+                    </p>
+                    <ul className="text-muted-foreground space-y-2">
+                      <li>• Requirement organization and management through continuous planning and monitoring</li>
+                      <li>• Modeling general insurance products using in-house tool (iFoundry) to match business requirements</li>
+                      <li>• Translating and simplifying client business requirements for technical teams</li>
+                      <li>• Participated in user acceptance testing and new system functionality testing</li>
+                    </ul>
                   </div>
-                  <div className="flex items-center text-muted-foreground text-sm mt-2 md:mt-0">
-                    <Calendar className="w-4 h-4 mr-1" />
-                    <span className="mr-4">2016 - 2019</span>
-                    <MapPin className="w-4 h-4 mr-1" />
-                    <span>Austin, TX</span>
+                  <div>
+                    <h4 className="text-lg font-medium text-foreground mb-2">Client: ICICI Lombard, Mumbai</h4>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      General Insurance project with 7 Line of Business (LOB) and 40 Products including Health, Engineering, Fire, Marine, Motor, Travel and Miscellaneous. Maintenance and Production support for Quote Management System (QMS), Path Finder Policy Administrative System, and Blaze rule validation tool.
+                    </p>
+                    <ul className="text-muted-foreground space-y-2">
+                      <li>• Requirement gathering and preparation of UD, BRS and BRD documents</li>
+                      <li>• Converting business requirements to functional requirements</li>
+                      <li>• Liaised with technical team to enable design and development phase</li>
+                      <li>• Validated test cases and assigned to QA team with functional testing</li>
+                    </ul>
                   </div>
                 </div>
-                <ul className="text-muted-foreground space-y-2">
-                  <li>• Built MVP products from concept to launch for 3 successful startups</li>
-                  <li>• Developed full-stack applications using modern frameworks and cloud technologies</li>
-                  <li>• Established development processes and CI/CD pipelines for early-stage companies</li>
-                  <li>• Worked directly with founders to translate business vision into technical solutions</li>
-                </ul>
               </div>
             </div>
           </section>
@@ -102,9 +129,9 @@ const Resume = () => {
             
             <div className="grid md:grid-cols-2 gap-8">
               <div>
-                <h3 className="text-xl font-semibold mb-4 text-foreground">Programming & Frameworks</h3>
-                <div className="flex flex-wrap gap-2">
-                  {['Python', 'TypeScript', 'React', 'Node.js', 'TensorFlow', 'PyTorch', 'Docker', 'Kubernetes'].map((skill) => (
+                <h3 className="text-xl font-semibold mb-4 text-foreground">Microsoft Technologies</h3>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {['Microsoft Project', 'Word', 'Visio', 'PowerPoint', 'SQL'].map((skill) => (
                     <span key={skill} className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">
                       {skill}
                     </span>
@@ -113,10 +140,43 @@ const Resume = () => {
               </div>
               
               <div>
-                <h3 className="text-xl font-semibold mb-4 text-foreground">Cloud & Infrastructure</h3>
-                <div className="flex flex-wrap gap-2">
-                  {['AWS', 'Azure', 'GCP', 'Terraform', 'Jenkins', 'MongoDB', 'PostgreSQL', 'Redis'].map((skill) => (
+                <h3 className="text-xl font-semibold mb-4 text-foreground">Project Management Tools</h3>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {['BugZilla', 'Jira', 'RMA', 'HP ALM/Quality Center'].map((skill) => (
                     <span key={skill} className="px-3 py-1 bg-accent/10 text-accent rounded-full text-sm">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-4 text-foreground">PAS & Enterprise Systems</h3>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {['DuckCreek', 'GuideWire', 'iFoundry', 'EMBLEM', 'RADAR'].map((skill) => (
+                    <span key={skill} className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-semibold mb-4 text-foreground">Data Analytics & Reporting</h3>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {['QlikView', 'Tableau', 'Alteryx', 'Power BI'].map((skill) => (
+                    <span key={skill} className="px-3 py-1 bg-accent/10 text-accent rounded-full text-sm">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="md:col-span-2">
+                <h3 className="text-xl font-semibold mb-4 text-foreground">Rating Engines & Design Tools</h3>
+                <div className="flex flex-wrap gap-2">
+                  {['iFoundry', 'FICO Blaze', 'Balsamiq', 'Mockingbot', 'StarUML'].map((skill) => (
+                    <span key={skill} className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">
                       {skill}
                     </span>
                   ))}
@@ -132,13 +192,12 @@ const Resume = () => {
             <div className="bg-card p-6 rounded-lg border border-border shadow-elegant">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between">
                 <div>
-                  <h3 className="text-xl font-semibold text-foreground">Master of Science in Computer Science</h3>
-                  <p className="text-primary font-medium">Stanford University</p>
-                  <p className="text-muted-foreground">Specialization: Artificial Intelligence</p>
+                  <h3 className="text-xl font-semibold text-foreground">Bachelor of Technology in Civil Engineering</h3>
+                  <p className="text-primary font-medium">IIIT-Nuzvid, RGUKT</p>
                 </div>
                 <div className="flex items-center text-muted-foreground text-sm mt-2 md:mt-0">
                   <Calendar className="w-4 h-4 mr-1" />
-                  <span>2014 - 2016</span>
+                  <span>2014</span>
                 </div>
               </div>
             </div>
@@ -150,14 +209,16 @@ const Resume = () => {
             
             <div className="grid md:grid-cols-2 gap-4">
               {[
-                'AWS Solutions Architect - Professional',
-                'Google Cloud Professional ML Engineer',
-                'Microsoft Azure AI Engineer',
-                'Certified Kubernetes Administrator (CKA)'
+                { name: '(IF3) Insurance underwriting process', org: 'CII' },
+                { name: '(W01) Award in General Insurance (English)', org: 'CII' },
+                { name: 'Insurance Foundations Professional Exam', org: 'Financial Academy, KSA' }
               ].map((cert, index) => (
-                <div key={index} className="flex items-center space-x-3 p-4 bg-card rounded-lg border border-border">
-                  <div className="w-3 h-3 bg-gradient-primary rounded-full"></div>
-                  <span className="text-foreground">{cert}</span>
+                <div key={index} className="flex items-center justify-between p-4 bg-card rounded-lg border border-border">
+                  <div>
+                    <div className="w-3 h-3 bg-gradient-primary rounded-full mb-2"></div>
+                    <span className="text-foreground font-medium">{cert.name}</span>
+                    <p className="text-muted-foreground text-sm">{cert.org}</p>
+                  </div>
                 </div>
               ))}
             </div>
