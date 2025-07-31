@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User, FileText, Code, BookOpen, Mail, GraduationCap, type LucideIcon } from 'lucide-react';
+import { User, FileText, Code, Mail, GraduationCap, Linkedin, type LucideIcon } from 'lucide-react';
 import profileImage from '/lovable-uploads/0a88c07a-ad14-4d27-afdc-c3da2c9b1b30.png';
 
 interface NavItem {
@@ -15,7 +15,7 @@ const navItems: NavItem[] = [
   { id: 'about', label: 'About', icon: User, path: '/about', angle: 0 },
   { id: 'resume', label: 'Resume', icon: FileText, path: '/resume', angle: 60 },
   { id: 'projects', label: 'Projects', icon: Code, path: '/projects', angle: 120 },
-  { id: 'blog', label: 'Blog', icon: BookOpen, path: '/blog', angle: 180 },
+  { id: 'linkedin', label: 'LinkedIn', icon: Linkedin, path: 'https://www.linkedin.com/in/sanjay-khan-a90363104', angle: 180 },
   { id: 'learn', label: 'Learn with Me', icon: GraduationCap, path: 'https://learn.sanjaykhan.info/', angle: 240 },
   { id: 'contact', label: 'Contact', icon: Mail, path: '/contact', angle: 300 },
 ];
