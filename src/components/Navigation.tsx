@@ -21,7 +21,7 @@ const Navigation = () => {
             to="/" 
             className="text-xl font-bold bg-gradient-primary bg-clip-text text-transparent"
           >
-            Your Name
+            Sanjay Khan
           </Link>
           
           <div className="flex items-center space-x-8">

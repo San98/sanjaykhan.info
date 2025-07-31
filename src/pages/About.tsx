@@ -1,7 +1,7 @@
 import Navigation from '@/components/Navigation';
 import { ArrowRight, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import profileImage from '@/assets/profile-headshot.jpg';
+const profileImage = '/lovable-uploads/0a88c07a-ad14-4d27-afdc-c3da2c9b1b30.png';
 
 const About = () => {
   return (

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { User, FileText, Code, BookOpen, Mail, type LucideIcon } from 'lucide-react';
-import profileImage from '@/assets/profile-headshot.jpg';
+import profileImage from '/lovable-uploads/0a88c07a-ad14-4d27-afdc-c3da2c9b1b30.png';
 
 interface NavItem {
   id: string;
@@ -144,7 +144,7 @@ export const OrbitalNavigation = () => {
         isAnimating ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'
       }`}>
         <h1 className="text-5xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">
-          Your Name
+          Sanjay Khan
         </h1>
         <p className="text-xl text-muted-foreground">
           Technology Leader & AI Consultant

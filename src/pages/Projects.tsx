@@ -9,7 +9,7 @@ const Projects = () => {
       id: 1,
       title: 'AI-Powered Analytics Platform',
       description: 'Enterprise-grade analytics platform leveraging machine learning to provide predictive insights for business operations.',
-      image: '/api/placeholder/400/250',
+      image: 'https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
       technologies: ['Python', 'TensorFlow', 'React', 'AWS', 'PostgreSQL'],
       category: 'Machine Learning',
       year: '2024',
@@ -21,7 +21,7 @@ const Projects = () => {
       id: 2,
       title: 'Microservices Architecture Framework',
       description: 'Scalable microservices framework with built-in monitoring, logging, and automated deployment capabilities.',
-      image: '/api/placeholder/400/250',
+      image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
       technologies: ['Node.js', 'Docker', 'Kubernetes', 'MongoDB', 'Redis'],
       category: 'Infrastructure',
       year: '2023',
@@ -33,7 +33,7 @@ const Projects = () => {
       id: 3,
       title: 'Real-time Collaboration Tool',
       description: 'Web-based collaborative platform enabling real-time document editing and team communication.',
-      image: '/api/placeholder/400/250',
+      image: 'https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
       technologies: ['TypeScript', 'Socket.io', 'React', 'Express', 'WebRTC'],
       category: 'Web Application',
       year: '2023',
@@ -45,7 +45,7 @@ const Projects = () => {
       id: 4,
       title: 'Blockchain Supply Chain Tracker',
       description: 'Decentralized application for tracking products through supply chain using blockchain technology.',
-      image: '/api/placeholder/400/250',
+      image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
       technologies: ['Solidity', 'Web3.js', 'React', 'IPFS', 'Ethereum'],
       category: 'Blockchain',
       year: '2022',
@@ -57,7 +57,7 @@ const Projects = () => {
       id: 5,
       title: 'Computer Vision Quality Control',
       description: 'AI-powered quality control system using computer vision to detect defects in manufacturing processes.',
-      image: '/api/placeholder/400/250',
+      image: 'https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
       technologies: ['Python', 'OpenCV', 'PyTorch', 'FastAPI', 'Docker'],
       category: 'Computer Vision',
       year: '2022',
@@ -69,7 +69,7 @@ const Projects = () => {
       id: 6,
       title: 'Natural Language Processing API',
       description: 'RESTful API providing sentiment analysis, entity recognition, and text summarization capabilities.',
-      image: '/api/placeholder/400/250',
+      image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
       technologies: ['Python', 'spaCy', 'BERT', 'FastAPI', 'Redis'],
       category: 'NLP',
       year: '2021',
@@ -116,9 +116,11 @@ const Projects = () => {
             {projects.map((project) => (
               <Card key={project.id} className="bg-card border-border hover:border-primary/50 transition-all duration-300 group">
                 <div className="relative overflow-hidden rounded-t-lg">
-                  <div className="w-full h-48 bg-gradient-subtle flex items-center justify-center">
-                    <span className="text-4xl opacity-20">🔧</span>
-                  </div>
+                  <img 
+                    src={project.image} 
+                    alt={project.title}
+                    className="w-full h-48 object-cover"
+                  />
                   <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
                   <div className="absolute top-4 left-4">
                     <span className="px-2 py-1 bg-primary/10 text-primary text-xs rounded-full">
