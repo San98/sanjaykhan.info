@@ -3,6 +3,9 @@ import { Download, Calendar, MapPin, Mail, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const Resume = () => {
+  const handleDownloadPDF = () => {
+    window.print();
+  };
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
@@ -27,7 +30,7 @@ const Resume = () => {
                 <span>0532759478</span>
               </div>
             </div>
-            <Button className="bg-gradient-primary hover:opacity-90">
+            <Button className="bg-gradient-primary hover:opacity-90" onClick={handleDownloadPDF}>
               <Download className="w-4 h-4 mr-2" />
               Download PDF
             </Button>
