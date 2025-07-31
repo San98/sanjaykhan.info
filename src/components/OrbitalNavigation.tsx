@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User, FileText, Code, Mail, GraduationCap, Linkedin, type LucideIcon } from 'lucide-react';
+import { User, FileText, Code, Mail, Linkedin, Zap, type LucideIcon } from 'lucide-react';
 import profileImage from '/lovable-uploads/0a88c07a-ad14-4d27-afdc-c3da2c9b1b30.png';
 
 interface NavItem {
@@ -16,7 +16,7 @@ const navItems: NavItem[] = [
   { id: 'resume', label: 'Resume', icon: FileText, path: '/resume', angle: 60 },
   { id: 'projects', label: 'Projects', icon: Code, path: '/projects', angle: 120 },
   { id: 'linkedin', label: 'LinkedIn', icon: Linkedin, path: 'https://www.linkedin.com/in/sanjay-khan-a90363104', angle: 180 },
-  { id: 'flowforge', label: 'FlowForgeAI - Coming Soon', icon: GraduationCap, path: 'https://learn.sanjaykhan.info/', angle: 240 },
+  { id: 'flowforge', label: 'FlowForgeAI - Coming Soon', icon: Zap, path: 'https://learn.sanjaykhan.info/', angle: 240 },
   { id: 'contact', label: 'Contact', icon: Mail, path: '/contact', angle: 300 },
 ];
 
@@ -105,7 +105,7 @@ export const OrbitalNavigation = () => {
                <div
                 className={`w-full h-full rounded-full border-2 flex items-center justify-center transition-all duration-300 ${
                   item.id === 'flowforge' 
-                    ? 'border-accent bg-accent/20 shadow-glow-accent animate-pulse' 
+                    ? 'border-accent bg-accent/10 shadow-lg animate-[pulse_3s_ease-in-out_infinite]' 
                     : hoveredItem === item.id
                       ? 'border-accent bg-accent/10 shadow-glow-accent scale-110'
                       : 'border-primary/50 bg-card hover:border-primary hover:bg-primary/5'
@@ -115,7 +115,7 @@ export const OrbitalNavigation = () => {
                    size={24} 
                    className={`transition-all duration-300 ${
                      item.id === 'flowforge'
-                       ? 'text-accent animate-pulse'
+                       ? 'text-accent animate-[pulse_3s_ease-in-out_infinite]'
                        : hoveredItem === item.id ? 'text-accent scale-110' : 'text-foreground'
                    }`} 
                  />
