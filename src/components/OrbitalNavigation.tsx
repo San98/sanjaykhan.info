@@ -39,14 +39,14 @@ export const OrbitalNavigation = () => {
 
   return (
     <div className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden bg-background">
-      {/* Main title and subtitle - moved to top */}
-      <div className={`absolute top-16 left-1/2 transform -translate-x-1/2 text-center transition-all duration-1000 z-20 ${
+      {/* Main title and subtitle - moved higher to prevent overlap */}
+      <div className={`absolute top-8 left-1/2 transform -translate-x-1/2 text-center transition-all duration-1000 z-20 ${
         isAnimating ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'
       }`}>
-        <h1 className="text-5xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">
+        <h1 className="text-4xl md:text-5xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">
           Sanjay Khan
         </h1>
-        <p className="text-xl text-muted-foreground">
+        <p className="text-lg md:text-xl text-muted-foreground">
           Insurance Technology Leader
         </p>
       </div>
