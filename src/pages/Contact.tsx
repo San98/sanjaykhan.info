@@ -38,8 +38,8 @@ const Contact = () => {
               Let's Connect
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Whether you're looking for technical leadership, AI consulting, or just want to discuss 
-              innovative ideas, I'd love to hear from you.
+              Whether you're looking for insurance technology expertise, product management consulting, or want to discuss 
+              innovative solutions in the insurance domain, I'd love to hear from you.
             </p>
           </div>
 
@@ -55,7 +55,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-medium text-foreground">Email</p>
-                    <p className="text-muted-foreground">sanjay.khan@example.com</p>
+                    <p className="text-muted-foreground">snj.khan@gmail.com</p>
                   </div>
                 </div>
                 
@@ -65,7 +65,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-medium text-foreground">Phone</p>
-                    <p className="text-muted-foreground">+1 (555) 123-4567</p>
+                    <p className="text-muted-foreground">0532759478</p>
                   </div>
                 </div>
                 
@@ -75,7 +75,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-medium text-foreground">Location</p>
-                    <p className="text-muted-foreground">San Francisco, CA</p>
+                    <p className="text-muted-foreground">Riyadh, Saudi Arabia</p>
                   </div>
                 </div>
               </div>
@@ -91,7 +91,7 @@ const Contact = () => {
                   </CardHeader>
                   <CardContent>
                     <CardDescription>
-                      Open to discussing senior leadership roles in technology companies.
+                      Open to discussing product management and insurance technology leadership roles.
                     </CardDescription>
                   </CardContent>
                 </Card>
@@ -105,7 +105,7 @@ const Contact = () => {
                   </CardHeader>
                   <CardContent>
                     <CardDescription>
-                      AI strategy consulting and technology training for teams and organizations.
+                      Insurance technology consulting and product management expertise for organizations.
                     </CardDescription>
                   </CardContent>
                 </Card>
