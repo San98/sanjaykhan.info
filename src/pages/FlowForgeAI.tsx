@@ -52,7 +52,7 @@ const FlowForgeAI = () => {
       cvSize: cvForm.cv?.size
     });
 
-    const webhookUrl = 'https://sanjay98sa.app.n8n.cloud/webhook/26941d9a-7f13-4c8d-853c-fffec17fd4be';
+    const webhookUrl = 'https://sanjay98sa.app.n8n.cloud/webhook/4c4cae2f-d6ff-43f2-837e-e3fd30fcf575';
 
     try {
       console.log('Sending request to:', webhookUrl);
