@@ -413,20 +413,20 @@ const FlowForgeAI = () => {
               <div className="w-40 h-40 rounded-full mx-auto mb-4 border-4 border-accent bg-muted/10 flex items-center justify-center">
                 <Users className="w-20 h-20 text-accent" />
               </div>
-              <h4 className="text-2xl font-bold text-foreground">Sanjay Khan</h4>
-              <p className="text-accent font-semibold">Lead AI Instructor</p>
+              <h4 className="text-2xl font-bold text-foreground">Expert Instructors</h4>
+              <p className="text-accent font-semibold">AI & Automation Specialists</p>
               <p className="text-muted-foreground mt-2">
-                Sanjay is an AI and automation expert dedicated to empowering the next wave of builders and innovators. He believes that with the right tools, anyone can learn to harness the power of artificial intelligence.
+                Our team consists of experienced AI and automation experts dedicated to empowering the next wave of builders and innovators. We believe that with the right tools, anyone can learn to harness the power of artificial intelligence.
               </p>
             </div>
             <div className="text-center">
               <div className="w-40 h-40 rounded-full mx-auto mb-4 border-4 border-accent bg-muted/10 flex items-center justify-center">
                 <Zap className="w-20 h-20 text-accent" />
               </div>
-              <h4 className="text-2xl font-bold text-foreground">Co-Instructor's Name</h4>
-              <p className="text-accent font-semibold">Automation Specialist</p>
+              <h4 className="text-2xl font-bold text-foreground">Proven Track Record</h4>
+              <p className="text-accent font-semibold">Real-World Experience</p>
               <p className="text-muted-foreground mt-2">
-                Replace this with a short bio for the second instructor. Highlight their specific expertise, for example, in automation tools or AI agent development.
+                Our instructors bring years of practical experience in AI implementation, automation workflows, and agent development. Learn from experts who have built and deployed solutions in real business environments.
               </p>
             </div>
           </div>
