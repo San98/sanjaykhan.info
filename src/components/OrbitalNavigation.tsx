@@ -16,7 +16,7 @@ const navItems: NavItem[] = [
   { id: 'resume', label: 'Resume', icon: FileText, path: '/resume', angle: 60 },
   { id: 'projects', label: 'Projects', icon: Code, path: '/projects', angle: 120 },
   { id: 'linkedin', label: 'LinkedIn', icon: Linkedin, path: 'https://www.linkedin.com/in/sanjay-khan-a90363104', angle: 180 },
-  { id: 'flowforge', label: 'FlowForgeAI - Coming Soon', icon: Zap, path: 'https://learn.sanjaykhan.info/', angle: 240 },
+  { id: 'flowforge', label: 'FlowForgeAI - Coming Soon', icon: Zap, path: '/flowforgeai', angle: 240 },
   { id: 'contact', label: 'Contact', icon: Mail, path: '/contact', angle: 300 },
 ];
 
