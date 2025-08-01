@@ -43,14 +43,27 @@ const FlowForgeAI = () => {
     formData.append('Email', cvForm.email);
     formData.append('CV', cvForm.cv);
 
+    // Debug logging
+    console.log('Form data being sent:', {
+      name: cvForm.name,
+      email: cvForm.email,
+      cvFile: cvForm.cv?.name,
+      cvType: cvForm.cv?.type,
+      cvSize: cvForm.cv?.size
+    });
+
     const webhookUrl = 'https://sanjay98sa.app.n8n.cloud/webhook/26941d9a-7f13-4c8d-853c-fffec17fd4be';
 
     try {
+      console.log('Sending request to:', webhookUrl);
       const response = await fetch(webhookUrl, {
         method: 'POST',
         body: formData,
         mode: 'cors',
       });
+
+      console.log('Response status:', response.status);
+      console.log('Response headers:', Object.fromEntries(response.headers.entries()));
 
       if (response.ok) {
         toast({
@@ -65,6 +78,7 @@ const FlowForgeAI = () => {
         if (fileInput) fileInput.value = '';
       } else {
         const errorText = await response.text().catch(() => 'Unknown error');
+        console.log('Error response body:', errorText);
         throw new Error(`Server error: ${response.status} - ${errorText}`);
       }
     } catch (error) {
