@@ -50,7 +50,7 @@ export const OrbitalNavigation = () => {
         isAnimating ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'
       }`}>
         <h1 className="text-4xl md:text-5xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">
-          Sanjay Khan
+          FlowForgeAI
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground">
           Insurance Technology Leader
@@ -73,7 +73,7 @@ export const OrbitalNavigation = () => {
         >
           <img
             src={profileImage}
-            alt="Sanjay Khan - Professional Profile"
+            alt="FlowForgeAI - AI & Automation Solutions"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-primary opacity-10" />
