@@ -4,9 +4,11 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
 import Navigation from '@/components/Navigation';
 
 const FlowForgeAI = () => {
+  const { toast } = useToast();
   const [currentView, setCurrentView] = useState<'main' | 'basic' | 'intermediate' | 'advanced'>('main');
   const [cvForm, setCvForm] = useState({ name: '', email: '', cv: null as File | null });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -14,15 +16,32 @@ const FlowForgeAI = () => {
 
   const handleCVSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!cvForm.name || !cvForm.email || !cvForm.cv) {
+      toast({
+        title: "Error",
+        description: "Please fill in all fields and upload a CV",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (cvForm.cv.type !== 'application/pdf') {
+      toast({
+        title: "Error", 
+        description: "Please upload a PDF file only",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsSubmitting(true);
     setResponseMessage('');
 
     const formData = new FormData();
     formData.append('Name', cvForm.name);
     formData.append('Email', cvForm.email);
-    if (cvForm.cv) {
-      formData.append('CV', cvForm.cv);
-    }
+    formData.append('CV', cvForm.cv);
 
     const webhookUrl = 'https://sanjay98sa.app.n8n.cloud/webhook/26941d9a-7f13-4c8d-853c-fffec17fd4be';
 
@@ -30,15 +49,32 @@ const FlowForgeAI = () => {
       const response = await fetch(webhookUrl, {
         method: 'POST',
         body: formData,
+        mode: 'cors',
       });
 
       if (response.ok) {
-        setResponseMessage('Our team will send an email with CV analysis.');
+        toast({
+          title: "Success!",
+          description: "CV submitted successfully. You'll receive an analysis via email shortly.",
+        });
+        setResponseMessage('CV submitted successfully! Check your email for the analysis.');
         setCvForm({ name: '', email: '', cv: null });
+        
+        // Reset file input
+        const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
+        if (fileInput) fileInput.value = '';
       } else {
-        throw new Error('Submission failed. Please try again.');
+        const errorText = await response.text().catch(() => 'Unknown error');
+        throw new Error(`Server error: ${response.status} - ${errorText}`);
       }
     } catch (error) {
+      console.error('CV submission error:', error);
+      const errorMessage = error instanceof Error ? error.message : 'Submission failed. Please try again.';
+      toast({
+        title: "Error",
+        description: errorMessage,
+        variant: "destructive",
+      });
       setResponseMessage('Submission failed. Please try again.');
     } finally {
       setIsSubmitting(false);
