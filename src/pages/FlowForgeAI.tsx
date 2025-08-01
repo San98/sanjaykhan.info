@@ -17,11 +17,27 @@ const FlowForgeAI = () => {
     setIsSubmitting(true);
     setResponseMessage('');
 
+    const formData = new FormData();
+    formData.append('Name', cvForm.name);
+    formData.append('Email', cvForm.email);
+    if (cvForm.cv) {
+      formData.append('CV', cvForm.cv);
+    }
+
+    const webhookUrl = 'https://sanjay98sa.app.n8n.cloud/webhook/26941d9a-7f13-4c8d-853c-fffec17fd4be';
+
     try {
-      // Simulate CV analysis
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      setResponseMessage('Our team will send an email with CV analysis.');
-      setCvForm({ name: '', email: '', cv: null });
+      const response = await fetch(webhookUrl, {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (response.ok) {
+        setResponseMessage('Our team will send an email with CV analysis.');
+        setCvForm({ name: '', email: '', cv: null });
+      } else {
+        throw new Error('Submission failed. Please try again.');
+      }
     } catch (error) {
       setResponseMessage('Submission failed. Please try again.');
     } finally {
