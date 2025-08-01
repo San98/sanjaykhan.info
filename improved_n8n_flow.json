@@ -83,7 +83,7 @@
           "conditions": [
             {
               "id": "name-check",
-              "leftValue": "={{ $('Webhook').item.json.Name || $('Webhook').item.json.body.Name }}",
+              "leftValue": "={{ $json.Name }}",
               "rightValue": "",
               "operator": {
                 "type": "string",
@@ -92,7 +92,7 @@
             },
             {
               "id": "email-check", 
-              "leftValue": "={{ $('Webhook').item.json.Email || $('Webhook').item.json.body.Email }}",
+              "leftValue": "={{ $json.Email }}",
               "rightValue": "",
               "operator": {
                 "type": "string",
@@ -101,7 +101,7 @@
             },
             {
               "id": "cv-check",
-              "leftValue": "={{ $('Webhook').item.binary.CV }}",
+              "leftValue": "={{ $binary.CV }}",
               "rightValue": "",
               "operator": {
                 "type": "string",
@@ -187,9 +187,9 @@
     },
     {
       "parameters": {
-        "sendTo": "={{ $('Webhook').item.json.Email || $('Webhook').item.json.body.Email }}",
-        "subject": "=🎯 Your Professional CV Analysis - {{ $('Webhook').item.json.Name || $('Webhook').item.json.body.Name }}",
-        "message": "=Dear {{ $('Webhook').item.json.Name || $('Webhook').item.json.body.Name }},\n\nThank you for using our AI-powered CV analyzer! Our advanced system has completed a comprehensive review of your CV.\n\n📋 **Your Personalized CV Analysis:**\n\n{{ $json.text }}\n\n---\n\n🚀 **Next Steps:**\n- Review the feedback carefully\n- Implement the suggested changes\n- Consider our AI courses to further enhance your skills\n\n💡 **Want to Learn More?**\nExplore our AI automation courses at: https://your-website.com/flowforgeai\n\nBest regards,\n**Sanjay Khan & The FlowForgeAI Team**\n\n📧 For questions: sanjay.khan@example.com\n🔗 LinkedIn: https://www.linkedin.com/in/sanjay-khan-a90363104",
+        "sendTo": "={{ $('Webhook').item.json.Email }}",
+        "subject": "=🎯 Your Professional CV Analysis - {{ $('Webhook').item.json.Name }}",
+        "message": "=Dear {{ $('Webhook').item.json.Name }},\n\nThank you for using our AI-powered CV analyzer! Our advanced system has completed a comprehensive review of your CV.\n\n📋 **Your Personalized CV Analysis:**\n\n{{ $json.text }}\n\n---\n\n🚀 **Next Steps:**\n- Review the feedback carefully\n- Implement the suggested changes\n- Consider our AI courses to further enhance your skills\n\n💡 **Want to Learn More?**\nExplore our AI automation courses at: https://your-website.com/flowforgeai\n\nBest regards,\n**Sanjay Khan & The FlowForgeAI Team**\n\n📧 For questions: sanjay.khan@example.com\n🔗 LinkedIn: https://www.linkedin.com/in/sanjay-khan-a90363104",
         "options": {
           "bodyContentType": "html"
         }
@@ -226,8 +226,8 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Name": "={{ $('Webhook').item.json.Name || $('Webhook').item.json.body.Name }}",
-            "Email": "={{ $('Webhook').item.json.Email || $('Webhook').item.json.body.Email }}",
+            "Name": "={{ $('Webhook').item.json.Name }}",
+            "Email": "={{ $('Webhook').item.json.Email }}",
             "Submission_Date": "={{ $now }}",
             "Status": "Analyzed"
           }
