@@ -504,8 +504,8 @@ const FlowForgeAI = () => {
 
       {/* Retell AI Chat Agent */}
       <RetellChatAgent 
-        publicKey="your_actual_retell_public_key"
-        agentId="your_actual_agent_id" // Optional - you can remove this line if you don't have a specific agent ID
+        publicKey="public_key_936f7263a879a8c8b42e7"
+        agentId="agent_069444d625e0163e8dcaeca303"
       />
     </div>
   );

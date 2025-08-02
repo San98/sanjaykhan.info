@@ -1,228 +1,270 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Mic, MicOff, Phone, PhoneOff } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { MessageCircle, Send, X, Minimize2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 interface RetellChatAgentProps {
   publicKey: string;
-  agentId?: string;
+  agentId: string;
 }
 
-declare global {
-  interface Window {
-    RetellWebClient: any;
-  }
+interface ChatMessage {
+  id: string;
+  text: string;
+  sender: 'user' | 'agent';
+  timestamp: Date;
 }
 
 const RetellChatAgent: React.FC<RetellChatAgentProps> = ({ publicKey, agentId }) => {
   const { toast } = useToast();
-  const [isConnected, setIsConnected] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [isMinimized, setIsMinimized] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
-  const [isScriptLoaded, setIsScriptLoaded] = useState(false);
-  const retellClientRef = useRef<any>(null);
+  const [isConnected, setIsConnected] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const wsRef = useRef<WebSocket | null>(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   useEffect(() => {
-    // Load Retell Web Client from CDN
-    const loadRetellScript = () => {
-      if (window.RetellWebClient || isScriptLoaded) {
-        initializeRetellClient();
-        return;
-      }
+    scrollToBottom();
+  }, [messages]);
 
-      const script = document.createElement('script');
-      script.src = 'https://unpkg.com/@retellai/web-client@latest/dist/retell-client.min.js';
-      script.onload = () => {
-        setIsScriptLoaded(true);
-        initializeRetellClient();
-      };
-      script.onerror = () => {
-        console.error('Failed to load Retell script');
-        toast({
-          title: "Error",
-          description: "Failed to load voice client",
-          variant: "destructive",
-        });
-      };
-      document.head.appendChild(script);
-    };
-
-    const initializeRetellClient = () => {
-      try {
-        if (window.RetellWebClient) {
-          retellClientRef.current = new window.RetellWebClient();
-          
-          // Set up event listeners
-          retellClientRef.current.on('conversationStarted', () => {
-            console.log('Conversation started');
-            setIsConnected(true);
-            setIsLoading(false);
-            toast({
-              title: "Connected",
-              description: "Voice conversation started",
-            });
-          });
-
-          retellClientRef.current.on('conversationEnded', () => {
-            console.log('Conversation ended');
-            setIsConnected(false);
-            setIsLoading(false);
-            toast({
-              title: "Disconnected",
-              description: "Voice conversation ended",
-            });
-          });
-
-          retellClientRef.current.on('error', (error: any) => {
-            console.error('Retell error:', error);
-            setIsConnected(false);
-            setIsLoading(false);
-            toast({
-              title: "Error",
-              description: "Failed to connect to voice agent",
-              variant: "destructive",
-            });
-          });
-
-          retellClientRef.current.on('update', (update: any) => {
-            console.log('Retell update:', update);
-          });
-        }
-      } catch (error) {
-        console.error('Failed to initialize Retell client:', error);
-        toast({
-          title: "Error",
-          description: "Failed to initialize voice client",
-          variant: "destructive",
-        });
-      }
-    };
-
-    loadRetellScript();
-
-    return () => {
-      if (retellClientRef.current) {
-        try {
-          retellClientRef.current.stopConversation();
-        } catch (error) {
-          console.error('Error stopping conversation:', error);
-        }
-      }
-    };
-  }, [toast, isScriptLoaded]);
-
-  const startConversation = async () => {
-    if (!retellClientRef.current || !publicKey) {
-      toast({
-        title: "Error",
-        description: "Voice client not ready or missing API key",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    setIsLoading(true);
-    
+  const connectToRetell = async () => {
     try {
-      // Request microphone permission
-      await navigator.mediaDevices.getUserMedia({ audio: true });
+      setIsLoading(true);
       
-      // Start conversation with Retell AI
-      await retellClientRef.current.startConversation({
-        sampleRate: 24000,
-        enableUpdate: true,
-        accessToken: publicKey,
-        ...(agentId && { agentId })
-      });
+      // Initialize WebSocket connection to Retell AI
+      const ws = new WebSocket(`wss://api.retellai.com/v2/create-web-call`);
       
+      ws.onopen = () => {
+        console.log('Connected to Retell AI');
+        // Send authentication and agent configuration
+        ws.send(JSON.stringify({
+          type: 'start_call',
+          agent_id: agentId,
+          api_key: publicKey,
+          call_type: 'web_call'
+        }));
+        setIsConnected(true);
+        setIsLoading(false);
+        
+        // Add welcome message
+        const welcomeMessage: ChatMessage = {
+          id: Date.now().toString(),
+          text: "Hello! I'm your AI assistant. How can I help you today?",
+          sender: 'agent',
+          timestamp: new Date()
+        };
+        setMessages([welcomeMessage]);
+      };
+
+      ws.onmessage = (event) => {
+        try {
+          const data = JSON.parse(event.data);
+          
+          if (data.type === 'agent_response' && data.text) {
+            const agentMessage: ChatMessage = {
+              id: Date.now().toString(),
+              text: data.text,
+              sender: 'agent',
+              timestamp: new Date()
+            };
+            setMessages(prev => [...prev, agentMessage]);
+          }
+        } catch (error) {
+          console.error('Error parsing message:', error);
+        }
+      };
+
+      ws.onerror = (error) => {
+        console.error('WebSocket error:', error);
+        setIsConnected(false);
+        setIsLoading(false);
+        toast({
+          title: "Connection Error",
+          description: "Failed to connect to chat agent",
+          variant: "destructive",
+        });
+      };
+
+      ws.onclose = () => {
+        console.log('Disconnected from Retell AI');
+        setIsConnected(false);
+        setIsLoading(false);
+      };
+
+      wsRef.current = ws;
+
     } catch (error) {
-      console.error('Failed to start conversation:', error);
+      console.error('Failed to connect:', error);
       setIsLoading(false);
       toast({
         title: "Error",
-        description: "Failed to start voice conversation. Please check microphone permissions.",
+        description: "Failed to initialize chat agent",
         variant: "destructive",
       });
     }
   };
 
-  const stopConversation = () => {
-    if (retellClientRef.current) {
-      try {
-        retellClientRef.current.stopConversation();
-      } catch (error) {
-        console.error('Error stopping conversation:', error);
-      }
+  const sendMessage = async () => {
+    if (!inputValue.trim() || !wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) {
+      return;
+    }
+
+    const userMessage: ChatMessage = {
+      id: Date.now().toString(),
+      text: inputValue,
+      sender: 'user',
+      timestamp: new Date()
+    };
+
+    setMessages(prev => [...prev, userMessage]);
+    
+    // Send message to Retell AI
+    wsRef.current.send(JSON.stringify({
+      type: 'user_message',
+      text: inputValue
+    }));
+
+    setInputValue('');
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
     }
   };
 
-  const toggleMute = () => {
-    if (retellClientRef.current && isConnected) {
-      try {
-        if (isMuted) {
-          retellClientRef.current.unmute();
-        } else {
-          retellClientRef.current.mute();
-        }
-        setIsMuted(!isMuted);
-      } catch (error) {
-        console.error('Error toggling mute:', error);
-      }
+  const closeChat = () => {
+    if (wsRef.current) {
+      wsRef.current.close();
+    }
+    setIsOpen(false);
+    setMessages([]);
+    setIsConnected(false);
+  };
+
+  const openChat = () => {
+    setIsOpen(true);
+    if (!isConnected) {
+      connectToRetell();
     }
   };
 
   return (
-    <div className="fixed bottom-8 right-8 z-50">
-      <div className="flex flex-col items-center gap-4 bg-card border border-border rounded-2xl p-6 shadow-[var(--shadow-elegant)]">
-        <div className="text-center">
-          <h3 className="text-lg font-semibold text-foreground mb-2">AI Voice Assistant</h3>
-          <p className="text-sm text-muted-foreground">
-            {isConnected ? 'Connected - Ask me anything!' : 'Click to start voice chat'}
-          </p>
+    <>
+      {/* Chat Toggle Button */}
+      {!isOpen && (
+        <div className="fixed bottom-8 right-8 z-50">
+          <Button
+            onClick={openChat}
+            className="bg-accent hover:bg-accent/90 text-accent-foreground rounded-full w-16 h-16 flex items-center justify-center shadow-[var(--shadow-elegant)]"
+          >
+            <MessageCircle className="w-8 h-8" />
+          </Button>
         </div>
-        
-        <div className="flex gap-3">
-          {!isConnected ? (
-            <Button
-              onClick={startConversation}
-              disabled={isLoading}
-              className="bg-accent hover:bg-accent/90 text-accent-foreground rounded-full w-14 h-14 flex items-center justify-center"
-            >
-              {isLoading ? (
-                <div className="w-6 h-6 animate-spin rounded-full border-2 border-accent-foreground border-t-transparent" />
-              ) : (
-                <Phone className="w-6 h-6" />
-              )}
-            </Button>
-          ) : (
-            <>
-              <Button
-                onClick={toggleMute}
-                variant="outline"
-                className="rounded-full w-12 h-12 flex items-center justify-center"
-              >
-                {isMuted ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
-              </Button>
-              
-              <Button
-                onClick={stopConversation}
-                variant="destructive"
-                className="rounded-full w-14 h-14 flex items-center justify-center"
-              >
-                <PhoneOff className="w-6 h-6" />
-              </Button>
-            </>
-          )}
+      )}
+
+      {/* Chat Window */}
+      {isOpen && (
+        <div className={`fixed bottom-8 right-8 z-50 transition-all duration-300 ${
+          isMinimized ? 'h-14' : 'h-96'
+        } w-80`}>
+          <Card className="h-full flex flex-col border-accent/20 shadow-[var(--shadow-elegant)]">
+            {/* Header */}
+            <CardHeader className="p-4 bg-accent text-accent-foreground rounded-t-lg flex flex-row items-center justify-between">
+              <div className="flex items-center gap-2">
+                <MessageCircle className="w-5 h-5" />
+                <span className="font-semibold">AI Assistant</span>
+                {isConnected && (
+                  <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
+                )}
+              </div>
+              <div className="flex gap-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setIsMinimized(!isMinimized)}
+                  className="text-accent-foreground hover:bg-accent-foreground/20 p-1 h-auto"
+                >
+                  <Minimize2 className="w-4 h-4" />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={closeChat}
+                  className="text-accent-foreground hover:bg-accent-foreground/20 p-1 h-auto"
+                >
+                  <X className="w-4 h-4" />
+                </Button>
+              </div>
+            </CardHeader>
+
+            {/* Chat Content */}
+            {!isMinimized && (
+              <CardContent className="flex-1 flex flex-col p-0">
+                {/* Messages Area */}
+                <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-muted/5">
+                  {isLoading && (
+                    <div className="flex justify-center items-center py-4">
+                      <div className="w-6 h-6 animate-spin rounded-full border-2 border-accent border-t-transparent" />
+                      <span className="ml-2 text-sm text-muted-foreground">Connecting...</span>
+                    </div>
+                  )}
+                  
+                  {messages.map((message) => (
+                    <div
+                      key={message.id}
+                      className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
+                    >
+                      <div
+                        className={`max-w-[80%] p-3 rounded-lg text-sm ${
+                          message.sender === 'user'
+                            ? 'bg-accent text-accent-foreground'
+                            : 'bg-muted text-muted-foreground'
+                        }`}
+                      >
+                        {message.text}
+                      </div>
+                    </div>
+                  ))}
+                  <div ref={messagesEndRef} />
+                </div>
+
+                {/* Input Area */}
+                <div className="p-4 border-t border-border/50">
+                  <div className="flex gap-2">
+                    <Input
+                      value={inputValue}
+                      onChange={(e) => setInputValue(e.target.value)}
+                      onKeyPress={handleKeyPress}
+                      placeholder="Type your message..."
+                      disabled={!isConnected}
+                      className="flex-1"
+                    />
+                    <Button
+                      onClick={sendMessage}
+                      disabled={!inputValue.trim() || !isConnected}
+                      className="bg-accent hover:bg-accent/90 text-accent-foreground"
+                    >
+                      <Send className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            )}
+          </Card>
         </div>
-        
-        {isConnected && (
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-            Live conversation
-          </div>
-        )}
-      </div>
-    </div>
+      )}
+    </>
   );
 };
 
