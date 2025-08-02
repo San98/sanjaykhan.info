@@ -53,6 +53,11 @@ All colors MUST be HSL.
     --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
+    /* Glass morphism effects */
+    --glass-bg: 255 255 255 / 0.1;
+    --glass-border: 255 255 255 / 0.2;
+    --glass-hover-bg: 255 255 255 / 0.15;
+
     --sidebar-background: 0 0% 98%;
 
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -116,5 +121,21 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[hsl(var(--glass-bg))] backdrop-blur-xl border border-[hsl(var(--glass-border))] 
+           transition-all duration-300 ease-out;
+  }
+  
+  .glass-card:hover {
+    @apply bg-[hsl(var(--glass-hover-bg))] transform -translate-y-2 shadow-[var(--shadow-elegant)];
+  }
+  
+  .logo-bubble {
+    @apply bg-[hsl(var(--glass-bg))] backdrop-blur-md border border-[hsl(var(--glass-border))]
+           transition-all duration-300 ease-out hover:scale-110 hover:bg-[hsl(var(--glass-hover-bg))];
   }
 }
