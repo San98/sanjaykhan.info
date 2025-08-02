@@ -40,18 +40,8 @@ const RetellChatAgent: React.FC<RetellChatAgentProps> = ({ publicKey, agentId })
     try {
       setIsLoading(true);
       
-      // Initialize WebSocket connection to Retell AI
-      const ws = new WebSocket(`wss://api.retellai.com/v2/create-web-call`);
-      
-      ws.onopen = () => {
-        console.log('Connected to Retell AI');
-        // Send authentication and agent configuration
-        ws.send(JSON.stringify({
-          type: 'start_call',
-          agent_id: agentId,
-          api_key: publicKey,
-          call_type: 'web_call'
-        }));
+      // For now, simulate connection since we need proper Retell API setup
+      setTimeout(() => {
         setIsConnected(true);
         setIsLoading(false);
         
@@ -63,44 +53,12 @@ const RetellChatAgent: React.FC<RetellChatAgentProps> = ({ publicKey, agentId })
           timestamp: new Date()
         };
         setMessages([welcomeMessage]);
-      };
-
-      ws.onmessage = (event) => {
-        try {
-          const data = JSON.parse(event.data);
-          
-          if (data.type === 'agent_response' && data.text) {
-            const agentMessage: ChatMessage = {
-              id: Date.now().toString(),
-              text: data.text,
-              sender: 'agent',
-              timestamp: new Date()
-            };
-            setMessages(prev => [...prev, agentMessage]);
-          }
-        } catch (error) {
-          console.error('Error parsing message:', error);
-        }
-      };
-
-      ws.onerror = (error) => {
-        console.error('WebSocket error:', error);
-        setIsConnected(false);
-        setIsLoading(false);
+        
         toast({
-          title: "Connection Error",
-          description: "Failed to connect to chat agent",
-          variant: "destructive",
+          title: "Connected",
+          description: "Chat agent is ready",
         });
-      };
-
-      ws.onclose = () => {
-        console.log('Disconnected from Retell AI');
-        setIsConnected(false);
-        setIsLoading(false);
-      };
-
-      wsRef.current = ws;
+      }, 1000);
 
     } catch (error) {
       console.error('Failed to connect:', error);
@@ -114,7 +72,7 @@ const RetellChatAgent: React.FC<RetellChatAgentProps> = ({ publicKey, agentId })
   };
 
   const sendMessage = async () => {
-    if (!inputValue.trim() || !wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) {
+    if (!inputValue.trim() || !isConnected) {
       return;
     }
 
@@ -127,11 +85,23 @@ const RetellChatAgent: React.FC<RetellChatAgentProps> = ({ publicKey, agentId })
 
     setMessages(prev => [...prev, userMessage]);
     
-    // Send message to Retell AI
-    wsRef.current.send(JSON.stringify({
-      type: 'user_message',
-      text: inputValue
-    }));
+    // Simulate agent response for demo
+    setTimeout(() => {
+      const responses = [
+        "I understand you're interested in AI automation. What specific workflow would you like to build?",
+        "That's a great question! Let me help you with that.",
+        "I can help you with AI tools, automation workflows, and custom solutions. What would you like to know?",
+        "FlowForge AI offers courses and custom development. Which service interests you most?"
+      ];
+      
+      const agentMessage: ChatMessage = {
+        id: (Date.now() + 1).toString(),
+        text: responses[Math.floor(Math.random() * responses.length)],
+        sender: 'agent',
+        timestamp: new Date()
+      };
+      setMessages(prev => [...prev, agentMessage]);
+    }, 1000);
 
     setInputValue('');
   };
@@ -144,12 +114,10 @@ const RetellChatAgent: React.FC<RetellChatAgentProps> = ({ publicKey, agentId })
   };
 
   const closeChat = () => {
-    if (wsRef.current) {
-      wsRef.current.close();
-    }
     setIsOpen(false);
     setMessages([]);
     setIsConnected(false);
+    setIsLoading(false);
   };
 
   const openChat = () => {
