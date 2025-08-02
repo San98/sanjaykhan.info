@@ -319,8 +319,8 @@ const FlowForgeAI = () => {
             {courses.map((course, index) => (
               <div 
                 key={course.id} 
-                className={`glass-card rounded-2xl p-8 flex flex-col text-center ${
-                  index === 1 ? 'ring-4 ring-accent scale-105 shadow-[var(--glow-accent)]' : ''
+                className={`bg-card border-2 rounded-2xl p-8 flex flex-col text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-[var(--shadow-elegant)] ${
+                  index === 1 ? 'border-accent scale-105 shadow-[var(--glow-accent)]' : 'border-border'
                 }`}
               >
                 <h3 className="text-3xl font-bold text-accent mb-2">{course.level}</h3>
