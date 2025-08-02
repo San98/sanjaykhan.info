@@ -253,63 +253,63 @@ const FlowForgeAI = () => {
       </section>
 
       {/* Courses Section */}
-      <section id="courses" className="py-20 px-6 bg-gradient-to-br from-primary/20 via-background to-accent/10 relative overflow-hidden">
+      <section id="courses" className="py-20 px-6 bg-gradient-primary relative overflow-hidden">
         <div className="max-w-6xl mx-auto relative z-10">
           {/* Header */}
           <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-black uppercase tracking-wider text-foreground mb-4">
+            <h1 className="text-4xl md:text-5xl font-black uppercase tracking-wider text-white mb-4">
               Unlock the Power of
             </h1>
-            <h2 className="text-6xl md:text-8xl font-black bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent mb-6">
+            <h2 className="text-6xl md:text-8xl font-black bg-gradient-to-r from-accent to-white bg-clip-text text-transparent mb-6">
               GenAI
             </h2>
-            <p className="text-lg md:text-xl text-muted-foreground">
+            <p className="text-lg md:text-xl text-primary-foreground/80">
               Weekend Courses for Every Skill Level
             </p>
           </div>
 
           {/* Tools Section */}
           <div className="text-center mb-16">
-            <h3 className="text-2xl font-semibold tracking-wider text-accent uppercase mb-8">
+            <h3 className="text-2xl font-semibold tracking-wider text-primary-foreground/80 uppercase mb-8">
               Tools You'll Master
             </h3>
             <div className="flex justify-center items-center flex-wrap gap-6">
               {/* ChatGPT */}
               <div className="logo-bubble h-16 w-16 p-3 flex items-center justify-center rounded-2xl" title="ChatGPT">
-                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-full w-full text-accent">
+                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-full w-full text-white">
                   <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.6581-4.7051 6.0462 6.0462 0 0 0-6.6334-2.9648 5.8811 5.8811 0 0 0-7.0911 1.1619 5.8811 5.8811 0 0 0-6.9983 2.4367 5.9847 5.9847 0 0 0-.6581 4.7051 6.0462 6.0462 0 0 0 .6581 4.7051 5.9847 5.9847 0 0 0 6.6334 2.9648 5.8811 5.8811 0 0 0 7.0911-1.1619 5.8811 5.8811 0 0 0 6.9983-2.4367 5.9847 5.9847 0 0 0 .6581-4.7051zm-9.022 12.6508a4.4755 4.4755 0 0 1-2.8773-1.0153 4.1598 4.1598 0 0 1-.6886-.8214l-.4763-.7556c-.264-.4763-.6886-.8214-1.0153-1.0153a4.4755 4.4755 0 0 1-1.9551-.264c-.264 0-.6886-.264-.8214-.4763a4.4755 4.4755 0 0 1-.8214-2.8773c0-.264 0-.6886.264-.8214a4.1598 4.1598 0 0 1 .8214-.6886l.7556-.4763c.4763-.264.8214-.6886 1.0153-1.0153a4.4755 4.4755 0 0 1 .264-1.9551c0-.264.264-.6886.4763-.8214a4.4755 4.4755 0 0 1 2.8773-.8214c.264 0 .6886 0 .8214.264a4.1598 4.1598 0 0 1 .6886.8214l.4763.7556c.264.4763.6886.8214 1.0153 1.0153a4.4755 4.4755 0 0 1 1.9551.264c.264 0 .6886.264.8214.4763a4.4755 4.4755 0 0 1 .8214 2.8773c0 .264 0 .6886-.264.8214a4.1598 4.1598 0 0 1-.8214.6886l-.7556.4763c-.4763.264-.8214.6886-1.0153 1.0153a4.4755 4.4755 0 0 1-.264 1.9551c0 .264-.264.6886-.4763.8214a4.4755 4.4755 0 0 1-2.8773.8214z"/>
                 </svg>
               </div>
               
               {/* Claude */}
               <div className="logo-bubble h-16 w-16 p-3 flex items-center justify-center rounded-2xl" title="Claude">
-                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-full w-full text-primary">
+                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-full w-full text-white">
                   <path d="M14.769 12.184c.088-.043.132-.13.132-.26 0-.173-.087-.26-.26-.26H9.359c-.173 0-.26.087-.26.26 0 .13.044.217.132.26l2.282 1.141c.087.043.174.043.261 0l2.995-1.141zm7.099-5.967c-.174-.043-.347.043-.434.174l-8.716 11.176c-.043.087-.043.174 0 .261.043.087.13.13.217.13h3.256c.174 0 .347-.043.434-.173l8.716-11.177c.043-.087.043-.173 0-.26-.043-.087-.13-.131-.217-.131H17.868zm-14.607.956c-.174 0-.347.043-.434.173L.111 18.522c-.043.087-.043.174 0 .26.043.088.13.131.217.131h3.256c.173 0 .347-.043.434-.173l6.586-11.177c.043-.087.043-.173 0-.26-.043-.088-.13-.131-.217-.131H7.261z"/>
                 </svg>
               </div>
 
               {/* Zapier */}
               <div className="logo-bubble h-16 w-16 p-3 flex items-center justify-center rounded-2xl" title="Zapier">
-                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-full w-full text-accent">
+                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-full w-full text-white">
                   <path d="M1.5 8.67v2.08h5.27l-2.02 2.02 1.47 1.47 4.15-4.15H1.5zm17.83-2.02L23.48 2.5 22.01 1.03l-2.02 2.02-2.02-2.02-1.47 1.47 4.15 4.15h4.85V4.57l-1.67 1.67zm-2.02 11.7l2.02 2.02 1.47-1.47-4.15-4.15H22.5v-2.08h-5.27l2.02-2.02-1.47-1.47-4.15 4.15v4.85l1.67-1.67zM10.37 1.5v4.85l-2.02-2.02-1.47 1.47 4.15 4.15h4.85V7.87l-1.67 1.67-2.02-2.02-1.47 1.47L14.87 1.5h-4.5z"/>
                 </svg>
               </div>
 
               {/* n8n */}
               <div className="logo-bubble h-16 w-16 p-3 flex items-center justify-center rounded-2xl" title="n8n">
-                <span className="font-black text-primary text-2xl">n8n</span>
+                <span className="font-black text-white text-2xl">n8n</span>
               </div>
 
               {/* Gemini */}
               <div className="logo-bubble h-16 w-16 p-3 flex items-center justify-center rounded-2xl" title="Gemini">
-                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-full w-full text-accent">
+                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-full w-full text-white">
                   <path d="M12 0l3.09 9.27L24 12l-9.27 3.09L12 24l-3.09-9.27L0 12l9.27-3.09z"/>
                 </svg>
               </div>
 
               {/* Relay */}
               <div className="logo-bubble h-16 w-16 p-3 flex items-center justify-center rounded-2xl" title="Relay.app">
-                <span className="font-bold text-primary text-sm">relay</span>
+                <span className="font-bold text-white text-sm">relay</span>
               </div>
             </div>
           </div>
@@ -319,24 +319,24 @@ const FlowForgeAI = () => {
             {courses.map((course, index) => (
               <div 
                 key={course.id} 
-                className={`glass-card rounded-2xl p-8 flex flex-col text-center border-2 ${
-                  index === 1 ? 'border-accent scale-105 shadow-[var(--glow-accent)]' : 'border-border'
+                className={`glass-card rounded-2xl p-8 flex flex-col text-center ${
+                  index === 1 ? 'ring-4 ring-accent scale-105 shadow-[var(--glow-accent)]' : ''
                 }`}
               >
                 <h3 className="text-3xl font-bold text-accent mb-2">{course.level}</h3>
-                <p className="text-muted-foreground mb-6">{course.title}</p>
+                <p className="text-primary-foreground/80 mb-6">{course.title}</p>
                 <div className="my-6">
-                  <p className="text-5xl font-black text-foreground">
+                  <p className="text-5xl font-black text-white">
                     {course.price.split(' ')[0]} 
-                    <span className="text-2xl font-bold text-muted-foreground ml-2">
+                    <span className="text-2xl font-bold text-primary-foreground/60 ml-2">
                       {course.price.split(' ')[1]}
                     </span>
                   </p>
                 </div>
-                <ul className="text-left list-disc list-inside space-y-3 text-muted-foreground flex-grow text-sm">
+                <ul className="text-left space-y-3 text-primary-foreground/80 flex-grow text-sm">
                   {course.topics.slice(0, 3).map((topic, topicIndex) => (
                     <li key={topicIndex} className="flex items-start">
-                      <CheckCircle className="w-4 h-4 text-accent mr-2 mt-0.5 flex-shrink-0" />
+                      <CheckCircle className="w-4 h-4 text-accent mr-3 mt-0.5 flex-shrink-0" />
                       <span>{topic}</span>
                     </li>
                   ))}
@@ -352,7 +352,7 @@ const FlowForgeAI = () => {
           </div>
 
           {/* Footer */}
-          <div className="text-center mt-12 text-muted-foreground">
+          <div className="text-center mt-12 text-primary-foreground/80">
             <p>No experience required to start. Choose your path and begin your AI journey today! 🚀</p>
           </div>
         </div>
