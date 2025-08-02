@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Navigation from '@/components/Navigation';
+import RetellChatAgent from '@/components/RetellChatAgent';
 
 const FlowForgeAI = () => {
   const { toast } = useToast();
@@ -500,6 +501,12 @@ const FlowForgeAI = () => {
           <p className="text-sm mt-2 text-primary-foreground/80">Your journey into AI starts here.</p>
         </div>
       </footer>
+
+      {/* Retell AI Chat Agent */}
+      <RetellChatAgent 
+        publicKey="your_actual_retell_public_key"
+        agentId="your_actual_agent_id" // Optional - you can remove this line if you don't have a specific agent ID
+      />
     </div>
   );
 };
