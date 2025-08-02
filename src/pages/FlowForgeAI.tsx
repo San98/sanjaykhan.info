@@ -108,6 +108,7 @@ const FlowForgeAI = () => {
         'How to automate simple tasks by connecting apps with Zapier or n8n',
         'Understanding the landscape of modern AI tools and their uses'
       ],
+      tools: ['ChatGPT', 'Zapier', 'Basic AI Tools'],
       audience: 'Absolute beginners, students, professionals, or anyone curious about AI with no prior technical experience.'
     },
     {
@@ -122,6 +123,7 @@ const FlowForgeAI = () => {
         'Connecting to APIs to pull and push data within your automations',
         'Practical projects like building a content creation pipeline or an automated research assistant'
       ],
+      tools: ['ChatGPT', 'Claude', 'n8n', 'Zapier', 'APIs'],
       audience: 'Learners who have completed the basic course or have some experience with AI tools and want to build practical applications.'
     },
     {
@@ -136,6 +138,7 @@ const FlowForgeAI = () => {
         'Memory and state management for long-running tasks',
         'A capstone project where you design and build a custom AI agent to solve a specific problem'
       ],
+      tools: ['ChatGPT', 'Claude', 'Gemini', 'n8n', 'Relay', 'Advanced APIs'],
       audience: 'Developers, advanced users, and business leaders who want to understand and build the next generation of AI applications.'
     }
   ];
@@ -167,10 +170,6 @@ const FlowForgeAI = () => {
     {
       question: 'Will the sessions be recorded?',
       answer: 'Yes, all sessions will be recorded. If you miss a live session or want to review the material, you will have access to the recordings for 30 days after the course concludes.'
-    },
-    {
-      question: 'Is there a certificate upon completion?',
-      answer: 'Yes, upon successful completion of the course, you will receive a digital certificate of completion from FlowForgeAI, which you can share on your LinkedIn profile and resume.'
     }
   ];
 
@@ -268,52 +267,6 @@ const FlowForgeAI = () => {
             </p>
           </div>
 
-          {/* Tools Section */}
-          <div className="text-center mb-16">
-            <h3 className="text-2xl font-semibold tracking-wider text-primary-foreground/80 uppercase mb-8">
-              Tools You'll Master
-            </h3>
-            <div className="flex justify-center items-center flex-wrap gap-6">
-              {/* ChatGPT */}
-              <div className="bg-card border border-border h-16 w-16 p-3 flex items-center justify-center rounded-2xl transition-all duration-300 hover:scale-110 hover:border-accent hover:shadow-lg" title="ChatGPT">
-                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-full w-full text-white">
-                  <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.6581-4.7051 6.0462 6.0462 0 0 0-6.6334-2.9648 5.8811 5.8811 0 0 0-7.0911 1.1619 5.8811 5.8811 0 0 0-6.9983 2.4367 5.9847 5.9847 0 0 0-.6581 4.7051 6.0462 6.0462 0 0 0 .6581 4.7051 5.9847 5.9847 0 0 0 6.6334 2.9648 5.8811 5.8811 0 0 0 7.0911-1.1619 5.8811 5.8811 0 0 0 6.9983-2.4367 5.9847 5.9847 0 0 0 .6581-4.7051zm-9.022 12.6508a4.4755 4.4755 0 0 1-2.8773-1.0153 4.1598 4.1598 0 0 1-.6886-.8214l-.4763-.7556c-.264-.4763-.6886-.8214-1.0153-1.0153a4.4755 4.4755 0 0 1-1.9551-.264c-.264 0-.6886-.264-.8214-.4763a4.4755 4.4755 0 0 1-.8214-2.8773c0-.264 0-.6886.264-.8214a4.1598 4.1598 0 0 1 .8214-.6886l.7556-.4763c.4763-.264.8214-.6886 1.0153-1.0153a4.4755 4.4755 0 0 1 .264-1.9551c0-.264.264-.6886.4763-.8214a4.4755 4.4755 0 0 1 2.8773-.8214c.264 0 .6886 0 .8214.264a4.1598 4.1598 0 0 1 .6886.8214l.4763.7556c.264.4763.6886.8214 1.0153 1.0153a4.4755 4.4755 0 0 1 1.9551.264c.264 0 .6886.264.8214.4763a4.4755 4.4755 0 0 1 .8214 2.8773c0 .264 0 .6886-.264.8214a4.1598 4.1598 0 0 1-.8214.6886l-.7556.4763c-.4763.264-.8214.6886-1.0153 1.0153a4.4755 4.4755 0 0 1-.264 1.9551c0 .264-.264.6886-.4763.8214a4.4755 4.4755 0 0 1-2.8773.8214z"/>
-                </svg>
-              </div>
-              
-              {/* Claude */}
-              <div className="bg-card border border-border h-16 w-16 p-3 flex items-center justify-center rounded-2xl transition-all duration-300 hover:scale-110 hover:border-accent hover:shadow-lg" title="Claude">
-                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-full w-full text-white">
-                  <path d="M14.769 12.184c.088-.043.132-.13.132-.26 0-.173-.087-.26-.26-.26H9.359c-.173 0-.26.087-.26.26 0 .13.044.217.132.26l2.282 1.141c.087.043.174.043.261 0l2.995-1.141zm7.099-5.967c-.174-.043-.347.043-.434.174l-8.716 11.176c-.043.087-.043.174 0 .261.043.087.13.13.217.13h3.256c.174 0 .347-.043.434-.173l8.716-11.177c.043-.087.043-.173 0-.26-.043-.087-.13-.131-.217-.131H17.868zm-14.607.956c-.174 0-.347.043-.434.173L.111 18.522c-.043.087-.043.174 0 .26.043.088.13.131.217.131h3.256c.173 0 .347-.043.434-.173l6.586-11.177c.043-.087.043-.173 0-.26-.043-.088-.13-.131-.217-.131H7.261z"/>
-                </svg>
-              </div>
-
-              {/* Zapier */}
-              <div className="bg-card border border-border h-16 w-16 p-3 flex items-center justify-center rounded-2xl transition-all duration-300 hover:scale-110 hover:border-accent hover:shadow-lg" title="Zapier">
-                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-full w-full text-white">
-                  <path d="M1.5 8.67v2.08h5.27l-2.02 2.02 1.47 1.47 4.15-4.15H1.5zm17.83-2.02L23.48 2.5 22.01 1.03l-2.02 2.02-2.02-2.02-1.47 1.47 4.15 4.15h4.85V4.57l-1.67 1.67zm-2.02 11.7l2.02 2.02 1.47-1.47-4.15-4.15H22.5v-2.08h-5.27l2.02-2.02-1.47-1.47-4.15 4.15v4.85l1.67-1.67zM10.37 1.5v4.85l-2.02-2.02-1.47 1.47 4.15 4.15h4.85V7.87l-1.67 1.67-2.02-2.02-1.47 1.47L14.87 1.5h-4.5z"/>
-                </svg>
-              </div>
-
-              {/* n8n */}
-              <div className="bg-card border border-border h-16 w-16 p-3 flex items-center justify-center rounded-2xl transition-all duration-300 hover:scale-110 hover:border-accent hover:shadow-lg" title="n8n">
-                <span className="font-black text-white text-2xl">n8n</span>
-              </div>
-
-              {/* Gemini */}
-              <div className="bg-card border border-border h-16 w-16 p-3 flex items-center justify-center rounded-2xl transition-all duration-300 hover:scale-110 hover:border-accent hover:shadow-lg" title="Gemini">
-                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="h-full w-full text-white">
-                  <path d="M12 0l3.09 9.27L24 12l-9.27 3.09L12 24l-3.09-9.27L0 12l9.27-3.09z"/>
-                </svg>
-              </div>
-
-              {/* Relay */}
-              <div className="bg-card border border-border h-16 w-16 p-3 flex items-center justify-center rounded-2xl transition-all duration-300 hover:scale-110 hover:border-accent hover:shadow-lg" title="Relay.app">
-                <span className="font-bold text-white text-sm">relay</span>
-              </div>
-            </div>
-          </div>
-
           {/* Courses Grid */}
           <div className="grid md:grid-cols-3 gap-8">
             {courses.map((course, index) => (
@@ -333,6 +286,19 @@ const FlowForgeAI = () => {
                     </span>
                   </p>
                 </div>
+                
+                {/* Tools Section */}
+                <div className="mb-6">
+                  <h4 className="text-lg font-bold text-accent mb-3">Tools You'll Master:</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {course.tools.map((tool, toolIndex) => (
+                      <span key={toolIndex} className="bg-accent/10 text-accent text-xs font-semibold px-3 py-1 rounded-full border border-accent/20">
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                
                 <ul className="text-left space-y-3 text-primary-foreground/80 flex-grow text-sm">
                   {course.topics.slice(0, 3).map((topic, topicIndex) => (
                     <li key={topicIndex} className="flex items-start">
