@@ -196,8 +196,8 @@ const RetellChatAgent: React.FC<RetellChatAgentProps> = ({ publicKey, agentId })
                       <div
                         className={`max-w-[80%] p-3 rounded-lg text-sm ${
                           message.sender === 'user'
-                            ? 'bg-accent text-accent-foreground'
-                            : 'bg-muted text-muted-foreground'
+                            ? 'bg-primary text-primary-foreground ml-auto'
+                            : 'bg-card text-card-foreground border border-border'
                         }`}
                       >
                         {message.text}
