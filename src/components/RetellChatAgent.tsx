@@ -148,7 +148,7 @@ const RetellChatAgent: React.FC<RetellChatAgentProps> = ({ publicKey, agentId })
         } w-80`}>
           <Card className="h-full flex flex-col border-accent/20 shadow-[var(--shadow-elegant)]">
             {/* Header */}
-            <CardHeader className="p-4 bg-accent text-accent-foreground rounded-t-lg flex flex-row items-center justify-between">
+            <CardHeader className="p-4 bg-primary text-primary-foreground rounded-t-lg flex flex-row items-center justify-between">
               <div className="flex items-center gap-2">
                 <MessageCircle className="w-5 h-5" />
                 <span className="font-semibold">AI Assistant</span>
@@ -161,7 +161,7 @@ const RetellChatAgent: React.FC<RetellChatAgentProps> = ({ publicKey, agentId })
                   variant="ghost"
                   size="sm"
                   onClick={() => setIsMinimized(!isMinimized)}
-                  className="text-accent-foreground hover:bg-accent-foreground/20 p-1 h-auto"
+                  className="text-primary-foreground hover:bg-primary-foreground/20 p-1 h-auto"
                 >
                   <Minimize2 className="w-4 h-4" />
                 </Button>
@@ -169,7 +169,7 @@ const RetellChatAgent: React.FC<RetellChatAgentProps> = ({ publicKey, agentId })
                   variant="ghost"
                   size="sm"
                   onClick={closeChat}
-                  className="text-accent-foreground hover:bg-accent-foreground/20 p-1 h-auto"
+                  className="text-primary-foreground hover:bg-primary-foreground/20 p-1 h-auto"
                 >
                   <X className="w-4 h-4" />
                 </Button>
