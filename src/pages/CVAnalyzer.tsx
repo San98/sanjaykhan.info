@@ -58,6 +58,26 @@ const CVAnalyzer = () => {
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [submissionId, setSubmissionId] = useState<string | null>(null);
 
+  // Test function to show analysis results without uploading
+  const showTestAnalysis = () => {
+    const testAnalysis: CVAnalysis = {
+      score: 78,
+      positives: [
+        'Strong technical skills section',
+        'Clear work experience progression',
+        'Relevant educational background',
+        'Good use of action verbs'
+      ],
+      negatives: [
+        'Missing quantifiable achievements',
+        'Could improve summary section',
+        'Contact information needs formatting'
+      ]
+    };
+    setAnalysis(testAnalysis);
+    setSubmissionId('test-id');
+  };
+
   const handleCVSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -225,6 +245,17 @@ const CVAnalyzer = () => {
               Experience our automation in action. Upload your CV and get a comprehensive analysis powered by AI. 
               We'll review your resume and provide detailed feedback via email.
             </p>
+          </div>
+          
+          {/* Temporary Test Button */}
+          <div className="text-center mb-8">
+            <Button 
+              onClick={showTestAnalysis}
+              variant="outline"
+              className="bg-accent/10 text-accent hover:bg-accent/20"
+            >
+              👀 Preview Analysis Results
+            </Button>
           </div>
           
           <Card className="max-w-xl mx-auto border-accent/20">
