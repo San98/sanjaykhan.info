@@ -103,13 +103,13 @@ const CVPro = () => {
     setIsAnalyzing(true);
 
     try {
-      // Create FormData to send file to N8N webhook
+      // Create FormData to send file to Supabase Edge Function
       const formDataToSend = new FormData();
       formDataToSend.append('name', formData.name);
       formDataToSend.append('email', formData.email);
       formDataToSend.append('cv', formData.cv);
 
-      const response = await fetch('https://sanj98sa.app.n8n.cloud/webhook-test/4029711f-1dbf-4788-990b-a30b9fcdd25e', {
+      const response = await fetch('https://nrtwklrasgghuywfwiwy.supabase.co/functions/v1/cv-analysis', {
         method: 'POST',
         body: formDataToSend,
       });
@@ -119,32 +119,9 @@ const CVPro = () => {
       }
 
       const analysisResult = await response.json();
+      console.log('Analysis result:', analysisResult);
       
-      // If the webhook returns analysis data, use it, otherwise fallback to mock
-      const analysis: CVAnalysis = analysisResult || {
-        score: Math.floor(Math.random() * 30) + 70,
-        strengths: [
-          'Strong technical skills section with relevant technologies',
-          'Clear work experience progression showing career growth',
-          'Relevant educational background for the field',
-          'Good use of action verbs throughout the document'
-        ],
-        improvements: [
-          'Add quantifiable achievements with specific numbers',
-          'Improve summary section to be more compelling',
-          'Format contact information more professionally',
-          'Include more industry-specific keywords'
-        ],
-        checklist: [
-          'Update contact information format',
-          'Add 2-3 quantified achievements per role',
-          'Optimize for ATS systems',
-          'Proofread for grammar and spelling',
-          'Tailor keywords to target job descriptions'
-        ]
-      };
-
-      setAnalysis(analysis);
+      setAnalysis(analysisResult);
         toast({
           title: "Analysis Complete!",
           description: "Your CV has been analyzed. See results below.",
