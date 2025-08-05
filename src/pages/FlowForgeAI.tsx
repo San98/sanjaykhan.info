@@ -84,14 +84,18 @@ const FlowForgeAI = () => {
   if (currentView !== 'main') {
     const course = courses.find(c => c.id === currentView);
     return (
-      <div className="min-h-screen bg-[var(--gradient-primary)]">
+      <div className="min-h-screen" style={{
+        background: 'linear-gradient(135deg, hsl(214 100% 90%), hsl(0 0% 100%))',
+        fontFamily: 'Inter, sans-serif'
+      }}>
         <Navigation />
         <div className="pt-24 pb-20 px-6">
           <div className="max-w-4xl mx-auto">
             <Button
               variant="ghost"
               onClick={() => setCurrentView('main')}
-              className="mb-12 text-foreground hover:text-primary"
+              className="mb-12" 
+              style={{ color: 'hsl(220 30% 15%)' }}
             >
               <ArrowLeft className="w-5 h-5 mr-2" />
               Back to All Courses
@@ -99,18 +103,18 @@ const FlowForgeAI = () => {
             
             {course && (
               <>
-                <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">{course.title}</h1>
-                <p className="text-3xl font-bold text-primary mb-8">{course.price}</p>
+                <h1 className="text-4xl md:text-5xl font-bold mb-4" style={{ color: 'hsl(220 30% 15%)' }}>{course.title}</h1>
+                <p className="text-3xl font-bold mb-8" style={{ color: 'hsl(214 100% 60%)' }}>{course.price}</p>
                 
-                <div className="space-y-8 text-lg text-muted-foreground">
+                <div className="space-y-8 text-lg" style={{ color: 'hsl(220 20% 45%)' }}>
                   <p>{course.description}</p>
                   
                   <div>
-                    <h3 className="text-2xl font-bold text-foreground mb-4">What You'll Learn:</h3>
+                    <h3 className="text-2xl font-bold mb-4" style={{ color: 'hsl(220 30% 15%)' }}>What You'll Learn:</h3>
                     <ul className="space-y-2">
                       {course.topics.map((topic, index) => (
                         <li key={index} className="flex items-start">
-                          <CheckCircle className="w-5 h-5 text-primary mr-3 mt-1 flex-shrink-0" />
+                          <CheckCircle className="w-5 h-5 mr-3 mt-1 flex-shrink-0" style={{ color: 'hsl(214 100% 60%)' }} />
                           {topic}
                         </li>
                       ))}
@@ -118,13 +122,18 @@ const FlowForgeAI = () => {
                   </div>
                   
                   <div>
-                    <h3 className="text-2xl font-bold text-foreground mb-4">Who is this for?</h3>
+                    <h3 className="text-2xl font-bold mb-4" style={{ color: 'hsl(220 30% 15%)' }}>Who is this for?</h3>
                     <p>{course.audience}</p>
                   </div>
                 </div>
                 
                 <Button 
-                  className="mt-10 bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-4 text-lg"
+                  className="mt-10 px-8 py-4 text-lg font-semibold rounded-lg transition-all"
+                  style={{ 
+                    backgroundColor: 'hsl(214 100% 60%)', 
+                    color: 'hsl(0 0% 100%)',
+                    boxShadow: '0 4px 20px -5px hsl(214 100% 60% / 0.3)'
+                  }}
                   onClick={() => window.open('https://docs.google.com/forms/d/e/1FAIpQLSe-8aFE8lN3dKSwBRJeTFz7CYbQepxIPYcHEXn-BjLC42v8gg/viewform?usp=header', '_blank')}
                 >
                   Register for {course.level} Course
@@ -138,7 +147,10 @@ const FlowForgeAI = () => {
   }
 
   return (
-    <div className="bg-[var(--gradient-primary)]">
+    <div style={{
+      background: 'linear-gradient(135deg, hsl(214 100% 90%), hsl(0 0% 100%))',
+      fontFamily: 'Inter, sans-serif'
+    }}>
       <Navigation />
       
       {/* Hero Section */}

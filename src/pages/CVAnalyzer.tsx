@@ -185,35 +185,45 @@ const CVPro = () => {
   };
 
   return (
-    <div className="bg-[var(--gradient-primary)]">
+    <div style={{
+      background: 'linear-gradient(135deg, hsl(214 100% 90%), hsl(0 0% 100%))',
+      fontFamily: 'Inter, sans-serif'
+    }}>
       <Navigation />
       
       {/* Hero Section */}
       <main className="container mx-auto px-4 py-12">
         <header className="flex justify-between items-center mb-16">
           <div className="flex items-center space-x-2">
-            <span className="material-icons text-primary text-3xl">auto_awesome</span>
-            <span className="text-2xl font-bold text-foreground">FlowForgeAI-CVPro</span>
+            <span className="material-icons text-3xl" style={{ color: 'hsl(214 100% 60%)' }}>auto_awesome</span>
+            <span className="text-2xl font-bold" style={{ color: 'hsl(220 30% 15%)' }}>FlowForgeAI-CVPro</span>
           </div>
         </header>
 
         <div className="grid md:grid-cols-2 gap-16 items-center">
           <div className="space-y-6">
-            <div className="inline-flex items-center bg-secondary text-primary font-semibold px-4 py-2 rounded-full">
+            <div className="inline-flex items-center font-semibold px-4 py-2 rounded-full" style={{ 
+              backgroundColor: 'hsl(220 20% 95%)', 
+              color: 'hsl(214 100% 60%)' 
+            }}>
               <span className="material-icons mr-2">spark</span>
               AI-Powered Analysis
             </div>
-            <h1 className="text-5xl md:text-6xl font-extrabold text-foreground leading-tight">
+            <h1 className="text-5xl md:text-6xl font-extrabold leading-tight" style={{ color: 'hsl(220 30% 15%)' }}>
               AI-Powered
-              <span className="text-primary"> CV Analyzer</span>
+              <span style={{ color: 'hsl(214 100% 60%)' }}> CV Analyzer</span>
               and Enhancer
             </h1>
-            <p className="text-muted-foreground text-lg">
+            <p className="text-lg" style={{ color: 'hsl(220 20% 45%)' }}>
               Get instant feedback on your CV. Our AI analyzes your resume for key strengths, weaknesses, and areas for improvement, helping you land your dream job.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
               <Button 
-                className="bg-primary text-primary-foreground font-semibold px-8 py-3 rounded-lg shadow-md hover:bg-primary/90 transition-all"
+                className="font-semibold px-8 py-3 rounded-lg shadow-md transition-all"
+                style={{ 
+                  backgroundColor: 'hsl(214 100% 60%)', 
+                  color: 'hsl(0 0% 100%)'
+                }}
                 onClick={() => document.getElementById('analyzer')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Analyze my CV
@@ -221,7 +231,12 @@ const CVPro = () => {
               <Button 
                 variant="outline"
                 onClick={() => navigate('/flowforgeai')}
-                className="bg-card text-foreground font-semibold px-8 py-3 rounded-lg border border-border hover:bg-secondary transition-all"
+                className="font-semibold px-8 py-3 rounded-lg transition-all"
+                style={{ 
+                  backgroundColor: 'hsl(0 0% 100%)', 
+                  color: 'hsl(220 30% 15%)', 
+                  borderColor: 'hsl(220 30% 85%)'
+                }}
               >
                 Learn More
               </Button>
@@ -229,9 +244,12 @@ const CVPro = () => {
           </div>
 
           {/* CV Upload Form */}
-          <div className="bg-card p-6 rounded-2xl shadow-[var(--shadow-card)]" id="analyzer">
+          <div className="p-6 rounded-2xl" style={{ 
+            backgroundColor: 'hsl(0 0% 100%)', 
+            boxShadow: '0 4px 20px -5px hsl(214 100% 60% / 0.15)' 
+          }} id="analyzer">
             <div className="rounded-xl p-8 text-center">
-              <h2 className="text-2xl font-bold text-foreground mb-6">Get Started</h2>
+              <h2 className="text-2xl font-bold mb-6" style={{ color: 'hsl(220 30% 15%)' }}>Get Started</h2>
               <form onSubmit={handleCVSubmit} className="space-y-4">
                 <div>
                   <Input
@@ -240,7 +258,11 @@ const CVPro = () => {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    className="w-full px-4 py-3 border border-border rounded-lg focus:ring-primary focus:border-primary"
+                    className="w-full px-4 py-3 rounded-lg"
+                    style={{ 
+                      border: '1px solid hsl(220 30% 85%)',
+                      backgroundColor: 'hsl(0 0% 100%)'
+                    }}
                   />
                 </div>
                 <div>
@@ -250,15 +272,21 @@ const CVPro = () => {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({...formData, email: e.target.value})}
-                    className="w-full px-4 py-3 border border-border rounded-lg focus:ring-primary focus:border-primary"
+                    className="w-full px-4 py-3 rounded-lg"
+                    style={{ 
+                      border: '1px solid hsl(220 30% 85%)',
+                      backgroundColor: 'hsl(0 0% 100%)'
+                    }}
                   />
                 </div>
-                <div className="border-2 border-dashed border-border rounded-xl p-6 text-center mt-6">
+                <div className="border-2 border-dashed rounded-xl p-6 text-center mt-6" style={{ 
+                  borderColor: 'hsl(220 30% 85%)'
+                }}>
                   <div className="flex justify-center items-center mb-4">
-                    <Upload className="w-12 h-12 text-muted-foreground" />
+                    <Upload className="w-12 h-12" style={{ color: 'hsl(220 20% 45%)' }} />
                   </div>
-                  <h3 className="text-lg font-bold text-foreground">Upload your CV</h3>
-                  <p className="text-muted-foreground mt-1 mb-4 text-sm">Drag & drop or click to browse</p>
+                  <h3 className="text-lg font-bold" style={{ color: 'hsl(220 30% 15%)' }}>Upload your CV</h3>
+                  <p className="mt-1 mb-4 text-sm" style={{ color: 'hsl(220 20% 45%)' }}>Drag & drop or click to browse</p>
                   <Input
                     type="file"
                     accept=".pdf"
@@ -271,17 +299,26 @@ const CVPro = () => {
                     <Button 
                       type="button" 
                       variant="outline"
-                      className="bg-secondary text-foreground font-semibold px-5 py-2 rounded-lg hover:bg-muted transition-all text-sm"
+                      className="font-semibold px-5 py-2 rounded-lg transition-all text-sm"
+                      style={{ 
+                        backgroundColor: 'hsl(220 20% 95%)', 
+                        color: 'hsl(220 30% 15%)',
+                        borderColor: 'hsl(220 30% 85%)'
+                      }}
                     >
                       Select File
                     </Button>
                   </label>
-                  <p className="text-xs text-muted-foreground mt-3">Supports PDF, DOC, DOCX up to 5MB</p>
+                  <p className="text-xs mt-3" style={{ color: 'hsl(220 20% 45%)' }}>Supports PDF, DOC, DOCX up to 5MB</p>
                 </div>
                 <Button 
                   type="submit" 
                   disabled={isAnalyzing}
-                  className="w-full bg-primary text-primary-foreground font-semibold px-6 py-3 rounded-lg hover:bg-primary/90 transition-all mt-6"
+                  className="w-full font-semibold px-6 py-3 rounded-lg transition-all mt-6"
+                  style={{ 
+                    backgroundColor: 'hsl(214 100% 60%)', 
+                    color: 'hsl(0 0% 100%)'
+                  }}
                 >
                   {isAnalyzing ? (
                     <>
