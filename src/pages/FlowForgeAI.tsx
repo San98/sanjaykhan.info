@@ -172,28 +172,28 @@ const FlowForgeAI = () => {
               color: '#1d4ed8' 
             }}>
               <span className="material-icons mr-2">spark</span>
-              AI Agent Technology
+              AI-Powered Analysis
             </div>
             <h1 className="text-5xl md:text-6xl font-extrabold leading-tight" style={{ color: '#1f2937' }}>
-              Check out our<br />
-              <span style={{ color: '#2563eb' }}>AI Agent CV Pro</span>
+              AI-Powered<br />
+              <span style={{ color: '#2563eb' }}>GenAI Training</span><br />
+              and Solutions
             </h1>
             <p className="text-lg" style={{ color: '#6b7280' }}>
-              Experience the power of AI-driven resume analysis and enhancement. 
-              Get professional insights and improve your CV with our advanced AI agent technology.
+              Master AI with our comprehensive courses. From beginner foundations to advanced agent development, 
+              we provide the tools and expertise to transform your workflow.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
-              <Link to="/cv-analyzer">
-                <Button 
-                  className="font-semibold px-8 py-3 rounded-lg shadow-md transition-all"
-                  style={{ 
-                    backgroundColor: '#2563eb', 
-                    color: '#ffffff'
-                  }}
-                >
-                  Try Out CV Pro
-                </Button>
-              </Link>
+              <Button 
+                className="font-semibold px-8 py-3 rounded-lg shadow-md transition-all"
+                style={{ 
+                  backgroundColor: '#2563eb', 
+                  color: '#ffffff'
+                }}
+                onClick={() => document.getElementById('courses')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                Explore Courses
+              </Button>
             </div>
           </div>
 
