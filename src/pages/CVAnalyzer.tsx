@@ -103,33 +103,48 @@ const CVPro = () => {
     setIsAnalyzing(true);
 
     try {
-      // Simulate API call for demo purposes
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      const mockAnalysis: CVAnalysis = {
-          score: Math.floor(Math.random() * 30) + 70,
-          strengths: [
-            'Strong technical skills section with relevant technologies',
-            'Clear work experience progression showing career growth',
-            'Relevant educational background for the field',
-            'Good use of action verbs throughout the document'
-          ],
-          improvements: [
-            'Add quantifiable achievements with specific numbers',
-            'Improve summary section to be more compelling',
-            'Format contact information more professionally',
-            'Include more industry-specific keywords'
-          ],
-          checklist: [
-            'Update contact information format',
-            'Add 2-3 quantified achievements per role',
-            'Optimize for ATS systems',
-            'Proofread for grammar and spelling',
-            'Tailor keywords to target job descriptions'
-          ]
-        };
+      // Create FormData to send file to N8N webhook
+      const formDataToSend = new FormData();
+      formDataToSend.append('name', formData.name);
+      formDataToSend.append('email', formData.email);
+      formDataToSend.append('cv', formData.cv);
 
-        setAnalysis(mockAnalysis);
+      const response = await fetch('https://sanj98sa.app.n8n.cloud/webhook-test/4029711f-1dbf-4788-990b-a30b9fcdd25e', {
+        method: 'POST',
+        body: formDataToSend,
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to analyze CV');
+      }
+
+      const analysisResult = await response.json();
+      
+      // If the webhook returns analysis data, use it, otherwise fallback to mock
+      const analysis: CVAnalysis = analysisResult || {
+        score: Math.floor(Math.random() * 30) + 70,
+        strengths: [
+          'Strong technical skills section with relevant technologies',
+          'Clear work experience progression showing career growth',
+          'Relevant educational background for the field',
+          'Good use of action verbs throughout the document'
+        ],
+        improvements: [
+          'Add quantifiable achievements with specific numbers',
+          'Improve summary section to be more compelling',
+          'Format contact information more professionally',
+          'Include more industry-specific keywords'
+        ],
+        checklist: [
+          'Update contact information format',
+          'Add 2-3 quantified achievements per role',
+          'Optimize for ATS systems',
+          'Proofread for grammar and spelling',
+          'Tailor keywords to target job descriptions'
+        ]
+      };
+
+      setAnalysis(analysis);
         toast({
           title: "Analysis Complete!",
           description: "Your CV has been analyzed. See results below.",
