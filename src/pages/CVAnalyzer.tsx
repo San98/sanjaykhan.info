@@ -311,11 +311,9 @@ const CVPro = () => {
                     className="hidden"
                     id="cv-upload"
                   />
-                  <label htmlFor="cv-upload">
-                    <Button 
-                      type="button" 
-                      variant="outline"
-                      className="font-semibold px-5 py-2 rounded-lg transition-all text-sm"
+                  <label htmlFor="cv-upload" className="cursor-pointer">
+                    <span 
+                      className="inline-flex items-center justify-center font-semibold px-5 py-2 rounded-lg transition-all text-sm border"
                       style={{ 
                         backgroundColor: 'hsl(220 20% 95%)', 
                         color: 'hsl(220 30% 15%)',
@@ -323,7 +321,7 @@ const CVPro = () => {
                       }}
                     >
                       Select File
-                    </Button>
+                    </span>
                   </label>
                   <p className="text-xs mt-3" style={{ color: 'hsl(220 20% 45%)' }}>Supports PDF, DOC, DOCX up to 5MB</p>
                 </div>
