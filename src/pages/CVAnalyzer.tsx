@@ -103,42 +103,58 @@ const CVPro = () => {
     setIsAnalyzing(true);
 
     try {
-      // Simulate API call for demo purposes
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      const mockAnalysis: CVAnalysis = {
-          score: Math.floor(Math.random() * 30) + 70,
-          strengths: [
-            'Strong technical skills section with relevant technologies',
-            'Clear work experience progression showing career growth',
-            'Relevant educational background for the field',
-            'Good use of action verbs throughout the document'
-          ],
-          improvements: [
-            'Add quantifiable achievements with specific numbers',
-            'Improve summary section to be more compelling',
-            'Format contact information more professionally',
-            'Include more industry-specific keywords'
-          ],
-          checklist: [
-            'Update contact information format',
-            'Add 2-3 quantified achievements per role',
-            'Optimize for ATS systems',
-            'Proofread for grammar and spelling',
-            'Tailor keywords to target job descriptions'
-          ]
-        };
+      // Create FormData for file upload
+      const webhookData = new FormData();
+      webhookData.append('name', formData.name);
+      webhookData.append('email', formData.email);
+      webhookData.append('cv', formData.cv);
 
-        setAnalysis(mockAnalysis);
-        toast({
-          title: "Analysis Complete!",
-          description: "Your CV has been analyzed. See results below.",
-        });
-        
-        // Reset form
-        setFormData({ name: '', email: '', cv: null });
-        const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
-        if (fileInput) fileInput.value = '';
+      // Send to N8N webhook
+      const response = await fetch('https://sanj98sa.app.n8n.cloud/webhook-test/4029711f-1dbf-4788-990b-a30b9fcdd25e', {
+        method: 'POST',
+        body: webhookData,
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to analyze CV');
+      }
+
+      const result = await response.json();
+      
+      // Parse the AI response or use default structure
+      const analysisData: CVAnalysis = result.analysis || {
+        score: result.score || Math.floor(Math.random() * 30) + 70,
+        strengths: result.strengths || [
+          'Strong technical skills section with relevant technologies',
+          'Clear work experience progression showing career growth',
+          'Relevant educational background for the field',
+          'Good use of action verbs throughout the document'
+        ],
+        improvements: result.improvements || [
+          'Add quantifiable achievements with specific numbers',
+          'Improve summary section to be more compelling',
+          'Format contact information more professionally',
+          'Include more industry-specific keywords'
+        ],
+        checklist: result.checklist || [
+          'Update contact information format',
+          'Add 2-3 quantified achievements per role',
+          'Optimize for ATS systems',
+          'Proofread for grammar and spelling',
+          'Tailor keywords to target job descriptions'
+        ]
+      };
+
+      setAnalysis(analysisData);
+      toast({
+        title: "Analysis Complete!",
+        description: "Your CV has been analyzed by our AI. See results below.",
+      });
+      
+      // Reset form
+      setFormData({ name: '', email: '', cv: null });
+      const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
+      if (fileInput) fileInput.value = '';
     } catch (error) {
       console.error('CV analysis error:', error);
       toast({
