@@ -1,87 +1,67 @@
 import { useState } from 'react';
-import { ArrowLeft, CheckCircle, AlertTriangle, Download } from 'lucide-react';
+import { ArrowLeft, CheckCircle, AlertTriangle, Loader2, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import Navigation from '@/components/Navigation';
 import { useNavigate } from 'react-router-dom';
-import { supabase } from '@/integrations/supabase/client';
 
 interface CVAnalysis {
   score: number;
-  positives: string[];
-  negatives: string[];
+  strengths: string[];
+  improvements: string[];
+  checklist: string[];
 }
 
 interface PricingPlan {
-  id: 'basic' | 'premium' | 'unlimited';
+  id: string;
   name: string;
   price: number;
   description: string;
   features: string[];
+  popular?: boolean;
 }
 
 const pricingPlans: PricingPlan[] = [
   {
     id: 'basic',
-    name: 'Basic Enhancement',
+    name: '1 CV',
     price: 49,
-    description: 'One enhanced CV with professional formatting',
+    description: 'Professional CV enhancement',
     features: ['Professional formatting', 'ATS optimization', 'Email delivery', 'PDF download']
   },
   {
     id: 'premium',
-    name: 'Premium Package',
+    name: '2 Variants',
     price: 99,
-    description: 'Two CV variants tailored for different roles',
-    features: ['2 CV variants', 'Industry-specific optimization', 'Cover letter template', 'Priority support']
+    description: 'Multiple CV versions for different roles',
+    features: ['2 CV variants', 'Industry-specific optimization', 'Cover letter template', 'Priority support'],
+    popular: true
   },
   {
     id: 'unlimited',
-    name: 'Unlimited Revisions',
+    name: 'Unlimited',
     price: 199,
-    description: 'Unlimited revisions until you\'re completely satisfied',
-    features: ['Unlimited revisions', 'Personal consultation', 'LinkedIn profile optimization', 'Career guidance']
+    description: 'Unlimited enhancements until perfect',
+    features: ['Unlimited revisions', 'Personal consultation', 'LinkedIn optimization', 'Career guidance']
   }
 ];
 
-const CVAnalyzer = () => {
+const CVPro = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
-  const [cvForm, setCvForm] = useState({ name: '', email: '', cv: null as File | null });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [responseMessage, setResponseMessage] = useState('');
+  const [formData, setFormData] = useState({ name: '', email: '', cv: null as File | null });
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [isEnhancing, setIsEnhancing] = useState(false);
   const [analysis, setAnalysis] = useState<CVAnalysis | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
-  const [submissionId, setSubmissionId] = useState<string | null>(null);
-
-  // Test function to show analysis results without uploading
-  const showTestAnalysis = () => {
-    const testAnalysis: CVAnalysis = {
-      score: 78,
-      positives: [
-        'Strong technical skills section',
-        'Clear work experience progression',
-        'Relevant educational background',
-        'Good use of action verbs'
-      ],
-      negatives: [
-        'Missing quantifiable achievements',
-        'Could improve summary section',
-        'Contact information needs formatting'
-      ]
-    };
-    setAnalysis(testAnalysis);
-    setSubmissionId('test-id');
-  };
 
   const handleCVSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!cvForm.name || !cvForm.email || !cvForm.cv) {
+    if (!formData.name || !formData.email || !formData.cv) {
       toast({
         title: "Error",
         description: "Please fill in all fields and upload a CV",
@@ -90,7 +70,7 @@ const CVAnalyzer = () => {
       return;
     }
 
-    if (cvForm.cv.type !== 'application/pdf') {
+    if (formData.cv.type !== 'application/pdf') {
       toast({
         title: "Error", 
         description: "Please upload a PDF file only",
@@ -99,103 +79,72 @@ const CVAnalyzer = () => {
       return;
     }
 
-    setIsSubmitting(true);
-    setResponseMessage('');
+    setIsAnalyzing(true);
 
     try {
-      // Store submission in Supabase first
-      const { data: submission, error: dbError } = await supabase
-        .from('cv_submissions')
-        .insert({
-          name: cvForm.name,
-          email: cvForm.email,
-          cv_filename: cvForm.cv.name,
-          status: 'pending'
-        })
-        .select()
-        .single();
+      const webhookFormData = new FormData();
+      webhookFormData.append('name', formData.name);
+      webhookFormData.append('email', formData.email);
+      webhookFormData.append('cv', formData.cv);
 
-      if (dbError) {
-        console.error('Database error:', dbError);
-        throw new Error('Failed to save submission');
-      }
-
-      setSubmissionId(submission.id);
-
-      const formData = new FormData();
-      formData.append('Name', cvForm.name);
-      formData.append('Email', cvForm.email);
-      formData.append('CV', cvForm.cv);
-      formData.append('submissionId', submission.id);
-
-      const webhookUrl = 'https://sanj98sa.app.n8n.cloud/webhook/4c4cae2f-d6ff-43f2-837e-e3fd30fcf575';
-
-      const response = await fetch(webhookUrl, {
+      const response = await fetch('/cvpro/analyze', {
         method: 'POST',
-        body: formData,
-        mode: 'cors',
+        body: webhookFormData,
       });
 
       if (response.ok) {
-        const responseData = await response.json().catch(() => ({}));
-        
-        // For demo purposes, show mock analysis results
-        // In real implementation, N8N would return these values
+        // For demo purposes, showing mock analysis
+        // In real implementation, this would come from the backend
         const mockAnalysis: CVAnalysis = {
-          score: Math.floor(Math.random() * 30) + 65, // Random score between 65-95
-          positives: [
-            'Strong technical skills section',
-            'Clear work experience progression',
-            'Relevant educational background',
-            'Good use of action verbs'
+          score: Math.floor(Math.random() * 30) + 70,
+          strengths: [
+            'Strong technical skills section with relevant technologies',
+            'Clear work experience progression showing career growth',
+            'Relevant educational background for the field',
+            'Good use of action verbs throughout the document'
           ],
-          negatives: [
-            'Missing quantifiable achievements',
-            'Could improve summary section',
-            'Contact information needs formatting'
+          improvements: [
+            'Add quantifiable achievements with specific numbers',
+            'Improve summary section to be more compelling',
+            'Format contact information more professionally',
+            'Include more industry-specific keywords'
+          ],
+          checklist: [
+            'Update contact information format',
+            'Add 2-3 quantified achievements per role',
+            'Optimize for ATS systems',
+            'Proofread for grammar and spelling',
+            'Tailor keywords to target job descriptions'
           ]
         };
-
-        // Update submission with analysis results
-        await supabase
-          .from('cv_submissions')
-          .update({
-            score: mockAnalysis.score,
-            positives: mockAnalysis.positives,
-            negatives: mockAnalysis.negatives,
-            status: 'analyzed'
-          })
-          .eq('id', submission.id);
 
         setAnalysis(mockAnalysis);
         toast({
           title: "Analysis Complete!",
           description: "Your CV has been analyzed. See results below.",
         });
-        setCvForm({ name: '', email: '', cv: null });
         
-        // Reset file input
+        // Reset form
+        setFormData({ name: '', email: '', cv: null });
         const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
         if (fileInput) fileInput.value = '';
       } else {
-        throw new Error(`Server error: ${response.status}`);
+        throw new Error(`Analysis failed: ${response.status}`);
       }
     } catch (error) {
-      console.error('CV submission error:', error);
-      const errorMessage = error instanceof Error ? error.message : 'Submission failed. Please try again.';
+      console.error('CV analysis error:', error);
       toast({
         title: "Error",
-        description: errorMessage,
+        description: "Analysis failed. Please try again.",
         variant: "destructive",
       });
-      setResponseMessage('Submission failed. Please try again.');
     } finally {
-      setIsSubmitting(false);
+      setIsAnalyzing(false);
     }
   };
 
-  const handlePlanSelection = async (plan: PricingPlan) => {
-    if (!submissionId) {
+  const handleEnhancement = async (plan: PricingPlan) => {
+    if (!formData.email && !analysis) {
       toast({
         title: "Error",
         description: "Please analyze your CV first",
@@ -205,25 +154,44 @@ const CVAnalyzer = () => {
     }
 
     setSelectedPlan(plan.id);
-    
-    // Update submission with selected plan
-    await supabase
-      .from('cv_submissions')
-      .update({
-        selected_plan: plan.id,
-        plan_price: plan.price * 100 // Convert to halalas
-      })
-      .eq('id', submissionId);
+    setIsEnhancing(true);
 
-    // TODO: Integrate with Stripe for payment processing
-    toast({
-      title: "Plan Selected",
-      description: `${plan.name} selected. Payment integration coming soon!`,
-    });
+    try {
+      const response = await fetch('/cvpro/enhance', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: formData.email,
+          plan: plan.id,
+          planName: plan.name,
+          price: plan.price
+        }),
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Enhancement Started!",
+          description: `Your ${plan.name} plan has been activated. You'll receive your enhanced CV via email.`,
+        });
+      } else {
+        throw new Error(`Enhancement failed: ${response.status}`);
+      }
+    } catch (error) {
+      console.error('Enhancement error:', error);
+      toast({
+        title: "Error",
+        description: "Enhancement failed. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsEnhancing(false);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white">
       <Navigation />
       
       <div className="pt-24 pb-20 px-6">
@@ -231,198 +199,209 @@ const CVAnalyzer = () => {
           <Button
             variant="ghost"
             onClick={() => navigate('/flowforgeai')}
-            className="mb-12 text-accent hover:text-accent/80"
+            className="mb-8 text-gray-600 hover:text-gray-800"
           >
             <ArrowLeft className="w-5 h-5 mr-2" />
             Back to FlowForgeAI
           </Button>
           
-          <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Free AI-Powered CV Analyzer
+          {/* Header */}
+          <div className="text-center mb-12">
+            <h1 className="text-5xl font-bold text-gray-900 mb-4">
+              CV-Pro
             </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Experience our automation in action. Upload your CV and get a comprehensive analysis powered by AI. 
-              We'll review your resume and provide detailed feedback via email.
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              AI-powered CV Analyzer + Enhancer
+            </p>
+            <p className="text-gray-500 mt-2">
+              Upload your CV, get instant AI feedback, and enhance it professionally
             </p>
           </div>
           
-          {/* Temporary Test Button */}
-          <div className="text-center mb-8">
-            <Button 
-              onClick={showTestAnalysis}
-              variant="outline"
-              className="bg-accent/10 text-accent hover:bg-accent/20"
-            >
-              👀 Preview Analysis Results
-            </Button>
-          </div>
-          
-          <Card className="max-w-xl mx-auto border-accent/20">
+          {/* CV Upload Form */}
+          <Card className="max-w-xl mx-auto shadow-lg border border-gray-200 rounded-xl mb-12">
+            <CardHeader className="text-center">
+              <CardTitle className="text-2xl">Upload Your CV</CardTitle>
+            </CardHeader>
             <CardContent className="p-8">
               <form onSubmit={handleCVSubmit} className="space-y-6">
                 <Input
                   type="text"
                   placeholder="Your Name"
                   required
-                  value={cvForm.name}
-                  onChange={(e) => setCvForm({...cvForm, name: e.target.value})}
+                  value={formData.name}
+                  onChange={(e) => setFormData({...formData, name: e.target.value})}
+                  className="h-12"
                 />
                 <Input
                   type="email"
                   placeholder="Your Email"
                   required
-                  value={cvForm.email}
-                  onChange={(e) => setCvForm({...cvForm, email: e.target.value})}
+                  value={formData.email}
+                  onChange={(e) => setFormData({...formData, email: e.target.value})}
+                  className="h-12"
                 />
                 <div>
-                  <label className="block text-left text-muted-foreground mb-2">Upload your CV:</label>
                   <Input
                     type="file"
                     accept=".pdf"
                     required
-                    onChange={(e) => setCvForm({...cvForm, cv: e.target.files?.[0] || null})}
+                    onChange={(e) => setFormData({...formData, cv: e.target.files?.[0] || null})}
+                    className="h-12"
                   />
-                  <p className="text-xs text-left mt-2 text-muted-foreground">Please upload PDF files only.</p>
+                  <p className="text-sm text-gray-500 mt-2">PDF files only</p>
                 </div>
                 <Button 
                   type="submit" 
-                  disabled={isSubmitting}
-                  className="w-full bg-accent text-accent-foreground hover:bg-accent/90 px-8 py-4 text-lg"
+                  disabled={isAnalyzing}
+                  className="w-full h-12 text-lg bg-blue-600 hover:bg-blue-700"
                 >
-                  {isSubmitting ? 'Analyzing...' : 'Analyze My CV'}
+                  {isAnalyzing ? (
+                    <>
+                      <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                      Analyzing...
+                    </>
+                  ) : (
+                    'Analyze My CV'
+                  )}
                 </Button>
               </form>
-              {responseMessage && (
-                <div className={`mt-6 text-lg ${responseMessage.includes('failed') ? 'text-destructive' : 'text-accent'}`}>
-                  {responseMessage}
-                </div>
-              )}
             </CardContent>
           </Card>
 
           {/* Analysis Results */}
           {analysis && (
-            <div className="mt-16 max-w-4xl mx-auto">
-              <Card className="border-accent/20">
-                <CardHeader>
-                  <CardTitle className="text-center text-2xl font-bold">
-                    Your CV Analysis Results
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-8">
-                  {/* CV Score */}
-                  <div className="text-center">
-                    <div className="relative inline-flex items-center justify-center w-32 h-32 mb-4">
-                      <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 120 120">
-                        <circle
-                          cx="60"
-                          cy="60"
-                          r="50"
-                          stroke="currentColor"
-                          strokeWidth="8"
-                          fill="none"
-                          className="text-muted"
-                        />
-                        <circle
-                          cx="60"
-                          cy="60"
-                          r="50"
-                          stroke="currentColor"
-                          strokeWidth="8"
-                          fill="none"
-                          strokeLinecap="round"
-                          className="text-accent"
-                          strokeDasharray={`${(analysis.score / 100) * 314} 314`}
-                        />
-                      </svg>
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="text-3xl font-bold text-accent">{analysis.score}</span>
-                      </div>
+            <div className="space-y-8">
+              {/* Score Display */}
+              <Card className="shadow-lg border border-gray-200 rounded-xl">
+                <CardContent className="p-8 text-center">
+                  <div className="inline-flex items-center justify-center w-32 h-32 mb-4 relative">
+                    <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 120 120">
+                      <circle
+                        cx="60"
+                        cy="60"
+                        r="50"
+                        stroke="#e5e7eb"
+                        strokeWidth="8"
+                        fill="none"
+                      />
+                      <circle
+                        cx="60"
+                        cy="60"
+                        r="50"
+                        stroke="#3b82f6"
+                        strokeWidth="8"
+                        fill="none"
+                        strokeLinecap="round"
+                        strokeDasharray={`${(analysis.score / 100) * 314} 314`}
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <span className="text-3xl font-bold text-blue-600">{analysis.score}/100</span>
                     </div>
-                    <h3 className="text-xl font-semibold mb-2">CV Score</h3>
-                    <p className="text-muted-foreground">
-                      {analysis.score >= 85 ? 'Excellent!' : analysis.score >= 70 ? 'Good!' : 'Needs Improvement'}
-                    </p>
                   </div>
-
-                  {/* Positives and Negatives Table */}
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <Card className="border-green-200">
-                      <CardHeader className="pb-4">
-                        <CardTitle className="flex items-center gap-2 text-green-700">
-                          <CheckCircle className="w-5 h-5" />
-                          Strengths
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <ul className="space-y-3">
-                          {analysis.positives.map((positive, index) => (
-                            <li key={index} className="flex items-start gap-2">
-                              <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                              <span className="text-sm">{positive}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </CardContent>
-                    </Card>
-
-                    <Card className="border-orange-200">
-                      <CardHeader className="pb-4">
-                        <CardTitle className="flex items-center gap-2 text-orange-700">
-                          <AlertTriangle className="w-5 h-5" />
-                          Areas for Improvement
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <ul className="space-y-3">
-                          {analysis.negatives.map((negative, index) => (
-                            <li key={index} className="flex items-start gap-2">
-                              <AlertTriangle className="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0" />
-                              <span className="text-sm">{negative}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </CardContent>
-                    </Card>
-                  </div>
+                  <h3 className="text-2xl font-bold mb-2">CV Score</h3>
+                  <p className="text-gray-600">
+                    {analysis.score >= 85 ? 'Excellent CV!' : analysis.score >= 70 ? 'Good CV with room for improvement' : 'Needs significant improvement'}
+                  </p>
                 </CardContent>
               </Card>
 
-              {/* Enhancement Offer */}
+              {/* Feedback Grid */}
+              <div className="grid md:grid-cols-3 gap-6">
+                {/* Strengths */}
+                <Card className="shadow-lg border border-green-200 rounded-xl">
+                  <CardHeader className="pb-4">
+                    <CardTitle className="flex items-center gap-2 text-green-700">
+                      <CheckCircle className="w-5 h-5" />
+                      Key Strengths
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-3">
+                      {analysis.strengths.map((strength, index) => (
+                        <li key={index} className="flex items-start gap-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{strength}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+
+                {/* Improvements */}
+                <Card className="shadow-lg border border-orange-200 rounded-xl">
+                  <CardHeader className="pb-4">
+                    <CardTitle className="flex items-center gap-2 text-orange-700">
+                      <AlertTriangle className="w-5 h-5" />
+                      Key Improvements
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-3">
+                      {analysis.improvements.map((improvement, index) => (
+                        <li key={index} className="flex items-start gap-2">
+                          <AlertTriangle className="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{improvement}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+
+                {/* Actionable Checklist */}
+                <Card className="shadow-lg border border-blue-200 rounded-xl">
+                  <CardHeader className="pb-4">
+                    <CardTitle className="flex items-center gap-2 text-blue-700">
+                      <Star className="w-5 h-5" />
+                      Actionable Checklist
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-3">
+                      {analysis.checklist.map((item, index) => (
+                        <li key={index} className="flex items-start gap-2">
+                          <div className="w-4 h-4 border border-blue-500 rounded mt-0.5 flex-shrink-0"></div>
+                          <span className="text-sm text-gray-700">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Enhancement CTA */}
               <div className="mt-12 text-center">
-                <h2 className="text-3xl font-bold text-foreground mb-4">
-                  Ready to Get an Enhanced CV?
+                <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                  Want a professionally enhanced CV?
                 </h2>
-                <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+                <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
                   Choose from our professional enhancement packages to get a perfectly formatted, 
                   ATS-optimized CV that stands out to employers.
                 </p>
 
-                {/* Pricing Plans */}
+                {/* Pricing Cards */}
                 <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
                   {pricingPlans.map((plan) => (
                     <Card 
                       key={plan.id} 
-                      className={`relative border-2 transition-all hover:shadow-lg ${
-                        selectedPlan === plan.id 
-                          ? 'border-accent bg-accent/5' 
-                          : plan.id === 'premium' 
-                            ? 'border-accent/50 bg-accent/5' 
-                            : 'border-border hover:border-accent/30'
+                      className={`relative shadow-lg rounded-xl border-2 transition-all hover:shadow-xl ${
+                        plan.popular
+                          ? 'border-blue-500 bg-blue-50' 
+                          : 'border-gray-200 hover:border-blue-300'
                       }`}
                     >
-                      {plan.id === 'premium' && (
-                        <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-accent text-accent-foreground">
+                      {plan.popular && (
+                        <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white">
                           Most Popular
                         </Badge>
                       )}
                       <CardHeader className="text-center">
-                        <CardTitle className="text-xl">{plan.name}</CardTitle>
-                        <div className="text-3xl font-bold text-accent">
-                          {plan.price} <span className="text-lg font-normal text-muted-foreground">SAR</span>
+                        <CardTitle className="text-xl font-bold">{plan.name}</CardTitle>
+                        <div className="text-3xl font-bold text-blue-600">
+                          SAR {plan.price}
                         </div>
-                        <p className="text-sm text-muted-foreground">{plan.description}</p>
+                        <p className="text-sm text-gray-600">{plan.description}</p>
                       </CardHeader>
                       <CardContent className="space-y-4">
                         <ul className="space-y-2">
@@ -434,48 +413,26 @@ const CVAnalyzer = () => {
                           ))}
                         </ul>
                         <Button 
-                          onClick={() => handlePlanSelection(plan)}
-                          className={`w-full ${
-                            selectedPlan === plan.id 
-                              ? 'bg-accent text-accent-foreground' 
-                              : 'bg-primary text-primary-foreground hover:bg-primary/90'
+                          onClick={() => handleEnhancement(plan)}
+                          disabled={isEnhancing && selectedPlan === plan.id}
+                          className={`w-full h-12 ${
+                            plan.popular 
+                              ? 'bg-blue-600 hover:bg-blue-700' 
+                              : 'bg-gray-800 hover:bg-gray-900'
                           }`}
-                          disabled={selectedPlan === plan.id}
                         >
-                          {selectedPlan === plan.id ? 'Selected' : 'Choose Plan'}
+                          {isEnhancing && selectedPlan === plan.id ? (
+                            <>
+                              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                              Processing...
+                            </>
+                          ) : (
+                            'Pay & Enhance'
+                          )}
                         </Button>
                       </CardContent>
                     </Card>
                   ))}
-                </div>
-              </div>
-            </div>
-          )}
-          
-          {!analysis && (
-            <div className="mt-16 text-center">
-              <h2 className="text-2xl font-bold text-foreground mb-4">How it works</h2>
-              <div className="grid md:grid-cols-3 gap-8 max-w-3xl mx-auto">
-                <div className="text-center">
-                  <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-accent font-bold">1</span>
-                  </div>
-                  <h3 className="font-semibold mb-2">Upload</h3>
-                  <p className="text-sm text-muted-foreground">Upload your CV in PDF format</p>
-                </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-accent font-bold">2</span>
-                  </div>
-                  <h3 className="font-semibold mb-2">Analyze</h3>
-                  <p className="text-sm text-muted-foreground">Our AI analyzes your resume structure and content</p>
-                </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-accent font-bold">3</span>
-                  </div>
-                  <h3 className="font-semibold mb-2">Receive</h3>
-                  <p className="text-sm text-muted-foreground">Get detailed feedback and suggestions via email</p>
                 </div>
               </div>
             </div>
@@ -486,4 +443,4 @@ const CVAnalyzer = () => {
   );
 };
 
-export default CVAnalyzer;
+export default CVPro;
