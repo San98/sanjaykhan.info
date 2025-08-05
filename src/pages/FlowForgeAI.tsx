@@ -175,8 +175,8 @@ const FlowForgeAI = () => {
               AI-Powered Analysis
             </div>
             <h1 className="text-5xl md:text-6xl font-extrabold leading-tight" style={{ color: '#1f2937' }}>
-              AI-Powered
-              <span style={{ color: '#2563eb' }}> GenAI Training</span>
+              AI-Powered<br />
+              <span style={{ color: '#2563eb' }}>GenAI Training</span><br />
               and Solutions
             </h1>
             <p className="text-lg" style={{ color: '#6b7280' }}>
@@ -194,45 +194,43 @@ const FlowForgeAI = () => {
               >
                 Explore Courses
               </Button>
-              <Link to="/cv-analyzer">
-                <Button 
-                  variant="outline"
-                  className="font-semibold px-8 py-3 rounded-lg transition-all"
-                  style={{ 
-                    backgroundColor: '#ffffff', 
-                    color: '#374151', 
-                    borderColor: '#d1d5db'
-                  }}
-                >
-                  Try CV-Pro
-                </Button>
-              </Link>
             </div>
           </div>
 
-          {/* CV-Pro Quick Access Card */}
-          <div className="p-6 rounded-2xl" style={{ 
+          {/* CV-Pro Quick Access Card - Highlighted */}
+          <div className="p-8 rounded-2xl border-2 relative" style={{ 
             backgroundColor: '#ffffff', 
-            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)'
+            boxShadow: '0 25px 50px -12px rgba(37, 99, 235, 0.4)',
+            borderColor: '#2563eb'
           }}>
-            <div className="rounded-xl p-8 text-center">
+            {/* Highlight Badge */}
+            <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+              <span className="px-4 py-2 rounded-full text-sm font-bold" style={{ 
+                backgroundColor: '#2563eb', 
+                color: '#ffffff'
+              }}>
+                ⭐ Try Our Popular CV Analyzer
+              </span>
+            </div>
+            <div className="rounded-xl p-6 text-center">
               <h2 className="text-2xl font-bold mb-6" style={{ color: '#1f2937' }}>Quick Access: CV-Pro</h2>
               <div className="space-y-4">
                 <div className="border-2 border-dashed rounded-xl p-6 text-center" style={{ 
-                  borderColor: '#d1d5db'
+                  borderColor: '#2563eb',
+                  backgroundColor: '#f0f9ff'
                 }}>
                   <div className="flex justify-center items-center mb-4">
-                    <Upload className="w-12 h-12" style={{ color: '#9ca3af', fontSize: '48px' }} />
+                    <Upload className="w-12 h-12" style={{ color: '#2563eb', fontSize: '48px' }} />
                   </div>
                   <h3 className="text-lg font-bold" style={{ color: '#1f2937' }}>AI CV Analyzer</h3>
                   <p className="mt-1 mb-4 text-sm" style={{ color: '#6b7280' }}>Get instant feedback on your resume</p>
                 </div>
                 <Link to="/cv-analyzer">
-                  <Button className="w-full font-semibold px-6 py-3 rounded-lg transition-all" style={{ 
+                  <Button className="w-full font-bold px-6 py-4 rounded-lg transition-all text-lg shadow-lg" style={{ 
                     backgroundColor: '#2563eb', 
                     color: '#ffffff'
                   }}>
-                    Analyze My CV Now
+                    🚀 Analyze My CV Now - FREE
                   </Button>
                 </Link>
               </div>
