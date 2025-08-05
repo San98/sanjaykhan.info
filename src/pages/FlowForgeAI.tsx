@@ -148,8 +148,9 @@ const FlowForgeAI = () => {
 
   return (
     <div style={{
-      background: 'linear-gradient(135deg, hsl(214 100% 90%), hsl(0 0% 100%))',
-      fontFamily: 'Inter, sans-serif'
+      background: 'linear-gradient(135deg, #dbeafe, #ffffff)',
+      fontFamily: 'Inter, sans-serif',
+      minHeight: '100vh'
     }}>
       <Navigation />
       
@@ -157,29 +158,36 @@ const FlowForgeAI = () => {
       <main className="container mx-auto px-4 py-12">
         <header className="flex justify-between items-center mb-16">
           <div className="flex items-center space-x-2">
-            <span className="material-icons text-primary text-3xl">auto_awesome</span>
-            <span className="text-2xl font-bold text-foreground">FlowForgeAI</span>
+            <span className="material-icons text-3xl" style={{ color: '#2563eb', fontSize: '32px' }}>auto_awesome</span>
+            <span className="text-2xl font-bold" style={{ color: '#1f2937' }}>FlowForgeAI</span>
           </div>
         </header>
 
         <div className="grid md:grid-cols-2 gap-16 items-center">
           <div className="space-y-6">
-            <div className="inline-flex items-center bg-secondary text-primary font-semibold px-4 py-2 rounded-full">
+            <div className="inline-flex items-center font-semibold px-4 py-2 rounded-full" style={{ 
+              backgroundColor: '#dbeafe', 
+              color: '#1d4ed8' 
+            }}>
               <span className="material-icons mr-2">spark</span>
               AI-Powered Analysis
             </div>
-            <h1 className="text-5xl md:text-6xl font-extrabold text-foreground leading-tight">
+            <h1 className="text-5xl md:text-6xl font-extrabold leading-tight" style={{ color: '#1f2937' }}>
               AI-Powered
-              <span className="text-primary"> GenAI Training</span>
+              <span style={{ color: '#2563eb' }}> GenAI Training</span>
               and Solutions
             </h1>
-            <p className="text-muted-foreground text-lg">
+            <p className="text-lg" style={{ color: '#6b7280' }}>
               Master AI with our comprehensive courses. From beginner foundations to advanced agent development, 
               we provide the tools and expertise to transform your workflow.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
               <Button 
-                className="bg-primary text-primary-foreground font-semibold px-8 py-3 rounded-lg shadow-md hover:bg-primary/90 transition-all"
+                className="font-semibold px-8 py-3 rounded-lg shadow-md transition-all"
+                style={{ 
+                  backgroundColor: '#2563eb', 
+                  color: '#ffffff'
+                }}
                 onClick={() => document.getElementById('courses')?.scrollIntoView({ behavior: 'smooth' })}
               >
                 Explore Courses
@@ -187,7 +195,12 @@ const FlowForgeAI = () => {
               <Link to="/cv-analyzer">
                 <Button 
                   variant="outline"
-                  className="bg-card text-foreground font-semibold px-8 py-3 rounded-lg border border-border hover:bg-secondary transition-all"
+                  className="font-semibold px-8 py-3 rounded-lg transition-all"
+                  style={{ 
+                    backgroundColor: '#ffffff', 
+                    color: '#374151', 
+                    borderColor: '#d1d5db'
+                  }}
                 >
                   Try CV-Pro
                 </Button>
@@ -196,19 +209,27 @@ const FlowForgeAI = () => {
           </div>
 
           {/* CV-Pro Quick Access Card */}
-          <div className="bg-card p-6 rounded-2xl shadow-[var(--shadow-card)]">
+          <div className="p-6 rounded-2xl" style={{ 
+            backgroundColor: '#ffffff', 
+            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)'
+          }}>
             <div className="rounded-xl p-8 text-center">
-              <h2 className="text-2xl font-bold text-foreground mb-6">Quick Access: CV-Pro</h2>
+              <h2 className="text-2xl font-bold mb-6" style={{ color: '#1f2937' }}>Quick Access: CV-Pro</h2>
               <div className="space-y-4">
-                <div className="border-2 border-dashed border-border rounded-xl p-6 text-center">
+                <div className="border-2 border-dashed rounded-xl p-6 text-center" style={{ 
+                  borderColor: '#d1d5db'
+                }}>
                   <div className="flex justify-center items-center mb-4">
-                    <Upload className="w-12 h-12 text-muted-foreground" />
+                    <Upload className="w-12 h-12" style={{ color: '#9ca3af', fontSize: '48px' }} />
                   </div>
-                  <h3 className="text-lg font-bold text-foreground">AI CV Analyzer</h3>
-                  <p className="text-muted-foreground mt-1 mb-4 text-sm">Get instant feedback on your resume</p>
+                  <h3 className="text-lg font-bold" style={{ color: '#1f2937' }}>AI CV Analyzer</h3>
+                  <p className="mt-1 mb-4 text-sm" style={{ color: '#6b7280' }}>Get instant feedback on your resume</p>
                 </div>
                 <Link to="/cv-analyzer">
-                  <Button className="w-full bg-primary text-primary-foreground font-semibold px-6 py-3 rounded-lg hover:bg-primary/90 transition-all">
+                  <Button className="w-full font-semibold px-6 py-3 rounded-lg transition-all" style={{ 
+                    backgroundColor: '#2563eb', 
+                    color: '#ffffff'
+                  }}>
                     Analyze My CV Now
                   </Button>
                 </Link>
@@ -219,11 +240,11 @@ const FlowForgeAI = () => {
       </main>
 
       {/* Courses Section */}
-      <section id="courses" className="py-20 px-6 bg-card">
+      <section id="courses" className="py-20 px-6" style={{ backgroundColor: '#ffffff' }}>
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-extrabold text-foreground">Unlock the Power of GenAI</h2>
-            <p className="mt-4 text-lg text-muted-foreground">Weekend Courses for Every Skill Level</p>
+            <h2 className="text-4xl font-extrabold" style={{ color: '#1f2937' }}>Unlock the Power of GenAI</h2>
+            <p className="mt-4 text-lg" style={{ color: '#6b7280' }}>Weekend Courses for Every Skill Level</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
