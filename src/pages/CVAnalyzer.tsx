@@ -82,20 +82,10 @@ const CVPro = () => {
     setIsAnalyzing(true);
 
     try {
-      const webhookFormData = new FormData();
-      webhookFormData.append('name', formData.name);
-      webhookFormData.append('email', formData.email);
-      webhookFormData.append('cv', formData.cv);
-
-      const response = await fetch('/cvpro/analyze', {
-        method: 'POST',
-        body: webhookFormData,
-      });
-
-      if (response.ok) {
-        // For demo purposes, showing mock analysis
-        // In real implementation, this would come from the backend
-        const mockAnalysis: CVAnalysis = {
+      // Simulate API call for demo purposes
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      const mockAnalysis: CVAnalysis = {
           score: Math.floor(Math.random() * 30) + 70,
           strengths: [
             'Strong technical skills section with relevant technologies',
@@ -128,9 +118,6 @@ const CVPro = () => {
         setFormData({ name: '', email: '', cv: null });
         const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
         if (fileInput) fileInput.value = '';
-      } else {
-        throw new Error(`Analysis failed: ${response.status}`);
-      }
     } catch (error) {
       console.error('CV analysis error:', error);
       toast({
@@ -157,27 +144,13 @@ const CVPro = () => {
     setIsEnhancing(true);
 
     try {
-      const response = await fetch('/cvpro/enhance', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          email: formData.email,
-          plan: plan.id,
-          planName: plan.name,
-          price: plan.price
-        }),
+      // Simulate enhancement request for demo purposes
+      await new Promise(resolve => setTimeout(resolve, 1500));
+      
+      toast({
+        title: "Enhancement Started!",
+        description: `Your ${plan.name} plan has been activated. You'll receive your enhanced CV via email.`,
       });
-
-      if (response.ok) {
-        toast({
-          title: "Enhancement Started!",
-          description: `Your ${plan.name} plan has been activated. You'll receive your enhanced CV via email.`,
-        });
-      } else {
-        throw new Error(`Enhancement failed: ${response.status}`);
-      }
     } catch (error) {
       console.error('Enhancement error:', error);
       toast({
@@ -191,7 +164,7 @@ const CVPro = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-gradient-primary">
       <Navigation />
       
       <div className="pt-24 pb-20 px-6">
@@ -199,7 +172,7 @@ const CVPro = () => {
           <Button
             variant="ghost"
             onClick={() => navigate('/flowforgeai')}
-            className="mb-8 text-gray-600 hover:text-gray-800"
+            className="mb-8 text-primary-foreground/80 hover:text-primary-foreground"
           >
             <ArrowLeft className="w-5 h-5 mr-2" />
             Back to FlowForgeAI
@@ -207,21 +180,21 @@ const CVPro = () => {
           
           {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-5xl font-bold text-gray-900 mb-4">
+            <h1 className="text-5xl font-bold text-white mb-4">
               CV-Pro
             </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
               AI-powered CV Analyzer + Enhancer
             </p>
-            <p className="text-gray-500 mt-2">
+            <p className="text-primary-foreground/60 mt-2">
               Upload your CV, get instant AI feedback, and enhance it professionally
             </p>
           </div>
           
           {/* CV Upload Form */}
-          <Card className="max-w-xl mx-auto shadow-lg border border-gray-200 rounded-xl mb-12">
+          <Card className="max-w-xl mx-auto glass-card border border-white/20 rounded-xl mb-12">
             <CardHeader className="text-center">
-              <CardTitle className="text-2xl">Upload Your CV</CardTitle>
+              <CardTitle className="text-2xl text-white">Upload Your CV</CardTitle>
             </CardHeader>
             <CardContent className="p-8">
               <form onSubmit={handleCVSubmit} className="space-y-6">
@@ -249,12 +222,12 @@ const CVPro = () => {
                     onChange={(e) => setFormData({...formData, cv: e.target.files?.[0] || null})}
                     className="h-12"
                   />
-                  <p className="text-sm text-gray-500 mt-2">PDF files only</p>
+                  <p className="text-sm text-primary-foreground/60 mt-2">PDF files only</p>
                 </div>
-                <Button 
+                 <Button 
                   type="submit" 
                   disabled={isAnalyzing}
-                  className="w-full h-12 text-lg bg-blue-600 hover:bg-blue-700"
+                  className="w-full h-12 text-lg bg-accent text-accent-foreground hover:bg-accent/90"
                 >
                   {isAnalyzing ? (
                     <>
@@ -273,7 +246,7 @@ const CVPro = () => {
           {analysis && (
             <div className="space-y-8">
               {/* Score Display */}
-              <Card className="shadow-lg border border-gray-200 rounded-xl">
+              <Card className="glass-card border border-white/20 rounded-xl">
                 <CardContent className="p-8 text-center">
                   <div className="inline-flex items-center justify-center w-32 h-32 mb-4 relative">
                     <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 120 120">
@@ -281,7 +254,7 @@ const CVPro = () => {
                         cx="60"
                         cy="60"
                         r="50"
-                        stroke="#e5e7eb"
+                        stroke="hsl(var(--border))"
                         strokeWidth="8"
                         fill="none"
                       />
@@ -289,7 +262,7 @@ const CVPro = () => {
                         cx="60"
                         cy="60"
                         r="50"
-                        stroke="#3b82f6"
+                        stroke="hsl(var(--accent))"
                         strokeWidth="8"
                         fill="none"
                         strokeLinecap="round"
@@ -297,11 +270,11 @@ const CVPro = () => {
                       />
                     </svg>
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-3xl font-bold text-blue-600">{analysis.score}/100</span>
+                      <span className="text-3xl font-bold text-accent">{analysis.score}/100</span>
                     </div>
                   </div>
-                  <h3 className="text-2xl font-bold mb-2">CV Score</h3>
-                  <p className="text-gray-600">
+                  <h3 className="text-2xl font-bold mb-2 text-white">CV Score</h3>
+                  <p className="text-primary-foreground/80">
                     {analysis.score >= 85 ? 'Excellent CV!' : analysis.score >= 70 ? 'Good CV with room for improvement' : 'Needs significant improvement'}
                   </p>
                 </CardContent>
@@ -310,9 +283,9 @@ const CVPro = () => {
               {/* Feedback Grid */}
               <div className="grid md:grid-cols-3 gap-6">
                 {/* Strengths */}
-                <Card className="shadow-lg border border-green-200 rounded-xl">
+                <Card className="glass-card border border-white/20 rounded-xl">
                   <CardHeader className="pb-4">
-                    <CardTitle className="flex items-center gap-2 text-green-700">
+                    <CardTitle className="flex items-center gap-2 text-accent">
                       <CheckCircle className="w-5 h-5" />
                       Key Strengths
                     </CardTitle>
@@ -321,8 +294,8 @@ const CVPro = () => {
                     <ul className="space-y-3">
                       {analysis.strengths.map((strength, index) => (
                         <li key={index} className="flex items-start gap-2">
-                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">{strength}</span>
+                          <CheckCircle className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-primary-foreground/80">{strength}</span>
                         </li>
                       ))}
                     </ul>
@@ -330,9 +303,9 @@ const CVPro = () => {
                 </Card>
 
                 {/* Improvements */}
-                <Card className="shadow-lg border border-orange-200 rounded-xl">
+                <Card className="glass-card border border-white/20 rounded-xl">
                   <CardHeader className="pb-4">
-                    <CardTitle className="flex items-center gap-2 text-orange-700">
+                    <CardTitle className="flex items-center gap-2 text-accent">
                       <AlertTriangle className="w-5 h-5" />
                       Key Improvements
                     </CardTitle>
@@ -341,8 +314,8 @@ const CVPro = () => {
                     <ul className="space-y-3">
                       {analysis.improvements.map((improvement, index) => (
                         <li key={index} className="flex items-start gap-2">
-                          <AlertTriangle className="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-gray-700">{improvement}</span>
+                          <AlertTriangle className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-primary-foreground/80">{improvement}</span>
                         </li>
                       ))}
                     </ul>
@@ -350,9 +323,9 @@ const CVPro = () => {
                 </Card>
 
                 {/* Actionable Checklist */}
-                <Card className="shadow-lg border border-blue-200 rounded-xl">
+                <Card className="glass-card border border-white/20 rounded-xl">
                   <CardHeader className="pb-4">
-                    <CardTitle className="flex items-center gap-2 text-blue-700">
+                    <CardTitle className="flex items-center gap-2 text-accent">
                       <Star className="w-5 h-5" />
                       Actionable Checklist
                     </CardTitle>
@@ -361,8 +334,8 @@ const CVPro = () => {
                     <ul className="space-y-3">
                       {analysis.checklist.map((item, index) => (
                         <li key={index} className="flex items-start gap-2">
-                          <div className="w-4 h-4 border border-blue-500 rounded mt-0.5 flex-shrink-0"></div>
-                          <span className="text-sm text-gray-700">{item}</span>
+                          <div className="w-4 h-4 border border-accent rounded mt-0.5 flex-shrink-0"></div>
+                          <span className="text-sm text-primary-foreground/80">{item}</span>
                         </li>
                       ))}
                     </ul>
@@ -372,10 +345,10 @@ const CVPro = () => {
 
               {/* Enhancement CTA */}
               <div className="mt-12 text-center">
-                <h2 className="text-3xl font-bold text-gray-900 mb-4">
+                <h2 className="text-3xl font-bold text-white mb-4">
                   Want a professionally enhanced CV?
                 </h2>
-                <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                <p className="text-lg text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
                   Choose from our professional enhancement packages to get a perfectly formatted, 
                   ATS-optimized CV that stands out to employers.
                 </p>
@@ -385,29 +358,29 @@ const CVPro = () => {
                   {pricingPlans.map((plan) => (
                     <Card 
                       key={plan.id} 
-                      className={`relative shadow-lg rounded-xl border-2 transition-all hover:shadow-xl ${
+                      className={`relative glass-card rounded-xl border-2 transition-all hover:shadow-[var(--shadow-elegant)] ${
                         plan.popular
-                          ? 'border-blue-500 bg-blue-50' 
-                          : 'border-gray-200 hover:border-blue-300'
+                          ? 'border-accent bg-accent/10' 
+                          : 'border-white/20 hover:border-accent/50'
                       }`}
                     >
                       {plan.popular && (
-                        <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white">
+                        <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-accent text-accent-foreground">
                           Most Popular
                         </Badge>
                       )}
                       <CardHeader className="text-center">
-                        <CardTitle className="text-xl font-bold">{plan.name}</CardTitle>
-                        <div className="text-3xl font-bold text-blue-600">
+                        <CardTitle className="text-xl font-bold text-white">{plan.name}</CardTitle>
+                        <div className="text-3xl font-bold text-accent">
                           SAR {plan.price}
                         </div>
-                        <p className="text-sm text-gray-600">{plan.description}</p>
+                        <p className="text-sm text-primary-foreground/80">{plan.description}</p>
                       </CardHeader>
                       <CardContent className="space-y-4">
                         <ul className="space-y-2">
                           {plan.features.map((feature, index) => (
-                            <li key={index} className="flex items-center gap-2 text-sm">
-                              <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
+                            <li key={index} className="flex items-center gap-2 text-sm text-primary-foreground/80">
+                              <CheckCircle className="w-4 h-4 text-accent flex-shrink-0" />
                               {feature}
                             </li>
                           ))}
@@ -415,11 +388,7 @@ const CVPro = () => {
                         <Button 
                           onClick={() => handleEnhancement(plan)}
                           disabled={isEnhancing && selectedPlan === plan.id}
-                          className={`w-full h-12 ${
-                            plan.popular 
-                              ? 'bg-blue-600 hover:bg-blue-700' 
-                              : 'bg-gray-800 hover:bg-gray-900'
-                          }`}
+                          className="w-full h-12 bg-accent text-accent-foreground hover:bg-accent/90"
                         >
                           {isEnhancing && selectedPlan === plan.id ? (
                             <>
