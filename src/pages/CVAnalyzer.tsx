@@ -258,10 +258,11 @@ const CVPro = () => {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    className="w-full px-4 py-3 rounded-lg"
+                    className="w-full px-4 py-3 rounded-lg text-foreground"
                     style={{ 
                       border: '1px solid hsl(220 30% 85%)',
-                      backgroundColor: 'hsl(0 0% 100%)'
+                      backgroundColor: 'hsl(0 0% 100%)',
+                      color: 'hsl(220 30% 15%)'
                     }}
                   />
                 </div>
@@ -272,10 +273,11 @@ const CVPro = () => {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({...formData, email: e.target.value})}
-                    className="w-full px-4 py-3 rounded-lg"
+                    className="w-full px-4 py-3 rounded-lg text-foreground"
                     style={{ 
                       border: '1px solid hsl(220 30% 85%)',
-                      backgroundColor: 'hsl(0 0% 100%)'
+                      backgroundColor: 'hsl(0 0% 100%)',
+                      color: 'hsl(220 30% 15%)'
                     }}
                   />
                 </div>
@@ -295,19 +297,16 @@ const CVPro = () => {
                     className="hidden"
                     id="cv-upload"
                   />
-                  <label htmlFor="cv-upload">
-                    <Button 
-                      type="button" 
-                      variant="outline"
-                      className="font-semibold px-5 py-2 rounded-lg transition-all text-sm"
-                      style={{ 
-                        backgroundColor: 'hsl(220 20% 95%)', 
-                        color: 'hsl(220 30% 15%)',
-                        borderColor: 'hsl(220 30% 85%)'
-                      }}
-                    >
-                      Select File
-                    </Button>
+                  <label 
+                    htmlFor="cv-upload"
+                    className="font-semibold px-5 py-2 rounded-lg transition-all text-sm cursor-pointer inline-block border"
+                    style={{ 
+                      backgroundColor: 'hsl(220 20% 95%)', 
+                      color: 'hsl(220 30% 15%)',
+                      borderColor: 'hsl(220 30% 85%)'
+                    }}
+                  >
+                    Select File
                   </label>
                   <p className="text-xs mt-3" style={{ color: 'hsl(220 20% 45%)' }}>Supports PDF, DOC, DOCX up to 5MB</p>
                 </div>
