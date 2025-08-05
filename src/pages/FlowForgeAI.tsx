@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { ArrowLeft, Star, CheckCircle, Users, BookOpen, Zap } from 'lucide-react';
+import { ArrowLeft, Star, CheckCircle, Users, BookOpen, Zap, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import Navigation from '@/components/Navigation';
 import RetellChatAgent from '@/components/RetellChatAgent';
+import { Link } from 'react-router-dom';
 
 const FlowForgeAI = () => {
   const { toast } = useToast();
@@ -62,45 +62,36 @@ const FlowForgeAI = () => {
 
   const testimonials = [
     {
-      name: 'Ahmed Al-Fahad',
-      text: 'The Foundations course was the perfect entry into AI. The instructors made complex topics feel simple and exciting. Highly recommended!'
+      name: 'Sarah L.',
+      role: 'Marketing Manager',
+      text: 'FlowForgeAI\'s analysis was a game-changer. It highlighted keywords I was missing and helped me tailor my CV for the jobs I actually wanted. I got three interviews within a week!',
+      avatar: '/lovable-uploads/0a88c07a-ad14-4d27-afdc-c3da2c9b1b30.png'
     },
     {
-      name: 'Fatima Khan',
-      text: 'I came in with some basic knowledge, but the Intermediate course really connected the dots for me. Building actual automation workflows was a game-changer.'
+      name: 'David C.',
+      role: 'Software Engineer',
+      text: 'As a developer, I\'m great at coding but not at writing resumes. FlowForgeAI gave me concrete, actionable advice that made my experience shine. Highly recommended.',
+      avatar: '/lovable-uploads/0bc3f295-8751-480a-8e19-371c49fa85b2.png'
     },
     {
-      name: 'Yousef Al-Mutairi',
-      text: 'The Advanced course on AI Agents was mind-blowing. I\'m now building tools for my own business that I never thought possible.'
-    }
-  ];
-
-  const faqs = [
-    {
-      question: 'What happens after I register and pay?',
-      answer: 'Once you register via the Google Form and complete the payment, you will receive a confirmation email within 24 hours. This email will contain the Zoom link for the course, a detailed schedule, and links to any required materials.'
-    },
-    {
-      question: 'Do I need any special software?',
-      answer: 'No special paid software is required! All you need is a computer with a stable internet connection, a modern web browser, and a Zoom account. We will be using free tiers of services like ChatGPT, Zapier, and n8n.'
-    },
-    {
-      question: 'Will the sessions be recorded?',
-      answer: 'Yes, all sessions will be recorded. If you miss a live session or want to review the material, you will have access to the recordings for 30 days after the course concludes.'
+      name: 'Jessica M.',
+      role: 'Recent Graduate',
+      text: 'I was struggling to get my foot in the door. FlowForgeAI helped me transform my academic project experience into compelling professional achievements. I finally landed my first internship!',
+      avatar: '/lovable-uploads/21fcc2e6-bcf3-4c48-bbb0-90ece3de4286.png'
     }
   ];
 
   if (currentView !== 'main') {
     const course = courses.find(c => c.id === currentView);
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-[var(--gradient-primary)]">
         <Navigation />
         <div className="pt-24 pb-20 px-6">
           <div className="max-w-4xl mx-auto">
             <Button
               variant="ghost"
               onClick={() => setCurrentView('main')}
-              className="mb-12 text-accent hover:text-accent/80"
+              className="mb-12 text-foreground hover:text-primary"
             >
               <ArrowLeft className="w-5 h-5 mr-2" />
               Back to All Courses
@@ -109,7 +100,7 @@ const FlowForgeAI = () => {
             {course && (
               <>
                 <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">{course.title}</h1>
-                <p className="text-3xl font-bold text-accent mb-8">{course.price}</p>
+                <p className="text-3xl font-bold text-primary mb-8">{course.price}</p>
                 
                 <div className="space-y-8 text-lg text-muted-foreground">
                   <p>{course.description}</p>
@@ -119,7 +110,7 @@ const FlowForgeAI = () => {
                     <ul className="space-y-2">
                       {course.topics.map((topic, index) => (
                         <li key={index} className="flex items-start">
-                          <CheckCircle className="w-5 h-5 text-accent mr-3 mt-1 flex-shrink-0" />
+                          <CheckCircle className="w-5 h-5 text-primary mr-3 mt-1 flex-shrink-0" />
                           {topic}
                         </li>
                       ))}
@@ -133,7 +124,7 @@ const FlowForgeAI = () => {
                 </div>
                 
                 <Button 
-                  className="mt-10 bg-accent text-accent-foreground hover:bg-accent/90 px-8 py-4 text-lg"
+                  className="mt-10 bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-4 text-lg"
                   onClick={() => window.open('https://docs.google.com/forms/d/e/1FAIpQLSe-8aFE8lN3dKSwBRJeTFz7CYbQepxIPYcHEXn-BjLC42v8gg/viewform?usp=header', '_blank')}
                 >
                   Register for {course.level} Course
@@ -147,85 +138,122 @@ const FlowForgeAI = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="bg-[var(--gradient-primary)]">
       <Navigation />
       
       {/* Hero Section */}
-      <section className="pt-32 pb-24 px-6 bg-gradient-primary text-white">
-        <div className="max-w-6xl mx-auto text-center">
-          <h1 className="text-5xl md:text-7xl font-black bg-gradient-to-r from-accent to-white bg-clip-text text-transparent mt-2">
-            FlowForgeAI
-          </h1>
-          <p className="mt-6 text-lg md:text-xl text-primary-foreground/80 max-w-3xl mx-auto">
-            Build & learn AI with us. From beginner courses to custom-built AI agents, we provide the tools and expertise to transform your workflow.
-          </p>
-          <Button 
-            className="mt-10 bg-accent text-accent-foreground hover:bg-accent/90 px-8 py-4 text-lg"
-            onClick={() => document.getElementById('courses')?.scrollIntoView({ behavior: 'smooth' })}
-          >
-            Explore Our Services
-          </Button>
-        </div>
-      </section>
+      <main className="container mx-auto px-4 py-12">
+        <header className="flex justify-between items-center mb-16">
+          <div className="flex items-center space-x-2">
+            <span className="material-icons text-primary text-3xl">auto_awesome</span>
+            <span className="text-2xl font-bold text-foreground">FlowForgeAI</span>
+          </div>
+        </header>
 
-      {/* Courses Section */}
-      <section id="courses" className="py-20 px-6 bg-gradient-primary relative overflow-hidden">
-        <div className="max-w-6xl mx-auto relative z-10">
-          {/* Header */}
-          <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-black uppercase tracking-wider text-white mb-4">
-              Unlock the Power of
+        <div className="grid md:grid-cols-2 gap-16 items-center">
+          <div className="space-y-6">
+            <div className="inline-flex items-center bg-secondary text-primary font-semibold px-4 py-2 rounded-full">
+              <span className="material-icons mr-2">spark</span>
+              AI-Powered Analysis
+            </div>
+            <h1 className="text-5xl md:text-6xl font-extrabold text-foreground leading-tight">
+              AI-Powered
+              <span className="text-primary"> GenAI Training</span>
+              and Solutions
             </h1>
-            <h2 className="text-6xl md:text-8xl font-black bg-gradient-to-r from-accent to-white bg-clip-text text-transparent mb-6">
-              GenAI
-            </h2>
-            <p className="text-lg md:text-xl text-primary-foreground/80">
-              Weekend Courses for Every Skill Level
+            <p className="text-muted-foreground text-lg">
+              Master AI with our comprehensive courses. From beginner foundations to advanced agent development, 
+              we provide the tools and expertise to transform your workflow.
             </p>
+            <div className="flex flex-wrap gap-4 pt-4">
+              <Button 
+                className="bg-primary text-primary-foreground font-semibold px-8 py-3 rounded-lg shadow-md hover:bg-primary/90 transition-all"
+                onClick={() => document.getElementById('courses')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                Explore Courses
+              </Button>
+              <Link to="/cv-analyzer">
+                <Button 
+                  variant="outline"
+                  className="bg-card text-foreground font-semibold px-8 py-3 rounded-lg border border-border hover:bg-secondary transition-all"
+                >
+                  Try CV-Pro
+                </Button>
+              </Link>
+            </div>
           </div>
 
-          {/* Courses Grid */}
+          {/* CV-Pro Quick Access Card */}
+          <div className="bg-card p-6 rounded-2xl shadow-[var(--shadow-card)]">
+            <div className="rounded-xl p-8 text-center">
+              <h2 className="text-2xl font-bold text-foreground mb-6">Quick Access: CV-Pro</h2>
+              <div className="space-y-4">
+                <div className="border-2 border-dashed border-border rounded-xl p-6 text-center">
+                  <div className="flex justify-center items-center mb-4">
+                    <Upload className="w-12 h-12 text-muted-foreground" />
+                  </div>
+                  <h3 className="text-lg font-bold text-foreground">AI CV Analyzer</h3>
+                  <p className="text-muted-foreground mt-1 mb-4 text-sm">Get instant feedback on your resume</p>
+                </div>
+                <Link to="/cv-analyzer">
+                  <Button className="w-full bg-primary text-primary-foreground font-semibold px-6 py-3 rounded-lg hover:bg-primary/90 transition-all">
+                    Analyze My CV Now
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      {/* Courses Section */}
+      <section id="courses" className="py-20 px-6 bg-card">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-extrabold text-foreground">Unlock the Power of GenAI</h2>
+            <p className="mt-4 text-lg text-muted-foreground">Weekend Courses for Every Skill Level</p>
+          </div>
+
           <div className="grid md:grid-cols-3 gap-8">
             {courses.map((course, index) => (
               <div 
                 key={course.id} 
-                className={`bg-card border-2 rounded-2xl p-8 flex flex-col text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-[var(--shadow-elegant)] ${
-                  index === 1 ? 'border-accent scale-105 shadow-[var(--glow-accent)]' : 'border-border'
+                className={`bg-card border-2 rounded-2xl p-8 flex flex-col text-center transition-all duration-300 hover:-translate-y-2 shadow-[var(--shadow-card)] ${
+                  index === 1 ? 'border-primary scale-105' : 'border-border'
                 }`}
               >
-                <h3 className="text-3xl font-bold text-accent mb-2">{course.level}</h3>
-                <p className="text-primary-foreground/80 mb-6">{course.title}</p>
+                <h3 className="text-3xl font-bold text-primary mb-2">{course.level}</h3>
+                <p className="text-muted-foreground mb-6">{course.title}</p>
                 <div className="my-6">
-                  <p className="text-5xl font-black text-white">
+                  <p className="text-5xl font-black text-foreground">
                     {course.price.split(' ')[0]} 
-                    <span className="text-2xl font-bold text-primary-foreground/60 ml-2">
+                    <span className="text-2xl font-bold text-muted-foreground ml-2">
                       {course.price.split(' ')[1]}
                     </span>
                   </p>
                 </div>
                 
-                {/* Tools Section */}
                 <div className="mb-6">
-                  <h4 className="text-lg font-bold text-accent mb-3">Tools You'll Master:</h4>
+                  <h4 className="text-lg font-bold text-primary mb-3">Tools You'll Master:</h4>
                   <div className="flex flex-wrap gap-2">
                     {course.tools.map((tool, toolIndex) => (
-                      <span key={toolIndex} className="bg-accent/10 text-accent text-xs font-semibold px-3 py-1 rounded-full border border-accent/20">
+                      <span key={toolIndex} className="bg-secondary text-primary text-xs font-semibold px-3 py-1 rounded-full">
                         {tool}
                       </span>
                     ))}
                   </div>
                 </div>
                 
-                <ul className="text-left space-y-3 text-primary-foreground/80 flex-grow text-sm">
+                <ul className="text-left space-y-3 text-muted-foreground flex-grow text-sm">
                   {course.topics.slice(0, 3).map((topic, topicIndex) => (
                     <li key={topicIndex} className="flex items-start">
-                      <CheckCircle className="w-4 h-4 text-accent mr-3 mt-0.5 flex-shrink-0" />
+                      <CheckCircle className="w-4 h-4 text-primary mr-3 mt-0.5 flex-shrink-0" />
                       <span>{topic}</span>
                     </li>
                   ))}
                 </ul>
                 <Button 
-                  className="mt-8 w-full bg-accent text-accent-foreground hover:bg-accent/90 py-3 text-lg font-bold shadow-lg transition-all duration-300"
+                  className="mt-8 w-full bg-primary text-primary-foreground hover:bg-primary/90 py-3 text-lg font-bold shadow-lg transition-all duration-300"
                   onClick={() => setCurrentView(course.id as any)}
                 >
                   Learn More
@@ -233,14 +261,36 @@ const FlowForgeAI = () => {
               </div>
             ))}
           </div>
-
-          {/* Footer */}
-          <div className="text-center mt-12 text-primary-foreground/80">
-            <p>No experience required to start. Choose your path and begin your AI journey today! 🚀</p>
-          </div>
         </div>
       </section>
 
+      {/* Testimonials Section */}
+      <section className="py-16 bg-card">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-extrabold text-foreground">What Our Users Say</h2>
+            <p className="mt-4 text-lg text-muted-foreground">Thousands of job seekers have trusted FlowForgeAI to improve their resumes.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <div key={index} className="bg-secondary p-8 rounded-xl shadow-[var(--shadow-card)]">
+                <div className="flex items-center mb-4">
+                  <img 
+                    alt="User avatar" 
+                    className="w-12 h-12 rounded-full mr-4" 
+                    src={testimonial.avatar}
+                  />
+                  <div>
+                    <p className="font-semibold text-foreground">{testimonial.name}</p>
+                    <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                  </div>
+                </div>
+                <p className="text-muted-foreground">"{testimonial.text}"</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Custom Solutions Section */}
       <section id="solutions" className="py-20 px-6">
@@ -262,15 +312,15 @@ const FlowForgeAI = () => {
                 { icon: Users, text: 'End-to-End Workflow Automation' },
                 { icon: CheckCircle, text: 'Integration With Your Existing Tools' }
               ].map((item, index) => (
-                <div key={index} className="flex items-center p-4 rounded-lg bg-muted/5 border border-border/50">
-                  <item.icon className="w-6 h-6 text-accent mr-3" />
+                <div key={index} className="flex items-center p-4 rounded-lg bg-secondary">
+                  <item.icon className="w-6 h-6 text-primary mr-3" />
                   <span>{item.text}</span>
                 </div>
               ))}
             </div>
             
             <Button 
-              className="bg-accent text-accent-foreground hover:bg-accent/90 px-8 py-4 text-lg"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-4 text-lg"
               onClick={() => window.open('mailto:sanjay.khan@example.com?subject=Custom AI Solution Inquiry', '_blank')}
             >
               Book a Free Consultation
@@ -279,90 +329,11 @@ const FlowForgeAI = () => {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section id="testimonials" className="py-20 px-6 bg-muted/5">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-foreground">What Our Students Say</h2>
-            <p className="mt-2 text-lg text-muted-foreground">Real feedback from our community.</p>
-          </div>
-          
-          <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <Card key={index} className="border-accent/20">
-                <CardContent className="p-8">
-                  <div className="flex items-center mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 text-accent fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-muted-foreground italic mb-4">"{testimonial.text}"</p>
-                  <p className="font-bold text-foreground">- {testimonial.name}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="py-20 px-6">
-        <div className="max-w-6xl mx-auto text-center">
-          <h2 className="text-4xl font-bold text-foreground mb-4">About FlowForgeAI</h2>
-          <p className="text-muted-foreground text-lg max-w-3xl mx-auto mb-20">
-            We are a team of AI enthusiasts and professionals based in Riyadh, dedicated to making AI education accessible to everyone. Our mission is to demystify complex technologies and empower individuals and businesses with the skills they need to thrive in the age of artificial intelligence.
-          </p>
-          
-          <div className="grid md:grid-cols-2 gap-10 max-w-4xl mx-auto">
-            <div className="text-center">
-              <div className="w-40 h-40 rounded-full mx-auto mb-4 border-4 border-accent bg-muted/10 flex items-center justify-center">
-                <Users className="w-20 h-20 text-accent" />
-              </div>
-              <h4 className="text-2xl font-bold text-foreground">Expert Instructors</h4>
-              <p className="text-accent font-semibold">AI & Automation Specialists</p>
-              <p className="text-muted-foreground mt-2">
-                Our team consists of experienced AI and automation experts dedicated to empowering the next wave of builders and innovators. We believe that with the right tools, anyone can learn to harness the power of artificial intelligence.
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="w-40 h-40 rounded-full mx-auto mb-4 border-4 border-accent bg-muted/10 flex items-center justify-center">
-                <Zap className="w-20 h-20 text-accent" />
-              </div>
-              <h4 className="text-2xl font-bold text-foreground">Proven Track Record</h4>
-              <p className="text-accent font-semibold">Real-World Experience</p>
-              <p className="text-muted-foreground mt-2">
-                Our instructors bring years of practical experience in AI implementation, automation workflows, and agent development. Learn from experts who have built and deployed solutions in real business environments.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section id="faq" className="py-20 px-6 bg-muted/5">
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-foreground">Frequently Asked Questions</h2>
-          </div>
-          
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <details key={index} className="bg-card p-6 rounded-lg border border-border">
-                <summary className="font-bold text-xl text-foreground cursor-pointer">
-                  {faq.question}
-                </summary>
-                <p className="text-muted-foreground mt-4">{faq.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Footer */}
-      <footer className="py-10 px-6 bg-gradient-primary text-white">
+      <footer className="py-10 px-6 bg-[var(--gradient-hero)] text-primary-foreground">
         <div className="max-w-6xl mx-auto text-center">
           <p className="font-semibold">&copy; 2024 FlowForgeAI. All Rights Reserved.</p>
-          <p className="text-sm mt-2 text-primary-foreground/80">Your journey into AI starts here.</p>
+          <p className="text-sm mt-2 opacity-80">Your journey into AI starts here.</p>
         </div>
       </footer>
 

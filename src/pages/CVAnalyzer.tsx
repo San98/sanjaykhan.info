@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, CheckCircle, AlertTriangle, Loader2, Star } from 'lucide-react';
+import { ArrowLeft, CheckCircle, AlertTriangle, Loader2, Star, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -46,6 +46,27 @@ const pricingPlans: PricingPlan[] = [
     price: 199,
     description: 'Unlimited enhancements until perfect',
     features: ['Unlimited revisions', 'Personal consultation', 'LinkedIn optimization', 'Career guidance']
+  }
+];
+
+const testimonials = [
+  {
+    name: 'Sarah L.',
+    role: 'Marketing Manager',
+    text: 'FlowForgeAI-CVPro\'s analysis was a game-changer. It highlighted keywords I was missing and helped me tailor my CV for the jobs I actually wanted. I got three interviews within a week!',
+    avatar: '/lovable-uploads/0a88c07a-ad14-4d27-afdc-c3da2c9b1b30.png'
+  },
+  {
+    name: 'David C.',
+    role: 'Software Engineer',
+    text: 'As a developer, I\'m great at coding but not at writing resumes. FlowForgeAI-CVPro gave me concrete, actionable advice that made my experience shine. Highly recommended.',
+    avatar: '/lovable-uploads/0bc3f295-8751-480a-8e19-371c49fa85b2.png'
+  },
+  {
+    name: 'Jessica M.',
+    role: 'Recent Graduate',
+    text: 'I was struggling to get my foot in the door. FlowForgeAI-CVPro helped me transform my academic project experience into compelling professional achievements. I finally landed my first internship!',
+    avatar: '/lovable-uploads/21fcc2e6-bcf3-4c48-bbb0-90ece3de4286.png'
   }
 ];
 
@@ -164,70 +185,103 @@ const CVPro = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-primary">
+    <div className="bg-[var(--gradient-primary)]">
       <Navigation />
       
-      <div className="pt-24 pb-20 px-6">
-        <div className="max-w-4xl mx-auto">
-          <Button
-            variant="ghost"
-            onClick={() => navigate('/flowforgeai')}
-            className="mb-8 text-primary-foreground/80 hover:text-primary-foreground"
-          >
-            <ArrowLeft className="w-5 h-5 mr-2" />
-            Back to FlowForgeAI
-          </Button>
-          
-          {/* Header */}
-          <div className="text-center mb-12">
-            <h1 className="text-5xl font-bold text-white mb-4">
-              CV-Pro
-            </h1>
-            <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
-              AI-powered CV Analyzer + Enhancer
-            </p>
-            <p className="text-primary-foreground/60 mt-2">
-              Upload your CV, get instant AI feedback, and enhance it professionally
-            </p>
+      {/* Hero Section */}
+      <main className="container mx-auto px-4 py-12">
+        <header className="flex justify-between items-center mb-16">
+          <div className="flex items-center space-x-2">
+            <span className="material-icons text-primary text-3xl">auto_awesome</span>
+            <span className="text-2xl font-bold text-foreground">FlowForgeAI-CVPro</span>
           </div>
-          
+        </header>
+
+        <div className="grid md:grid-cols-2 gap-16 items-center">
+          <div className="space-y-6">
+            <div className="inline-flex items-center bg-secondary text-primary font-semibold px-4 py-2 rounded-full">
+              <span className="material-icons mr-2">spark</span>
+              AI-Powered Analysis
+            </div>
+            <h1 className="text-5xl md:text-6xl font-extrabold text-foreground leading-tight">
+              AI-Powered
+              <span className="text-primary"> CV Analyzer</span>
+              and Enhancer
+            </h1>
+            <p className="text-muted-foreground text-lg">
+              Get instant feedback on your CV. Our AI analyzes your resume for key strengths, weaknesses, and areas for improvement, helping you land your dream job.
+            </p>
+            <div className="flex flex-wrap gap-4 pt-4">
+              <Button 
+                className="bg-primary text-primary-foreground font-semibold px-8 py-3 rounded-lg shadow-md hover:bg-primary/90 transition-all"
+                onClick={() => document.getElementById('analyzer')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                Analyze my CV
+              </Button>
+              <Button 
+                variant="outline"
+                onClick={() => navigate('/flowforgeai')}
+                className="bg-card text-foreground font-semibold px-8 py-3 rounded-lg border border-border hover:bg-secondary transition-all"
+              >
+                Learn More
+              </Button>
+            </div>
+          </div>
+
           {/* CV Upload Form */}
-          <Card className="max-w-xl mx-auto glass-card border border-white/20 rounded-xl mb-12">
-            <CardHeader className="text-center">
-              <CardTitle className="text-2xl text-white">Upload Your CV</CardTitle>
-            </CardHeader>
-            <CardContent className="p-8">
-              <form onSubmit={handleCVSubmit} className="space-y-6">
-                <Input
-                  type="text"
-                  placeholder="Your Name"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({...formData, name: e.target.value})}
-                  className="h-12"
-                />
-                <Input
-                  type="email"
-                  placeholder="Your Email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData({...formData, email: e.target.value})}
-                  className="h-12"
-                />
+          <div className="bg-card p-6 rounded-2xl shadow-[var(--shadow-card)]" id="analyzer">
+            <div className="rounded-xl p-8 text-center">
+              <h2 className="text-2xl font-bold text-foreground mb-6">Get Started</h2>
+              <form onSubmit={handleCVSubmit} className="space-y-4">
                 <div>
+                  <Input
+                    type="text"
+                    placeholder="Your Name"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    className="w-full px-4 py-3 border border-border rounded-lg focus:ring-primary focus:border-primary"
+                  />
+                </div>
+                <div>
+                  <Input
+                    type="email"
+                    placeholder="Your Email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({...formData, email: e.target.value})}
+                    className="w-full px-4 py-3 border border-border rounded-lg focus:ring-primary focus:border-primary"
+                  />
+                </div>
+                <div className="border-2 border-dashed border-border rounded-xl p-6 text-center mt-6">
+                  <div className="flex justify-center items-center mb-4">
+                    <Upload className="w-12 h-12 text-muted-foreground" />
+                  </div>
+                  <h3 className="text-lg font-bold text-foreground">Upload your CV</h3>
+                  <p className="text-muted-foreground mt-1 mb-4 text-sm">Drag & drop or click to browse</p>
                   <Input
                     type="file"
                     accept=".pdf"
                     required
                     onChange={(e) => setFormData({...formData, cv: e.target.files?.[0] || null})}
-                    className="h-12"
+                    className="hidden"
+                    id="cv-upload"
                   />
-                  <p className="text-sm text-primary-foreground/60 mt-2">PDF files only</p>
+                  <label htmlFor="cv-upload">
+                    <Button 
+                      type="button" 
+                      variant="outline"
+                      className="bg-secondary text-foreground font-semibold px-5 py-2 rounded-lg hover:bg-muted transition-all text-sm"
+                    >
+                      Select File
+                    </Button>
+                  </label>
+                  <p className="text-xs text-muted-foreground mt-3">Supports PDF, DOC, DOCX up to 5MB</p>
                 </div>
-                 <Button 
+                <Button 
                   type="submit" 
                   disabled={isAnalyzing}
-                  className="w-full h-12 text-lg bg-accent text-accent-foreground hover:bg-accent/90"
+                  className="w-full bg-primary text-primary-foreground font-semibold px-6 py-3 rounded-lg hover:bg-primary/90 transition-all mt-6"
                 >
                   {isAnalyzing ? (
                     <>
@@ -235,179 +289,209 @@ const CVPro = () => {
                       Analyzing...
                     </>
                   ) : (
-                    'Analyze My CV'
+                    'Analyze My CV Now'
                   )}
                 </Button>
               </form>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
+        </div>
+      </main>
 
-          {/* Analysis Results */}
-          {analysis && (
-            <div className="space-y-8">
-              {/* Score Display */}
-              <Card className="glass-card border border-white/20 rounded-xl">
-                <CardContent className="p-8 text-center">
-                  <div className="inline-flex items-center justify-center w-32 h-32 mb-4 relative">
-                    <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 120 120">
-                      <circle
-                        cx="60"
-                        cy="60"
-                        r="50"
-                        stroke="hsl(var(--border))"
-                        strokeWidth="8"
-                        fill="none"
-                      />
-                      <circle
-                        cx="60"
-                        cy="60"
-                        r="50"
-                        stroke="hsl(var(--accent))"
-                        strokeWidth="8"
-                        fill="none"
-                        strokeLinecap="round"
-                        strokeDasharray={`${(analysis.score / 100) * 314} 314`}
-                      />
-                    </svg>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-3xl font-bold text-accent">{analysis.score}/100</span>
-                    </div>
+      {/* Analysis Results */}
+      {analysis && (
+        <section className="py-20 px-6 bg-card">
+          <div className="max-w-6xl mx-auto">
+            {/* Score Display */}
+            <Card className="mb-12 shadow-[var(--shadow-card)]">
+              <CardContent className="p-8 text-center">
+                <div className="inline-flex items-center justify-center w-32 h-32 mb-4 relative">
+                  <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 120 120">
+                    <circle
+                      cx="60"
+                      cy="60"
+                      r="50"
+                      stroke="hsl(var(--border))"
+                      strokeWidth="8"
+                      fill="none"
+                    />
+                    <circle
+                      cx="60"
+                      cy="60"
+                      r="50"
+                      stroke="hsl(var(--primary))"
+                      strokeWidth="8"
+                      fill="none"
+                      strokeLinecap="round"
+                      strokeDasharray={`${(analysis.score / 100) * 314} 314`}
+                    />
+                  </svg>
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="text-3xl font-bold text-primary">{analysis.score}/100</span>
                   </div>
-                  <h3 className="text-2xl font-bold mb-2 text-white">CV Score</h3>
-                  <p className="text-primary-foreground/80">
-                    {analysis.score >= 85 ? 'Excellent CV!' : analysis.score >= 70 ? 'Good CV with room for improvement' : 'Needs significant improvement'}
-                  </p>
+                </div>
+                <h3 className="text-2xl font-bold mb-2 text-foreground">CV Score</h3>
+                <p className="text-muted-foreground">
+                  {analysis.score >= 85 ? 'Excellent CV!' : analysis.score >= 70 ? 'Good CV with room for improvement' : 'Needs significant improvement'}
+                </p>
+              </CardContent>
+            </Card>
+
+            {/* Feedback Grid */}
+            <div className="grid md:grid-cols-3 gap-6 mb-12">
+              {/* Strengths */}
+              <Card className="shadow-[var(--shadow-card)]">
+                <CardHeader className="pb-4">
+                  <CardTitle className="flex items-center gap-2 text-primary">
+                    <CheckCircle className="w-5 h-5" />
+                    Key Strengths
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    {analysis.strengths.map((strength, index) => (
+                      <li key={index} className="flex items-start gap-2">
+                        <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-muted-foreground">{strength}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </CardContent>
               </Card>
 
-              {/* Feedback Grid */}
-              <div className="grid md:grid-cols-3 gap-6">
-                {/* Strengths */}
-                <Card className="glass-card border border-white/20 rounded-xl">
-                  <CardHeader className="pb-4">
-                    <CardTitle className="flex items-center gap-2 text-accent">
-                      <CheckCircle className="w-5 h-5" />
-                      Key Strengths
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-3">
-                      {analysis.strengths.map((strength, index) => (
-                        <li key={index} className="flex items-start gap-2">
-                          <CheckCircle className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-primary-foreground/80">{strength}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
+              {/* Improvements */}
+              <Card className="shadow-[var(--shadow-card)]">
+                <CardHeader className="pb-4">
+                  <CardTitle className="flex items-center gap-2 text-primary">
+                    <AlertTriangle className="w-5 h-5" />
+                    Key Improvements
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    {analysis.improvements.map((improvement, index) => (
+                      <li key={index} className="flex items-start gap-2">
+                        <AlertTriangle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-muted-foreground">{improvement}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
 
-                {/* Improvements */}
-                <Card className="glass-card border border-white/20 rounded-xl">
-                  <CardHeader className="pb-4">
-                    <CardTitle className="flex items-center gap-2 text-accent">
-                      <AlertTriangle className="w-5 h-5" />
-                      Key Improvements
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-3">
-                      {analysis.improvements.map((improvement, index) => (
-                        <li key={index} className="flex items-start gap-2">
-                          <AlertTriangle className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-primary-foreground/80">{improvement}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
+              {/* Actionable Checklist */}
+              <Card className="shadow-[var(--shadow-card)]">
+                <CardHeader className="pb-4">
+                  <CardTitle className="flex items-center gap-2 text-primary">
+                    <Star className="w-5 h-5" />
+                    Actionable Checklist
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    {analysis.checklist.map((item, index) => (
+                      <li key={index} className="flex items-start gap-2">
+                        <div className="w-4 h-4 border border-primary rounded mt-0.5 flex-shrink-0"></div>
+                        <span className="text-sm text-muted-foreground">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </div>
 
-                {/* Actionable Checklist */}
-                <Card className="glass-card border border-white/20 rounded-xl">
-                  <CardHeader className="pb-4">
-                    <CardTitle className="flex items-center gap-2 text-accent">
-                      <Star className="w-5 h-5" />
-                      Actionable Checklist
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-3">
-                      {analysis.checklist.map((item, index) => (
-                        <li key={index} className="flex items-start gap-2">
-                          <div className="w-4 h-4 border border-accent rounded mt-0.5 flex-shrink-0"></div>
-                          <span className="text-sm text-primary-foreground/80">{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              </div>
+            {/* Enhancement CTA */}
+            <div className="text-center">
+              <h2 className="text-3xl font-bold text-foreground mb-4">
+                Want a professionally enhanced CV?
+              </h2>
+              <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+                Choose from our professional enhancement packages to get a perfectly formatted, 
+                ATS-optimized CV that stands out to employers.
+              </p>
 
-              {/* Enhancement CTA */}
-              <div className="mt-12 text-center">
-                <h2 className="text-3xl font-bold text-white mb-4">
-                  Want a professionally enhanced CV?
-                </h2>
-                <p className="text-lg text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
-                  Choose from our professional enhancement packages to get a perfectly formatted, 
-                  ATS-optimized CV that stands out to employers.
-                </p>
-
-                {/* Pricing Cards */}
-                <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-                  {pricingPlans.map((plan) => (
-                    <Card 
-                      key={plan.id} 
-                      className={`relative glass-card rounded-xl border-2 transition-all hover:shadow-[var(--shadow-elegant)] ${
-                        plan.popular
-                          ? 'border-accent bg-accent/10' 
-                          : 'border-white/20 hover:border-accent/50'
-                      }`}
-                    >
-                      {plan.popular && (
-                        <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-accent text-accent-foreground">
-                          Most Popular
-                        </Badge>
-                      )}
-                      <CardHeader className="text-center">
-                        <CardTitle className="text-xl font-bold text-white">{plan.name}</CardTitle>
-                        <div className="text-3xl font-bold text-accent">
-                          SAR {plan.price}
-                        </div>
-                        <p className="text-sm text-primary-foreground/80">{plan.description}</p>
-                      </CardHeader>
-                      <CardContent className="space-y-4">
-                        <ul className="space-y-2">
-                          {plan.features.map((feature, index) => (
-                            <li key={index} className="flex items-center gap-2 text-sm text-primary-foreground/80">
-                              <CheckCircle className="w-4 h-4 text-accent flex-shrink-0" />
-                              {feature}
-                            </li>
-                          ))}
-                        </ul>
-                        <Button 
-                          onClick={() => handleEnhancement(plan)}
-                          disabled={isEnhancing && selectedPlan === plan.id}
-                          className="w-full h-12 bg-accent text-accent-foreground hover:bg-accent/90"
-                        >
-                          {isEnhancing && selectedPlan === plan.id ? (
-                            <>
-                              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                              Processing...
-                            </>
-                          ) : (
-                            'Pay & Enhance'
-                          )}
-                        </Button>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
+              {/* Pricing Cards */}
+              <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                {pricingPlans.map((plan) => (
+                  <Card 
+                    key={plan.id} 
+                    className={`relative shadow-[var(--shadow-card)] transition-all hover:shadow-[var(--shadow-elegant)] ${
+                      plan.popular
+                        ? 'border-primary bg-primary/5' 
+                        : 'border-border hover:border-primary/50'
+                    }`}
+                  >
+                    {plan.popular && (
+                      <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-primary text-primary-foreground">
+                        Most Popular
+                      </Badge>
+                    )}
+                    <CardHeader className="text-center">
+                      <CardTitle className="text-xl font-bold text-foreground">{plan.name}</CardTitle>
+                      <div className="text-3xl font-bold text-primary">
+                        SAR {plan.price}
+                      </div>
+                      <p className="text-sm text-muted-foreground">{plan.description}</p>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <ul className="space-y-2">
+                        {plan.features.map((feature, index) => (
+                          <li key={index} className="flex items-center gap-2 text-sm text-muted-foreground">
+                            <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                      <Button 
+                        onClick={() => handleEnhancement(plan)}
+                        disabled={isEnhancing && selectedPlan === plan.id}
+                        className="w-full h-12 bg-primary text-primary-foreground hover:bg-primary/90"
+                      >
+                        {isEnhancing && selectedPlan === plan.id ? (
+                          <>
+                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                            Processing...
+                          </>
+                        ) : (
+                          'Pay & Enhance'
+                        )}
+                      </Button>
+                    </CardContent>
+                  </Card>
+                ))}
               </div>
             </div>
-          )}
+          </div>
+        </section>
+      )}
+
+      {/* Testimonials Section */}
+      <section className="py-16 bg-card">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-extrabold text-foreground">What Our Users Say</h2>
+            <p className="mt-4 text-lg text-muted-foreground">Thousands of job seekers have trusted FlowForgeAI-CVPro to improve their resumes.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <div key={index} className="bg-secondary p-8 rounded-xl shadow-[var(--shadow-card)]">
+                <div className="flex items-center mb-4">
+                  <img 
+                    alt="User avatar" 
+                    className="w-12 h-12 rounded-full mr-4" 
+                    src={testimonial.avatar}
+                  />
+                  <div>
+                    <p className="font-semibold text-foreground">{testimonial.name}</p>
+                    <p className="text-sm text-muted-foreground">{testimonial.role}</p>
+                  </div>
+                </div>
+                <p className="text-muted-foreground">"{testimonial.text}"</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

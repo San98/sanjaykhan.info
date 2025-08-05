@@ -2,61 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Portfolio Design System - Inspired by n8n.io
-Dark theme with vibrant gradient accents for a futuristic, professional feel
+/* Modern Blue Gradient Design System - Clean & Professional
+Light blue gradient with white accents for a clean, modern feel
 All colors MUST be HSL.
 */
 
 @layer base {
   :root {
-    /* Dark theme - deep charcoals and grays */
-    --background: 222 10% 8%;
-    --foreground: 210 15% 95%;
+    /* Light blue gradient theme */
+    --background: 220 60% 97%;
+    --foreground: 220 30% 15%;
 
-    --card: 222 10% 12%;
-    --card-foreground: 210 15% 95%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 15%;
 
-    --popover: 222 10% 12%;
-    --popover-foreground: 210 15% 95%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 15%;
 
-    /* Vibrant gradient colors */
-    --primary: 260 85% 65%;
-    --primary-foreground: 210 15% 95%;
+    /* Blue gradient colors */
+    --primary: 214 100% 60%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 222 10% 18%;
-    --secondary-foreground: 210 15% 85%;
+    --secondary: 220 20% 95%;
+    --secondary-foreground: 220 30% 25%;
 
-    --muted: 222 10% 15%;
-    --muted-foreground: 210 8% 65%;
+    --muted: 220 20% 92%;
+    --muted-foreground: 220 20% 45%;
 
-    --accent: 320 85% 70%;
-    --accent-foreground: 210 15% 95%;
+    --accent: 214 100% 60%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 75% 60%;
-    --destructive-foreground: 210 15% 95%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 222 10% 20%;
-    --input: 222 10% 18%;
-    --ring: 260 85% 65%;
+    --border: 220 30% 85%;
+    --input: 0 0% 100%;
+    --ring: 214 100% 60%;
 
     --radius: 0.75rem;
 
-    /* Custom gradient and glow variables */
-    --gradient-primary: linear-gradient(135deg, hsl(320 85% 70%), hsl(260 85% 65%), hsl(200 85% 70%));
-    --gradient-accent: linear-gradient(90deg, hsl(320 85% 70%), hsl(280 85% 75%));
-    --gradient-subtle: linear-gradient(180deg, hsl(222 10% 12%), hsl(222 10% 8%));
+    /* Blue gradient variables */
+    --gradient-primary: linear-gradient(135deg, hsl(214 100% 90%), hsl(0 0% 100%));
+    --gradient-hero: linear-gradient(135deg, hsl(214 100% 60%), hsl(214 100% 70%));
+    --gradient-subtle: linear-gradient(180deg, hsl(220 60% 97%), hsl(0 0% 100%));
     
-    --glow-primary: 0 0 40px hsl(260 85% 65% / 0.3);
-    --glow-accent: 0 0 30px hsl(320 85% 70% / 0.25);
-    --shadow-elegant: 0 20px 40px -10px hsl(222 10% 4% / 0.8);
+    --shadow-elegant: 0 10px 30px -10px hsl(214 100% 60% / 0.3);
+    --shadow-card: 0 4px 20px -5px hsl(214 100% 60% / 0.15);
 
-    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     /* Glass morphism effects */
-    --glass-bg: 255 255 255 / 0.1;
-    --glass-border: 255 255 255 / 0.2;
-    --glass-hover-bg: 255 255 255 / 0.15;
+    --glass-bg: 255 255 255 / 0.9;
+    --glass-border: 214 100% 60% / 0.2;
+    --glass-hover-bg: 255 255 255 / 0.95;
 
     --sidebar-background: 0 0% 98%;
 
@@ -121,6 +119,7 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
   }
 }
 
