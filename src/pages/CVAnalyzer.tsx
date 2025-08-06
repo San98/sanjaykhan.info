@@ -61,6 +61,7 @@ const CVPro = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({ name: '', email: '', cv: null as File | null });
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [analysisProgress, setAnalysisProgress] = useState(0);
   const [isEnhancing, setIsEnhancing] = useState(false);
   const [analysis, setAnalysis] = useState<CVAnalysis | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
@@ -89,6 +90,18 @@ const CVPro = () => {
     }
 
     setIsAnalyzing(true);
+    setAnalysisProgress(0);
+
+    // Progress simulation
+    const progressInterval = setInterval(() => {
+      setAnalysisProgress(prev => {
+        if (prev >= 95) {
+          clearInterval(progressInterval);
+          return 95;
+        }
+        return prev + Math.random() * 15;
+      });
+    }, 200);
 
     try {
       // Create FormData to send file to Supabase Edge Function
@@ -112,7 +125,12 @@ const CVPro = () => {
       const analysisResult = await response.json();
       console.log('Analysis result:', analysisResult);
       
-      setAnalysis(analysisResult);
+      // Complete progress
+      clearInterval(progressInterval);
+      setAnalysisProgress(100);
+      
+      setTimeout(() => {
+        setAnalysis(analysisResult);
         toast({
           title: "Analysis Complete!",
           description: "Your CV has been analyzed. See results below.",
@@ -122,7 +140,9 @@ const CVPro = () => {
         setFormData({ name: '', email: '', cv: null });
         const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
         if (fileInput) fileInput.value = '';
+      }, 500);
     } catch (error) {
+      clearInterval(progressInterval);
       console.error('CV analysis error:', error);
       toast({
         title: "Error",
@@ -130,7 +150,10 @@ const CVPro = () => {
         variant: "destructive",
       });
     } finally {
-      setIsAnalyzing(false);
+      setTimeout(() => {
+        setIsAnalyzing(false);
+        setAnalysisProgress(0);
+      }, isAnalyzing ? 1000 : 0);
     }
   };
 
@@ -330,20 +353,31 @@ const CVPro = () => {
                 <Button 
                   type="submit" 
                   disabled={isAnalyzing}
-                  className="w-full font-semibold px-6 py-3 rounded-lg transition-all mt-6"
+                  className="w-full font-semibold px-6 py-3 rounded-lg transition-all mt-6 relative overflow-hidden"
                   style={{ 
                     backgroundColor: 'hsl(214 100% 60%)', 
                     color: 'hsl(0 0% 100%)'
                   }}
                 >
-                  {isAnalyzing ? (
-                    <>
-                      <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                      Analyzing...
-                    </>
-                  ) : (
-                    'Analyze My CV Now'
+                  {isAnalyzing && (
+                    <div 
+                      className="absolute inset-0 bg-blue-400 transition-all duration-300 ease-out"
+                      style={{ 
+                        width: `${analysisProgress}%`,
+                        backgroundColor: 'hsl(214 100% 70%)'
+                      }}
+                    />
                   )}
+                  <div className="relative z-10 flex items-center justify-center">
+                    {isAnalyzing ? (
+                      <>
+                        <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                        Analyzing... {Math.round(analysisProgress)}%
+                      </>
+                    ) : (
+                      'Analyze My CV Now'
+                    )}
+                  </div>
                 </Button>
               </form>
             </div>
