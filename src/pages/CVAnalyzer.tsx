@@ -1,4 +1,5 @@
 import { useState } from 'react';
+// Testimonials section fully removed
 import { ArrowLeft, CheckCircle, AlertTriangle, Loader2, Star, Upload, MessageCircle, Copy, CreditCard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
