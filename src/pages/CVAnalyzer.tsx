@@ -54,26 +54,6 @@ const pricingPlans: PricingPlan[] = [
   }
 ];
 
-const testimonials = [
-  {
-    name: 'Sarah L.',
-    role: 'Marketing Manager',
-    text: 'FlowForgeAI-CVPro\'s analysis was a game-changer. It highlighted keywords I was missing and helped me tailor my CV for the jobs I actually wanted. I got three interviews within a week!',
-    avatar: '/lovable-uploads/0a88c07a-ad14-4d27-afdc-c3da2c9b1b30.png'
-  },
-  {
-    name: 'David C.',
-    role: 'Software Engineer',
-    text: 'As a developer, I\'m great at coding but not at writing resumes. FlowForgeAI-CVPro gave me concrete, actionable advice that made my experience shine. Highly recommended.',
-    avatar: '/lovable-uploads/0bc3f295-8751-480a-8e19-371c49fa85b2.png'
-  },
-  {
-    name: 'Jessica M.',
-    role: 'Recent Graduate',
-    text: 'I was struggling to get my foot in the door. FlowForgeAI-CVPro helped me transform my academic project experience into compelling professional achievements. I finally landed my first internship!',
-    avatar: '/lovable-uploads/21fcc2e6-bcf3-4c48-bbb0-90ece3de4286.png'
-  }
-];
 
 const CVPro = () => {
   const { toast } = useToast();
@@ -372,7 +352,7 @@ const CVPro = () => {
 
       {/* Analysis Results */}
       {analysis && (
-        <section className="py-20 px-6 bg-card">
+        <section className="py-20 px-6" style={{ backgroundColor: 'hsl(0 0% 100%)' }}>
           <div className="max-w-6xl mx-auto">
             {/* Score Display */}
             <Card className="mb-12 shadow-[var(--shadow-card)]">
@@ -634,33 +614,6 @@ const CVPro = () => {
         </section>
       )}
 
-      {/* Testimonials Section */}
-      <section className="py-16 bg-card">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-extrabold text-foreground">What Our Users Say</h2>
-            <p className="mt-4 text-lg text-muted-foreground">Thousands of job seekers have trusted FlowForgeAI-CVPro to improve their resumes.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <div key={index} className="bg-secondary p-8 rounded-xl shadow-[var(--shadow-card)]">
-                <div className="flex items-center mb-4">
-                  <img 
-                    alt="User avatar" 
-                    className="w-12 h-12 rounded-full mr-4" 
-                    src={testimonial.avatar}
-                  />
-                  <div>
-                    <p className="font-semibold text-foreground">{testimonial.name}</p>
-                    <p className="text-sm text-muted-foreground">{testimonial.role}</p>
-                  </div>
-                </div>
-                <p className="text-muted-foreground">"{testimonial.text}"</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   );
 };
