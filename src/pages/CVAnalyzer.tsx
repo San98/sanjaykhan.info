@@ -226,8 +226,9 @@ const CVPro = () => {
 
   return (
     <div style={{
-      background: 'linear-gradient(135deg, hsl(214 100% 90%), hsl(0 0% 100%))',
-      fontFamily: 'Inter, sans-serif'
+      background: 'linear-gradient(180deg, hsl(214, 100%, 95%) 0%, hsl(0, 0%, 100%) 100%)',
+      fontFamily: 'Inter, sans-serif',
+      minHeight: '100vh'
     }}>
       <Navigation />
       
@@ -390,64 +391,96 @@ const CVPro = () => {
         <section className="py-20 px-6" style={{ backgroundColor: 'hsl(214, 100%, 95%)' }}>
           <div className="max-w-6xl mx-auto">
             {/* Score Display */}
-            <Card className="mb-12" style={{ 
-              background: 'linear-gradient(135deg, hsl(214 100% 95%), hsl(0 0% 100%))',
-              border: '2px solid hsl(214 100% 85%)',
-              boxShadow: '0 8px 25px -8px hsl(214 100% 60% / 0.3)'
+            <Card className="mb-12 animate-fade-in" style={{ 
+              background: 'rgba(255, 255, 255, 0.85)',
+              backdropFilter: 'blur(10px)',
+              border: '1px solid rgba(214, 100%, 85%, 0.3)',
+              boxShadow: '0 20px 40px -12px hsl(214 100% 60% / 0.4)'
             }}>
               <CardContent className="p-8 text-center">
-                <div className="inline-flex items-center justify-center w-32 h-32 mb-4 relative">
-                  <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 120 120">
+                <div className="inline-flex items-center justify-center w-40 h-40 mb-6 relative">
+                  <svg className="w-40 h-40 transform -rotate-90" viewBox="0 0 140 140">
+                    <defs>
+                      <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="hsl(214, 100%, 60%)" />
+                        <stop offset="100%" stopColor="hsl(214, 100%, 70%)" />
+                      </linearGradient>
+                      <filter id="glow">
+                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                        <feMerge> 
+                          <feMergeNode in="coloredBlur"/>
+                          <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                      </filter>
+                    </defs>
                     <circle
-                      cx="60"
-                      cy="60"
-                      r="50"
-                      stroke="hsl(220 30% 85%)"
-                      strokeWidth="8"
+                      cx="70"
+                      cy="70"
+                      r="60"
+                      stroke="hsl(220 30% 90%)"
+                      strokeWidth="12"
                       fill="none"
                     />
                     <circle
-                      cx="60"
-                      cy="60"
-                      r="50"
-                      stroke="hsl(214 100% 60%)"
-                      strokeWidth="8"
+                      cx="70"
+                      cy="70"
+                      r="60"
+                      stroke="url(#scoreGradient)"
+                      strokeWidth="12"
                       fill="none"
                       strokeLinecap="round"
-                      strokeDasharray={`${(analysis.score / 100) * 314} 314`}
+                      strokeDasharray={`${(analysis.score / 100) * 377} 377`}
+                      filter="url(#glow)"
+                      className="animate-[stroke-dasharray_2s_ease-out]"
                     />
                   </svg>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-3xl font-bold" style={{ color: 'hsl(214 100% 60%)' }}>{analysis.score}/100</span>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center">
+                    <span className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
+                      {analysis.score}/100
+                    </span>
                   </div>
                 </div>
-                <h3 className="text-2xl font-bold mb-2" style={{ color: 'hsl(220 30% 15%)' }}>CV Score</h3>
-                <p style={{ color: 'hsl(220 20% 45%)' }}>
-                  {analysis.score >= 85 ? 'Excellent CV!' : analysis.score >= 70 ? 'Good CV with room for improvement' : 'Needs significant improvement'}
-                </p>
+                <h3 className="text-3xl font-bold mb-3" style={{ color: 'hsl(220 30% 15%)' }}>CV Score</h3>
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <span className="text-2xl">
+                    {analysis.score >= 85 ? '🏆' : analysis.score >= 70 ? '🥈' : '📈'}
+                  </span>
+                  <p className="text-lg font-medium" style={{ color: 'hsl(220 20% 45%)' }}>
+                    {analysis.score >= 85 ? 'Excellent Score!' : analysis.score >= 70 ? 'Good Progress!' : 'Room for Growth!'}
+                  </p>
+                </div>
+                <div className="inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold" style={{
+                  backgroundColor: analysis.score >= 85 ? 'hsl(142 76% 95%)' : analysis.score >= 70 ? 'hsl(45 100% 95%)' : 'hsl(0 84% 95%)',
+                  color: analysis.score >= 85 ? 'hsl(142 76% 40%)' : analysis.score >= 70 ? 'hsl(45 100% 40%)' : 'hsl(0 84% 40%)'
+                }}>
+                  {analysis.score >= 85 ? 'Professional Level' : analysis.score >= 70 ? 'Moderate Level' : 'Needs Enhancement'}
+                </div>
               </CardContent>
             </Card>
 
             {/* Feedback Grid */}
-            <div className="grid md:grid-cols-3 gap-6 mb-12">
+            <div className="grid md:grid-cols-3 gap-8 mb-12">
               {/* Strengths - Green Theme */}
-              <Card style={{ 
-                background: 'linear-gradient(135deg, hsl(142 76% 95%), hsl(0 0% 100%))',
+              <Card className="group transition-all duration-300 hover:scale-105 hover:shadow-2xl animate-fade-in" style={{ 
+                background: 'rgba(240, 253, 244, 0.9)',
+                backdropFilter: 'blur(10px)',
                 border: '2px solid hsl(142 76% 85%)',
-                boxShadow: '0 8px 25px -8px hsl(142 76% 60% / 0.3)'
+                boxShadow: '0 10px 30px -10px hsl(142 76% 60% / 0.3)'
               }}>
                 <CardHeader className="pb-4">
-                  <CardTitle className="flex items-center gap-2" style={{ color: 'hsl(142 76% 40%)' }}>
-                    <CheckCircle className="w-5 h-5" />
+                  <CardTitle className="flex items-center gap-3 text-lg" style={{ color: 'hsl(142 76% 40%)' }}>
+                    <div className="p-2 rounded-full" style={{ backgroundColor: 'hsl(142 76% 90%)' }}>
+                      <CheckCircle className="w-6 h-6" />
+                    </div>
                     Key Strengths
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-3">
+                  <ul className="space-y-4">
                     {(analysis.strengths || []).map((strength, index) => (
-                      <li key={index} className="flex items-start gap-2">
-                        <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: 'hsl(142 76% 50%)' }} />
-                        <span className="text-sm" style={{ color: 'hsl(142 20% 30%)' }}>{strength}</span>
+                      <li key={index} className="flex items-start gap-3 p-3 rounded-lg transition-colors hover:bg-green-50">
+                        <CheckCircle className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: 'hsl(142 76% 50%)' }} />
+                        <span className="text-sm leading-relaxed" style={{ color: 'hsl(142 20% 30%)' }}>{strength}</span>
                       </li>
                     ))}
                   </ul>
@@ -455,30 +488,34 @@ const CVPro = () => {
               </Card>
 
               {/* Improvements - Red Theme */}
-              <Card style={{ 
-                background: 'linear-gradient(135deg, hsl(0 84% 95%), hsl(0 0% 100%))',
+              <Card className="group transition-all duration-300 hover:scale-105 hover:shadow-2xl animate-fade-in" style={{ 
+                background: 'rgba(254, 242, 242, 0.9)',
+                backdropFilter: 'blur(10px)',
                 border: '2px solid hsl(0 84% 85%)',
-                boxShadow: '0 8px 25px -8px hsl(0 84% 60% / 0.3)'
+                boxShadow: '0 10px 30px -10px hsl(0 84% 60% / 0.3)',
+                animationDelay: '100ms'
               }}>
                 <CardHeader className="pb-4">
-                  <CardTitle className="flex items-center gap-2" style={{ color: 'hsl(0 84% 50%)' }}>
-                    <AlertTriangle className="w-5 h-5" />
+                  <CardTitle className="flex items-center gap-3 text-lg" style={{ color: 'hsl(0 84% 50%)' }}>
+                    <div className="p-2 rounded-full" style={{ backgroundColor: 'hsl(0 84% 90%)' }}>
+                      <AlertTriangle className="w-6 h-6" />
+                    </div>
                     Key Improvements
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <ul className="space-y-3">
+                  <ul className="space-y-4">
                     {(analysis.improvements || []).map((improvement, index) => (
-                      <li key={index} className="flex items-start gap-2">
-                        <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: 'hsl(0 84% 50%)' }} />
-                        <div className="text-sm" style={{ color: 'hsl(0 20% 30%)' }}>
+                      <li key={index} className="flex items-start gap-3 p-3 rounded-lg transition-colors hover:bg-red-50">
+                        <AlertTriangle className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: 'hsl(0 84% 50%)' }} />
+                        <div className="text-sm leading-relaxed" style={{ color: 'hsl(0 20% 30%)' }}>
                           {typeof improvement === 'string' ? (
                             improvement
                           ) : (
                             <div>
-                              <div className="font-semibold mb-1" style={{ color: 'hsl(0 30% 20%)' }}>{improvement.area}</div>
-                              <div className="text-xs" style={{ color: 'hsl(0 20% 40%)' }}>
-                                <div className="mb-1"><span className="font-medium">Before:</span> {improvement.before}</div>
+                              <div className="font-semibold mb-2" style={{ color: 'hsl(0 30% 20%)' }}>{improvement.area}</div>
+                              <div className="text-xs space-y-1" style={{ color: 'hsl(0 20% 40%)' }}>
+                                <div><span className="font-medium">Before:</span> {improvement.before}</div>
                                 <div><span className="font-medium">After:</span> {improvement.after}</div>
                               </div>
                             </div>
@@ -491,83 +528,138 @@ const CVPro = () => {
               </Card>
 
               {/* Actionable Checklist - Premium Theme */}
-              <Card style={{ 
-                background: 'linear-gradient(135deg, hsl(280 100% 95%), hsl(214 100% 98%))',
+              <Card className="group transition-all duration-300 hover:scale-105 hover:shadow-2xl animate-fade-in relative overflow-hidden" style={{ 
+                background: 'rgba(250, 245, 255, 0.95)',
+                backdropFilter: 'blur(10px)',
                 border: '3px solid hsl(280 100% 70%)',
-                boxShadow: '0 12px 30px -10px hsl(280 100% 60% / 0.4)',
-                position: 'relative'
+                boxShadow: '0 15px 35px -10px hsl(280 100% 60% / 0.5)',
+                animationDelay: '200ms'
               }}>
+                <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-bl from-purple-500 to-transparent opacity-20 rounded-bl-full"></div>
                 <div 
-                  className="absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white animate-pulse"
+                  className="absolute -top-3 -right-3 w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold text-white animate-bounce"
                   style={{ backgroundColor: 'hsl(280 100% 60%)' }}
                 >
-                  ⭐
+                  ✨
                 </div>
                 <CardHeader className="pb-4">
-                  <CardTitle className="flex items-center gap-2" style={{ color: 'hsl(280 100% 50%)' }}>
-                    <Star className="w-5 h-5" />
+                  <CardTitle className="flex items-center gap-3 text-lg" style={{ color: 'hsl(280 100% 50%)' }}>
+                    <div className="p-2 rounded-full" style={{ backgroundColor: 'hsl(280 100% 90%)' }}>
+                      <Star className="w-6 h-6" />
+                    </div>
                     Actionable Checklist
                   </CardTitle>
-                  <p className="text-xs font-semibold" style={{ color: 'hsl(280 80% 40%)' }}>
-                    🚀 Get professional enhancement to fix all these issues automatically!
-                  </p>
+                  <div className="flex items-center gap-2 p-2 rounded-lg" style={{ backgroundColor: 'hsl(280 100% 95%)' }}>
+                    <span className="text-lg">🚀</span>
+                    <p className="text-xs font-semibold" style={{ color: 'hsl(280 80% 40%)' }}>
+                      Get professional enhancement to fix all these automatically!
+                    </p>
+                  </div>
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-3">
                     {(analysis.checklist || []).map((item, index) => (
-                      <li key={index} className="flex items-start gap-2 p-2 rounded-lg" style={{ backgroundColor: 'hsl(280 30% 98%)' }}>
-                        <div className="w-4 h-4 border-2 rounded mt-0.5 flex-shrink-0" style={{ borderColor: 'hsl(280 100% 60%)' }}></div>
-                        <span className="text-sm" style={{ color: 'hsl(280 30% 30%)' }}>{item}</span>
+                      <li key={index} className="flex items-start gap-3 p-3 rounded-lg transition-all hover:scale-[1.02] hover:shadow-md" style={{ backgroundColor: 'hsl(280 30% 98%)' }}>
+                        <div className="w-5 h-5 border-2 rounded-md mt-0.5 flex-shrink-0 flex items-center justify-center transition-colors hover:bg-purple-100" style={{ borderColor: 'hsl(280 100% 60%)' }}>
+                          <span className="text-xs text-purple-400">✓</span>
+                        </div>
+                        <span className="text-sm leading-relaxed" style={{ color: 'hsl(280 30% 30%)' }}>{item}</span>
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-4 p-3 rounded-lg text-center" style={{ backgroundColor: 'hsl(280 100% 95%)', border: '1px solid hsl(280 100% 80%)' }}>
-                    <p className="text-xs font-bold" style={{ color: 'hsl(280 100% 40%)' }}>
-                      💡 Skip the manual work! Our AI will enhance your CV with all improvements included.
+                  <div className="mt-6 p-4 rounded-xl text-center border-2 border-dashed" style={{ 
+                    backgroundColor: 'hsl(280 100% 98%)', 
+                    borderColor: 'hsl(280 100% 80%)'
+                  }}>
+                    <div className="text-xl mb-2">💡</div>
+                    <p className="text-sm font-bold mb-2" style={{ color: 'hsl(280 100% 40%)' }}>
+                      Skip the manual work!
+                    </p>
+                    <p className="text-xs" style={{ color: 'hsl(280 80% 50%)' }}>
+                      Our AI will enhance your CV with all improvements included.
                     </p>
                   </div>
+                  <Button 
+                    className="w-full mt-4 bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                  >
+                    📄 Download PDF Report
+                  </Button>
                 </CardContent>
               </Card>
             </div>
 
             {/* Enhancement CTA */}
             <div className="text-center">
-              <h2 className="text-3xl font-bold text-foreground mb-4">
+              <h2 className="text-4xl font-bold mb-4" style={{ color: 'hsl(220 30% 15%)' }}>
                 Want a professionally enhanced CV?
               </h2>
-              <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
+              <p className="text-lg mb-8 max-w-2xl mx-auto" style={{ color: 'hsl(220 20% 45%)' }}>
                 Choose from our professional enhancement packages to get a perfectly formatted, 
                 ATS-optimized CV that stands out to employers.
               </p>
 
               {/* Pricing Cards */}
-              <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-                {pricingPlans.map((plan) => (
+              <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-8">
+                {pricingPlans.map((plan, index) => (
                   <Card 
                     key={plan.id} 
-                    className={`relative shadow-[var(--shadow-card)] transition-all hover:shadow-[var(--shadow-elegant)] ${
+                    className={`group relative transition-all duration-500 hover:scale-105 ${
                       plan.popular
-                        ? 'border-primary bg-primary/5' 
-                        : 'border-border hover:border-primary/50'
+                        ? 'hover:shadow-2xl transform hover:-translate-y-2' 
+                        : 'hover:shadow-xl hover:-translate-y-1'
                     }`}
+                    style={{
+                      background: plan.popular 
+                        ? 'rgba(214, 100%, 98%, 0.9)' 
+                        : 'rgba(255, 255, 255, 0.8)',
+                      backdropFilter: 'blur(10px)',
+                      border: plan.popular 
+                        ? '3px solid hsl(214 100% 70%)' 
+                        : '2px solid hsl(220 30% 85%)',
+                      boxShadow: plan.popular 
+                        ? '0 20px 50px -15px hsl(214 100% 60% / 0.5)' 
+                        : '0 10px 30px -10px hsl(220 30% 60% / 0.3)'
+                    }}
                   >
-                    {plan.popular && (
-                      <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-primary text-primary-foreground">
-                        Most Popular
-                      </Badge>
-                    )}
-                    <CardHeader className="text-center">
-                      <CardTitle className="text-xl font-bold text-foreground">{plan.name}</CardTitle>
-                      <div className="text-3xl font-bold text-primary">
+                    {/* Floating Tags */}
+                    <div className="absolute -top-4 left-4 right-4 flex justify-between items-center">
+                      {plan.popular && (
+                        <div className="relative">
+                          <Badge className="bg-gradient-to-r from-blue-500 to-blue-600 text-white font-bold px-4 py-2 rounded-full shadow-lg animate-pulse">
+                            ⭐ Most Popular
+                          </Badge>
+                          {/* Animated sparkles */}
+                          <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-400 rounded-full animate-ping"></div>
+                          <div className="absolute -bottom-1 -left-1 w-2 h-2 bg-yellow-300 rounded-full animate-bounce delay-100"></div>
+                        </div>
+                      )}
+                      <div className="text-xs font-semibold px-3 py-1 rounded-full" style={{
+                        backgroundColor: index === 0 ? 'hsl(142 76% 90%)' : index === 1 ? 'hsl(214 100% 90%)' : 'hsl(280 100% 90%)',
+                        color: index === 0 ? 'hsl(142 76% 40%)' : index === 1 ? 'hsl(214 100% 40%)' : 'hsl(280 100% 40%)'
+                      }}>
+                        {index === 0 ? 'Best for Beginners' : index === 1 ? 'Max Value' : 'Premium Experience'}
+                      </div>
+                    </div>
+
+                    {/* Glass effect overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+                    <CardHeader className="text-center pt-8 relative z-10">
+                      <CardTitle className="text-2xl font-bold mb-2" style={{ color: 'hsl(220 30% 15%)' }}>
+                        {plan.name}
+                      </CardTitle>
+                      <div className="text-4xl font-bold mb-2 bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
                         SAR {plan.price}
                       </div>
-                      <p className="text-sm text-muted-foreground">{plan.description}</p>
+                      <p className="text-sm" style={{ color: 'hsl(220 20% 45%)' }}>{plan.description}</p>
                     </CardHeader>
-                    <CardContent className="space-y-4">
-                      <ul className="space-y-2">
-                        {plan.features.map((feature, index) => (
-                          <li key={index} className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                    <CardContent className="space-y-6 relative z-10">
+                      <ul className="space-y-3">
+                        {plan.features.map((feature, featureIndex) => (
+                          <li key={featureIndex} className="flex items-center gap-3 text-sm transition-colors group-hover:text-blue-700" style={{ color: 'hsl(220 20% 40%)' }}>
+                            <div className="p-1 rounded-full" style={{ backgroundColor: 'hsl(142 76% 90%)' }}>
+                              <CheckCircle className="w-4 h-4" style={{ color: 'hsl(142 76% 50%)' }} />
+                            </div>
                             {feature}
                           </li>
                         ))}
@@ -575,20 +667,47 @@ const CVPro = () => {
                       <Button 
                         onClick={() => handleEnhancement(plan)}
                         disabled={isEnhancing && selectedPlan === plan.id}
-                        className="w-full h-12 bg-primary text-primary-foreground hover:bg-primary/90"
+                        className="w-full h-14 font-bold text-lg transition-all duration-300 transform hover:scale-105 relative overflow-hidden"
+                        style={{
+                          background: plan.popular 
+                            ? 'linear-gradient(135deg, hsl(214 100% 60%), hsl(214 100% 70%))' 
+                            : 'linear-gradient(135deg, hsl(220 30% 15%), hsl(220 30% 25%))',
+                          color: 'white',
+                          boxShadow: plan.popular 
+                            ? '0 10px 25px -8px hsl(214 100% 60% / 0.6)' 
+                            : '0 8px 20px -6px hsl(220 30% 60% / 0.4)'
+                        }}
                       >
-                        {isEnhancing && selectedPlan === plan.id ? (
-                          <>
-                            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                            Creating Order...
-                          </>
-                        ) : (
-                          'Create Order'
+                        {isEnhancing && selectedPlan === plan.id && (
+                          <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
                         )}
+                        <div className="relative z-10 flex items-center justify-center">
+                          {isEnhancing && selectedPlan === plan.id ? (
+                            <>
+                              <Loader2 className="w-5 h-5 mr-3 animate-spin" />
+                              Creating Order...
+                            </>
+                          ) : (
+                            <>
+                              🚀 Create Order
+                            </>
+                          )}
+                        </div>
                       </Button>
                     </CardContent>
                   </Card>
                 ))}
+              </div>
+
+              {/* Guarantee Section */}
+              <div className="flex items-center justify-center gap-3 p-4 rounded-full mx-auto max-w-md" style={{
+                background: 'rgba(142, 255, 142, 0.1)',
+                border: '1px solid hsl(142 76% 85%)'
+              }}>
+                <span className="text-2xl">🔒</span>
+                <p className="text-sm font-semibold" style={{ color: 'hsl(142 76% 40%)' }}>
+                  100% Satisfaction Guarantee or Free Revision
+                </p>
               </div>
             </div>
 
