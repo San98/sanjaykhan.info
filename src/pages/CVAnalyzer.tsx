@@ -260,16 +260,6 @@ const CVPro = () => {
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
               <Button 
-                className="font-semibold px-8 py-3 rounded-lg shadow-md transition-all"
-                style={{ 
-                  backgroundColor: 'hsl(214 100% 60%)', 
-                  color: 'hsl(0 0% 100%)'
-                }}
-                onClick={() => document.getElementById('analyzer')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                Analyze my CV
-              </Button>
-              <Button 
                 variant="outline"
                 onClick={() => navigate('/flowforgeai')}
                 className="font-semibold px-8 py-3 rounded-lg transition-all"
