@@ -380,7 +380,7 @@ const CVPro = () => {
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-3">
-                    {analysis.strengths.map((strength, index) => (
+                    {(analysis.strengths || []).map((strength, index) => (
                       <li key={index} className="flex items-start gap-2">
                         <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                         <span className="text-sm text-muted-foreground">{strength}</span>
@@ -400,7 +400,7 @@ const CVPro = () => {
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-3">
-                    {analysis.improvements.map((improvement, index) => (
+                    {(analysis.improvements || []).map((improvement, index) => (
                       <li key={index} className="flex items-start gap-2">
                         <AlertTriangle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                         <span className="text-sm text-muted-foreground">{improvement}</span>
@@ -420,7 +420,7 @@ const CVPro = () => {
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-3">
-                    {analysis.checklist.map((item, index) => (
+                    {(analysis.checklist || []).map((item, index) => (
                       <li key={index} className="flex items-start gap-2">
                         <div className="w-4 h-4 border border-primary rounded mt-0.5 flex-shrink-0"></div>
                         <span className="text-sm text-muted-foreground">{item}</span>
