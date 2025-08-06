@@ -390,7 +390,11 @@ const CVPro = () => {
         <section className="py-20 px-6" style={{ backgroundColor: 'hsl(0 0% 100%)' }}>
           <div className="max-w-6xl mx-auto">
             {/* Score Display */}
-            <Card className="mb-12 shadow-[var(--shadow-card)]">
+            <Card className="mb-12" style={{ 
+              background: 'linear-gradient(135deg, hsl(214 100% 95%), hsl(0 0% 100%))',
+              border: '2px solid hsl(214 100% 85%)',
+              boxShadow: '0 8px 25px -8px hsl(214 100% 60% / 0.3)'
+            }}>
               <CardContent className="p-8 text-center">
                 <div className="inline-flex items-center justify-center w-32 h-32 mb-4 relative">
                   <svg className="w-32 h-32 transform -rotate-90" viewBox="0 0 120 120">
@@ -398,7 +402,7 @@ const CVPro = () => {
                       cx="60"
                       cy="60"
                       r="50"
-                      stroke="hsl(var(--border))"
+                      stroke="hsl(220 30% 85%)"
                       strokeWidth="8"
                       fill="none"
                     />
@@ -406,7 +410,7 @@ const CVPro = () => {
                       cx="60"
                       cy="60"
                       r="50"
-                      stroke="hsl(var(--primary))"
+                      stroke="hsl(214 100% 60%)"
                       strokeWidth="8"
                       fill="none"
                       strokeLinecap="round"
@@ -414,11 +418,11 @@ const CVPro = () => {
                     />
                   </svg>
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-3xl font-bold text-primary">{analysis.score}/100</span>
+                    <span className="text-3xl font-bold" style={{ color: 'hsl(214 100% 60%)' }}>{analysis.score}/100</span>
                   </div>
                 </div>
-                <h3 className="text-2xl font-bold mb-2 text-foreground">CV Score</h3>
-                <p className="text-muted-foreground">
+                <h3 className="text-2xl font-bold mb-2" style={{ color: 'hsl(220 30% 15%)' }}>CV Score</h3>
+                <p style={{ color: 'hsl(220 20% 45%)' }}>
                   {analysis.score >= 85 ? 'Excellent CV!' : analysis.score >= 70 ? 'Good CV with room for improvement' : 'Needs significant improvement'}
                 </p>
               </CardContent>
@@ -426,10 +430,14 @@ const CVPro = () => {
 
             {/* Feedback Grid */}
             <div className="grid md:grid-cols-3 gap-6 mb-12">
-              {/* Strengths */}
-              <Card className="shadow-[var(--shadow-card)]">
+              {/* Strengths - Green Theme */}
+              <Card style={{ 
+                background: 'linear-gradient(135deg, hsl(142 76% 95%), hsl(0 0% 100%))',
+                border: '2px solid hsl(142 76% 85%)',
+                boxShadow: '0 8px 25px -8px hsl(142 76% 60% / 0.3)'
+              }}>
                 <CardHeader className="pb-4">
-                  <CardTitle className="flex items-center gap-2 text-primary">
+                  <CardTitle className="flex items-center gap-2" style={{ color: 'hsl(142 76% 40%)' }}>
                     <CheckCircle className="w-5 h-5" />
                     Key Strengths
                   </CardTitle>
@@ -438,18 +446,22 @@ const CVPro = () => {
                   <ul className="space-y-3">
                     {(analysis.strengths || []).map((strength, index) => (
                       <li key={index} className="flex items-start gap-2">
-                        <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-sm text-muted-foreground">{strength}</span>
+                        <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: 'hsl(142 76% 50%)' }} />
+                        <span className="text-sm" style={{ color: 'hsl(142 20% 30%)' }}>{strength}</span>
                       </li>
                     ))}
                   </ul>
                 </CardContent>
               </Card>
 
-              {/* Improvements */}
-              <Card className="shadow-[var(--shadow-card)]">
+              {/* Improvements - Red Theme */}
+              <Card style={{ 
+                background: 'linear-gradient(135deg, hsl(0 84% 95%), hsl(0 0% 100%))',
+                border: '2px solid hsl(0 84% 85%)',
+                boxShadow: '0 8px 25px -8px hsl(0 84% 60% / 0.3)'
+              }}>
                 <CardHeader className="pb-4">
-                  <CardTitle className="flex items-center gap-2 text-primary">
+                  <CardTitle className="flex items-center gap-2" style={{ color: 'hsl(0 84% 50%)' }}>
                     <AlertTriangle className="w-5 h-5" />
                     Key Improvements
                   </CardTitle>
@@ -458,14 +470,14 @@ const CVPro = () => {
                   <ul className="space-y-3">
                     {(analysis.improvements || []).map((improvement, index) => (
                       <li key={index} className="flex items-start gap-2">
-                        <AlertTriangle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                        <div className="text-sm text-muted-foreground">
+                        <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: 'hsl(0 84% 50%)' }} />
+                        <div className="text-sm" style={{ color: 'hsl(0 20% 30%)' }}>
                           {typeof improvement === 'string' ? (
                             improvement
                           ) : (
                             <div>
-                              <div className="font-semibold text-foreground mb-1">{improvement.area}</div>
-                              <div className="text-xs text-muted-foreground">
+                              <div className="font-semibold mb-1" style={{ color: 'hsl(0 30% 20%)' }}>{improvement.area}</div>
+                              <div className="text-xs" style={{ color: 'hsl(0 20% 40%)' }}>
                                 <div className="mb-1"><span className="font-medium">Before:</span> {improvement.before}</div>
                                 <div><span className="font-medium">After:</span> {improvement.after}</div>
                               </div>
@@ -478,23 +490,42 @@ const CVPro = () => {
                 </CardContent>
               </Card>
 
-              {/* Actionable Checklist */}
-              <Card className="shadow-[var(--shadow-card)]">
+              {/* Actionable Checklist - Premium Theme */}
+              <Card style={{ 
+                background: 'linear-gradient(135deg, hsl(280 100% 95%), hsl(214 100% 98%))',
+                border: '3px solid hsl(280 100% 70%)',
+                boxShadow: '0 12px 30px -10px hsl(280 100% 60% / 0.4)',
+                position: 'relative'
+              }}>
+                <div 
+                  className="absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white animate-pulse"
+                  style={{ backgroundColor: 'hsl(280 100% 60%)' }}
+                >
+                  ⭐
+                </div>
                 <CardHeader className="pb-4">
-                  <CardTitle className="flex items-center gap-2 text-primary">
+                  <CardTitle className="flex items-center gap-2" style={{ color: 'hsl(280 100% 50%)' }}>
                     <Star className="w-5 h-5" />
                     Actionable Checklist
                   </CardTitle>
+                  <p className="text-xs font-semibold" style={{ color: 'hsl(280 80% 40%)' }}>
+                    🚀 Get professional enhancement to fix all these issues automatically!
+                  </p>
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-3">
                     {(analysis.checklist || []).map((item, index) => (
-                      <li key={index} className="flex items-start gap-2">
-                        <div className="w-4 h-4 border border-primary rounded mt-0.5 flex-shrink-0"></div>
-                        <span className="text-sm text-muted-foreground">{item}</span>
+                      <li key={index} className="flex items-start gap-2 p-2 rounded-lg" style={{ backgroundColor: 'hsl(280 30% 98%)' }}>
+                        <div className="w-4 h-4 border-2 rounded mt-0.5 flex-shrink-0" style={{ borderColor: 'hsl(280 100% 60%)' }}></div>
+                        <span className="text-sm" style={{ color: 'hsl(280 30% 30%)' }}>{item}</span>
                       </li>
                     ))}
                   </ul>
+                  <div className="mt-4 p-3 rounded-lg text-center" style={{ backgroundColor: 'hsl(280 100% 95%)', border: '1px solid hsl(280 100% 80%)' }}>
+                    <p className="text-xs font-bold" style={{ color: 'hsl(280 100% 40%)' }}>
+                      💡 Skip the manual work! Our AI will enhance your CV with all improvements included.
+                    </p>
+                  </div>
                 </CardContent>
               </Card>
             </div>
