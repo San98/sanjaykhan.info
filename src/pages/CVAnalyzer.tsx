@@ -242,22 +242,22 @@ const CVPro = () => {
         </header>
 
         <div className="grid md:grid-cols-2 gap-16 items-center">
-          <div className="space-y-6">
-            <div className="inline-flex items-center font-semibold px-4 py-2 rounded-full" style={{ 
-              backgroundColor: 'hsl(220 20% 95%)', 
-              color: 'hsl(214 100% 60%)' 
-            }}>
-              <span className="material-icons mr-2">spark</span>
-              AI-Powered Analysis
-            </div>
-            <h1 className="text-5xl md:text-6xl font-extrabold leading-tight" style={{ color: 'hsl(220 30% 15%)' }}>
-              AI-Powered
-              <span style={{ color: 'hsl(214 100% 60%)' }}> CV Analyzer</span>
-              and Enhancer
-            </h1>
-            <p className="text-lg" style={{ color: 'hsl(220 20% 45%)' }}>
-              Get instant feedback on your CV. Our AI analyzes your resume for key strengths, weaknesses, and areas for improvement, helping you land your dream job.
-            </p>
+            <div className="space-y-6">
+              <div className="inline-flex items-center font-semibold px-4 py-2 rounded-full" style={{ 
+                backgroundColor: 'hsl(220 20% 95%)', 
+                color: 'hsl(214 100% 60%)' 
+              }}>
+                <span className="material-icons mr-2">spark</span>
+                AI-Powered Analysis
+              </div>
+              <h1 className="text-5xl md:text-6xl font-extrabold leading-tight" style={{ color: 'hsl(220 30% 15%)' }}>
+                AI-Powered
+                <span style={{ color: 'hsl(214 100% 60%)' }}> CV Analyzer</span>
+                and Enhancer
+              </h1>
+              <p className="text-lg" style={{ color: 'hsl(220 20% 45%)' }}>
+                Get instant feedback on your CV. Our AI analyzes your resume for key strengths, weaknesses, and areas for improvement. In today's competitive job market, a professionally enhanced CV is essential to stand out among hundreds of applications and pass ATS screening systems.
+              </p>
             <div className="flex flex-wrap gap-4 pt-4">
               <Button 
                 variant="outline"
@@ -504,10 +504,10 @@ const CVPro = () => {
                           ) : (
                             <div>
                               <div className="font-semibold mb-2" style={{ color: 'hsl(0 30% 20%)' }}>{improvement.area}</div>
-                              <div className="text-xs space-y-1" style={{ color: 'hsl(0 20% 40%)' }}>
-                                <div><span className="font-medium">Before:</span> {improvement.before}</div>
-                                <div><span className="font-medium">After:</span> {improvement.after}</div>
-                              </div>
+                  <div className="text-xs space-y-1" style={{ color: 'hsl(0 20% 40%)' }}>
+                    <div className="p-2 rounded bg-red-50"><span className="font-medium text-red-600">Before:</span> <span style={{ color: 'hsl(0 30% 20%)' }}>{improvement.before}</span></div>
+                    <div className="p-2 rounded bg-green-50"><span className="font-medium text-green-600">After:</span> <span style={{ color: 'hsl(142 30% 20%)' }}>{improvement.after}</span></div>
+                  </div>
                             </div>
                           )}
                         </div>
@@ -569,11 +569,6 @@ const CVPro = () => {
                       Our AI will enhance your CV with all improvements included.
                     </p>
                   </div>
-                  <Button 
-                    className="w-full mt-4 bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
-                  >
-                    📄 Download PDF Report
-                  </Button>
                 </CardContent>
               </Card>
             </div>
