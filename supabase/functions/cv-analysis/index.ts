@@ -25,7 +25,7 @@ serve(async (req) => {
     });
 
     // Forward the request to N8N webhook
-    const n8nResponse = await fetch('https://sanj98sa.app.n8n.cloud/webhook-test/4029711f-1dbf-4788-990b-a30b9fcdd25e', {
+    const n8nResponse = await fetch('https://sanj98sa.app.n8n.cloud/webhook/cv-analyzer', {
       method: 'POST',
       body: formData,
     });
