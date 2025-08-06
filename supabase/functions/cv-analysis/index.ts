@@ -16,24 +16,70 @@ serve(async (req) => {
     
     // Get the form data from the request
     const formData = await req.formData();
+    const name = formData.get('name') as string;
+    const email = formData.get('email') as string;
+    const cvFile = formData.get('cv') as File;
+
+    // Input validation
+    if (!name || !email || !cvFile) {
+      console.error("Missing required fields");
+      return new Response(
+        JSON.stringify({ error: 'Missing required fields: name, email, and CV file are required' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // Validate email format
+    const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+    if (!emailRegex.test(email)) {
+      console.error("Invalid email format");
+      return new Response(
+        JSON.stringify({ error: 'Invalid email format' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // Validate file type and size
+    const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+    if (!allowedTypes.includes(cvFile.type)) {
+      console.error("Invalid file type:", cvFile.type);
+      return new Response(
+        JSON.stringify({ error: 'Invalid file type. Only PDF, DOC, and DOCX files are allowed' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // Validate file size (10MB limit)
+    const maxSize = 10 * 1024 * 1024; // 10MB
+    if (cvFile.size > maxSize) {
+      console.error("File too large:", cvFile.size);
+      return new Response(
+        JSON.stringify({ error: 'File size too large. Maximum 10MB allowed' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // Sanitize inputs
+    const sanitizedName = name.trim().substring(0, 100);
+    const sanitizedEmail = email.trim().toLowerCase();
     
     // Log the received data (without file content for security)
     console.log('Received form data:', {
-      name: formData.get('name'),
-      email: formData.get('email'),
-      cvFile: formData.get('cv') ? 'File uploaded' : 'No file'
+      name: sanitizedName,
+      email: sanitizedEmail,
+      cvFile: 'File uploaded'
     });
 
     // Create new FormData with the structure N8N expects
     const n8nFormData = new FormData();
-    n8nFormData.append('Name', formData.get('name') as string);
-    n8nFormData.append('Email', formData.get('email') as string);
-    n8nFormData.append('CV0', formData.get('cv') as File);
+    n8nFormData.append('Name', sanitizedName);
+    n8nFormData.append('Email', sanitizedEmail);
+    n8nFormData.append('CV0', cvFile);
 
     console.log('Sending to N8N with structure:', {
-      Name: formData.get('name'),
-      Email: formData.get('email'),
-      CV0: formData.get('cv') ? 'File attached' : 'No file'
+      Name: sanitizedName,
+      Email: sanitizedEmail,
+      CV0: 'File attached'
     });
 
     // Forward the request to N8N webhook
