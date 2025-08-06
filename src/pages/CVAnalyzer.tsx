@@ -11,7 +11,11 @@ import { useNavigate } from 'react-router-dom';
 interface CVAnalysis {
   score: number;
   strengths: string[];
-  improvements: string[];
+  improvements: (string | {
+    area: string;
+    before: string;
+    after: string;
+  })[];
   checklist: string[];
 }
 
@@ -403,7 +407,19 @@ const CVPro = () => {
                     {(analysis.improvements || []).map((improvement, index) => (
                       <li key={index} className="flex items-start gap-2">
                         <AlertTriangle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-sm text-muted-foreground">{improvement}</span>
+                        <div className="text-sm text-muted-foreground">
+                          {typeof improvement === 'string' ? (
+                            improvement
+                          ) : (
+                            <div>
+                              <div className="font-semibold text-foreground mb-1">{improvement.area}</div>
+                              <div className="text-xs text-muted-foreground">
+                                <div className="mb-1"><span className="font-medium">Before:</span> {improvement.before}</div>
+                                <div><span className="font-medium">After:</span> {improvement.after}</div>
+                              </div>
+                            </div>
+                          )}
+                        </div>
                       </li>
                     ))}
                   </ul>
