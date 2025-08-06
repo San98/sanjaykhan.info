@@ -63,6 +63,7 @@ const CVPro = () => {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisProgress, setAnalysisProgress] = useState(0);
   const [analysis, setAnalysis] = useState<CVAnalysis | null>(null);
+  const [customerData, setCustomerData] = useState<{ name: string; email: string } | null>(null);
 
   const handleCVSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -127,6 +128,10 @@ const CVPro = () => {
       
       setTimeout(() => {
         setAnalysis(analysisResult);
+        
+        // Store customer data before resetting form
+        setCustomerData({ name: formData.name, email: formData.email });
+        
         toast({
           title: "Analysis Complete!",
           description: "Your CV has been analyzed. See results below.",
@@ -136,6 +141,14 @@ const CVPro = () => {
         setFormData({ name: '', email: '', cv: null });
         const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
         if (fileInput) fileInput.value = '';
+        
+        // Auto-scroll to analysis results
+        setTimeout(() => {
+          const analysisSection = document.querySelector('[data-analysis-results]');
+          if (analysisSection) {
+            analysisSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 100);
       }, 500);
     } catch (error) {
       clearInterval(progressInterval);
@@ -163,8 +176,8 @@ const CVPro = () => {
       return;
     }
 
-    const customerName = formData.name || 'Customer';
-    const customerEmail = formData.email || 'Please provide your email';
+    const customerName = customerData?.name || 'Customer';
+    const customerEmail = customerData?.email || 'Please provide your email';
 
     try {
       toast({
@@ -356,7 +369,7 @@ const CVPro = () => {
 
       {/* Analysis Results */}
       {analysis && (
-        <section className="py-20 px-6" style={{ backgroundColor: 'hsl(214, 100%, 95%)' }}>
+        <section className="py-20 px-6" style={{ backgroundColor: 'hsl(214, 100%, 95%)' }} data-analysis-results>
           <div className="max-w-6xl mx-auto">
             {/* Score Display */}
             <Card className="mb-12 animate-fade-in" style={{ 
