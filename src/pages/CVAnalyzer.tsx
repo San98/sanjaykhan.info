@@ -163,16 +163,10 @@ const CVPro = () => {
       return;
     }
 
-    if (!formData.name || !formData.email) {
-      toast({
-        title: "Information Required",
-        description: "Please fill in your name and email in the form above.",
-        variant: "destructive",
-      });
-      return;
-    }
-
     // Create email body template
+    const customerName = formData.name || 'Customer';
+    const customerEmail = formData.email || 'Please provide your email';
+    
     const emailBody = `Dear CVPro Team,
 
 I would like to order the ${plan.name} package for CV enhancement.
@@ -183,8 +177,8 @@ Order Details:
 - Description: ${plan.description}
 
 Customer Information:
-- Name: ${formData.name}
-- Email: ${formData.email}
+- Name: ${customerName}
+- Email: ${customerEmail}
 
 Features Included:
 ${plan.features.map(feature => `- ${feature}`).join('\n')}
@@ -192,7 +186,7 @@ ${plan.features.map(feature => `- ${feature}`).join('\n')}
 Please process my order and send me the payment instructions.
 
 Best regards,
-${formData.name}`;
+${customerName}`;
 
     // Create mailto link
     const subject = `CVPro Order - ${plan.name}`;
