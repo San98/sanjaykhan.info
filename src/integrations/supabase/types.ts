@@ -68,6 +68,93 @@ export type Database = {
         }
         Relationships: []
       }
+      cv_submissions_updated: {
+        Row: {
+          Constraints: string | null
+          Field: string | null
+          Type: string | null
+        }
+        Insert: {
+          Constraints?: string | null
+          Field?: string | null
+          Type?: string | null
+        }
+        Update: {
+          Constraints?: string | null
+          Field?: string | null
+          Type?: string | null
+        }
+        Relationships: []
+      }
+      orders: {
+        Row: {
+          amount: number
+          created_at: string | null
+          currency: string | null
+          enhanced_cv_url: string | null
+          id: string
+          n8n_webhook_called: boolean | null
+          plan_id: string
+          plan_name: string
+          status: string | null
+          stripe_session_id: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string | null
+          currency?: string | null
+          enhanced_cv_url?: string | null
+          id?: string
+          n8n_webhook_called?: boolean | null
+          plan_id: string
+          plan_name: string
+          status?: string | null
+          stripe_session_id?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string | null
+          currency?: string | null
+          enhanced_cv_url?: string | null
+          id?: string
+          n8n_webhook_called?: boolean | null
+          plan_id?: string
+          plan_name?: string
+          status?: string | null
+          stripe_session_id?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string | null
+          email: string | null
+          full_name: string | null
+          id: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          email?: string | null
+          full_name?: string | null
+          id: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
