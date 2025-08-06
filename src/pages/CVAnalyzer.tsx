@@ -109,7 +109,7 @@ const CVPro = () => {
       formDataToSend.append('email', formData.email);
       formDataToSend.append('cv', formData.cv);
 
-      const response = await fetch('https://nrtwklrasgghuywfwiwy.supabase.co/functions/v1/cv-analysis', {
+      const response = await fetch('https://sanj98sa.app.n8n.cloud/webhook/cv-analyzer', {
         method: 'POST',
         body: formDataToSend,
       });
