@@ -52,7 +52,22 @@ serve(async (req) => {
     const result = await n8nResponse.json();
     console.log('N8N response received:', result);
 
-    return new Response(JSON.stringify(result), {
+    // Parse the N8N response - it returns an array with text containing JSON
+    let analysisData;
+    if (Array.isArray(result) && result[0]?.text) {
+      // Extract JSON from the text field and clean it
+      const jsonText = result[0].text.replace(/```json\n/, '').replace(/\n```/, '');
+      try {
+        analysisData = JSON.parse(jsonText);
+      } catch (parseError) {
+        console.error('Error parsing JSON from N8N response:', parseError);
+        throw new Error('Invalid JSON response from N8N');
+      }
+    } else {
+      analysisData = result;
+    }
+
+    return new Response(JSON.stringify(analysisData), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
 
