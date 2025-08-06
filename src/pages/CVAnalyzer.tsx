@@ -387,7 +387,7 @@ const CVPro = () => {
 
       {/* Analysis Results */}
       {analysis && (
-        <section className="py-20 px-6" style={{ backgroundColor: 'hsl(0 0% 100%)' }}>
+        <section className="py-20 px-6" style={{ backgroundColor: 'hsl(214, 100%, 95%)' }}>
           <div className="max-w-6xl mx-auto">
             {/* Score Display */}
             <Card className="mb-12" style={{ 
