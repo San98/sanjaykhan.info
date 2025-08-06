@@ -157,35 +157,35 @@ const FlowForgeAI = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <main className="container mx-auto px-4 pt-24 pb-12">
-        <header className="flex justify-between items-center mb-16 mt-8">
+      <main className="container mx-auto px-4 sm:px-6 pt-20 sm:pt-24 pb-8 sm:pb-12">
+        <header className="flex justify-center sm:justify-between items-center mb-8 sm:mb-16 mt-4 sm:mt-8">
           <div className="flex items-center space-x-2">
-            <span className="material-icons text-3xl" style={{ color: '#2563eb', fontSize: '32px' }}>auto_awesome</span>
-            <span className="text-2xl font-bold" style={{ color: '#1f2937' }}>FlowForgeAI-CVPro</span>
+            <span className="material-icons text-2xl sm:text-3xl" style={{ color: '#2563eb', fontSize: '24px' }}>auto_awesome</span>
+            <span className="text-xl sm:text-2xl font-bold" style={{ color: '#1f2937' }}>FlowForgeAI-CVPro</span>
           </div>
         </header>
 
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-          <div className="space-y-6">
-            <div className="inline-flex items-center font-semibold px-4 py-2 rounded-full" style={{ 
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+          <div className="space-y-4 sm:space-y-6 text-center lg:text-left">
+            <div className="inline-flex items-center font-semibold px-3 sm:px-4 py-2 rounded-full text-sm sm:text-base" style={{ 
               backgroundColor: '#dbeafe', 
               color: '#1d4ed8' 
             }}>
-              <span className="material-icons mr-2">spark</span>
+              <span className="material-icons mr-2 text-sm sm:text-base">spark</span>
               AI-Powered Analysis
             </div>
-            <h1 className="text-5xl md:text-6xl font-extrabold leading-tight" style={{ color: '#1f2937' }}>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight" style={{ color: '#1f2937' }}>
               AI-Powered<br />
               <span style={{ color: '#2563eb' }}>GenAI Training</span><br />
               and Solutions
             </h1>
-            <p className="text-lg" style={{ color: '#6b7280' }}>
+            <p className="text-base sm:text-lg px-4 sm:px-0" style={{ color: '#6b7280' }}>
               Master AI with our comprehensive courses. From beginner foundations to advanced agent development, 
               we provide the tools and expertise to transform your workflow.
             </p>
-            <div className="flex flex-wrap gap-4 pt-4">
+            <div className="flex flex-wrap gap-4 pt-4 justify-center lg:justify-start">
               <Button 
-                className="font-semibold px-8 py-3 rounded-lg shadow-md transition-all"
+                className="font-semibold px-6 sm:px-8 py-3 rounded-lg shadow-md transition-all"
                 style={{ 
                   backgroundColor: '#2563eb', 
                   color: '#ffffff'
@@ -197,36 +197,36 @@ const FlowForgeAI = () => {
             </div>
           </div>
 
-          {/* CV-Pro Quick Access Card - Highlighted */}
-          <div className="p-8 rounded-2xl border-2 relative" style={{ 
+          {/* CV-Pro Quick Access Card - Mobile Optimized */}
+          <div className="p-4 sm:p-6 lg:p-8 rounded-2xl border-2 relative mx-4 sm:mx-0" style={{ 
             backgroundColor: '#ffffff', 
-            boxShadow: '0 25px 50px -12px rgba(37, 99, 235, 0.4)',
+            boxShadow: '0 20px 40px -12px rgba(37, 99, 235, 0.3)',
             borderColor: '#2563eb'
           }}>
             {/* Highlight Badge */}
-            <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-              <span className="px-4 py-2 rounded-full text-sm font-bold" style={{ 
+            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+              <span className="px-3 sm:px-4 py-1 sm:py-2 rounded-full text-xs sm:text-sm font-bold" style={{ 
                 backgroundColor: '#2563eb', 
                 color: '#ffffff'
               }}>
                 ⭐ Try Our Popular CV Analyzer
               </span>
             </div>
-            <div className="rounded-xl p-6 text-center">
-              <h2 className="text-2xl font-bold mb-6" style={{ color: '#1f2937' }}>Quick Access: CV-Pro</h2>
+            <div className="rounded-xl p-4 sm:p-6 text-center pt-6 sm:pt-8">
+              <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6" style={{ color: '#1f2937' }}>Quick Access: CV-Pro</h2>
               <div className="space-y-4">
-                <div className="border-2 border-dashed rounded-xl p-6 text-center" style={{ 
+                <div className="border-2 border-dashed rounded-xl p-4 sm:p-6 text-center" style={{ 
                   borderColor: '#2563eb',
                   backgroundColor: '#f0f9ff'
                 }}>
-                  <div className="flex justify-center items-center mb-4">
-                    <Upload className="w-12 h-12" style={{ color: '#2563eb', fontSize: '48px' }} />
+                  <div className="flex justify-center items-center mb-3 sm:mb-4">
+                    <Upload className="w-8 sm:w-12 h-8 sm:h-12" style={{ color: '#2563eb' }} />
                   </div>
-                  <h3 className="text-lg font-bold" style={{ color: '#1f2937' }}>AI CV Analyzer</h3>
-                  <p className="mt-1 mb-4 text-sm" style={{ color: '#6b7280' }}>Get instant feedback on your resume</p>
+                  <h3 className="text-base sm:text-lg font-bold" style={{ color: '#1f2937' }}>AI CV Analyzer</h3>
+                  <p className="mt-1 mb-3 sm:mb-4 text-sm" style={{ color: '#6b7280' }}>Get instant feedback on your resume</p>
                 </div>
                 <Link to="/cv-analyzer">
-                  <Button className="w-full font-bold px-6 py-4 rounded-lg transition-all text-lg shadow-lg" style={{ 
+                  <Button className="w-full font-bold px-4 sm:px-6 py-3 sm:py-4 rounded-lg transition-all text-base sm:text-lg shadow-lg" style={{ 
                     backgroundColor: '#2563eb', 
                     color: '#ffffff'
                   }}>
@@ -240,19 +240,19 @@ const FlowForgeAI = () => {
       </main>
 
       {/* Courses Section */}
-      <section id="courses" className="py-20 px-6" style={{ backgroundColor: '#ffffff' }}>
+      <section id="courses" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6" style={{ backgroundColor: '#ffffff' }}>
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-extrabold" style={{ color: '#1f2937' }}>Unlock the Power of GenAI</h2>
-            <p className="mt-4 text-lg" style={{ color: '#6b7280' }}>Weekend Courses for Every Skill Level</p>
+          <div className="text-center mb-12 sm:mb-16">
+            <h2 className="text-3xl sm:text-4xl font-extrabold" style={{ color: '#1f2937' }}>Unlock the Power of GenAI</h2>
+            <p className="mt-4 text-base sm:text-lg" style={{ color: '#6b7280' }}>Weekend Courses for Every Skill Level</p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {courses.map((course, index) => (
               <div 
                 key={course.id} 
-                className={`border-2 rounded-2xl p-8 flex flex-col text-center transition-all duration-300 hover:-translate-y-2 ${
-                  index === 1 ? 'scale-105' : ''
+                className={`border-2 rounded-2xl p-6 sm:p-8 flex flex-col text-center transition-all duration-300 hover:-translate-y-2 ${
+                  index === 1 ? 'lg:scale-105' : ''
                 }`}
                 style={{ 
                   backgroundColor: '#ffffff',
@@ -260,22 +260,22 @@ const FlowForgeAI = () => {
                   boxShadow: '0 4px 20px -5px rgba(37, 99, 235, 0.15)'
                 }}
               >
-                <h3 className="text-3xl font-bold mb-2" style={{ color: '#2563eb' }}>{course.level}</h3>
-                <p className="mb-6" style={{ color: '#6b7280' }}>{course.title}</p>
-                <div className="my-6">
-                  <p className="text-5xl font-black" style={{ color: '#1f2937' }}>
+                <h3 className="text-2xl sm:text-3xl font-bold mb-2" style={{ color: '#2563eb' }}>{course.level}</h3>
+                <p className="mb-4 sm:mb-6 text-sm sm:text-base" style={{ color: '#6b7280' }}>{course.title}</p>
+                <div className="my-4 sm:my-6">
+                  <p className="text-3xl sm:text-4xl lg:text-5xl font-black" style={{ color: '#1f2937' }}>
                     {course.price.split(' ')[0]} 
-                    <span className="text-2xl font-bold ml-2" style={{ color: '#6b7280' }}>
+                    <span className="text-lg sm:text-xl lg:text-2xl font-bold ml-2" style={{ color: '#6b7280' }}>
                       {course.price.split(' ')[1]}
                     </span>
                   </p>
                 </div>
                 
-                <div className="mb-6">
-                  <h4 className="text-lg font-bold mb-3" style={{ color: '#2563eb' }}>Tools You'll Master:</h4>
-                  <div className="flex flex-wrap gap-2">
+                <div className="mb-4 sm:mb-6">
+                  <h4 className="text-base sm:text-lg font-bold mb-3" style={{ color: '#2563eb' }}>Tools You'll Master:</h4>
+                  <div className="flex flex-wrap gap-2 justify-center">
                     {course.tools.map((tool, toolIndex) => (
-                      <span key={toolIndex} className="text-xs font-semibold px-3 py-1 rounded-full" style={{ 
+                      <span key={toolIndex} className="text-xs font-semibold px-2 sm:px-3 py-1 rounded-full" style={{ 
                         backgroundColor: '#dbeafe', 
                         color: '#2563eb' 
                       }}>
@@ -285,7 +285,7 @@ const FlowForgeAI = () => {
                   </div>
                 </div>
                 
-                <ul className="text-left space-y-3 flex-grow text-sm" style={{ color: '#6b7280' }}>
+                <ul className="text-left space-y-2 sm:space-y-3 flex-grow text-sm" style={{ color: '#6b7280' }}>
                   {course.topics.slice(0, 3).map((topic, topicIndex) => (
                     <li key={topicIndex} className="flex items-start">
                       <CheckCircle className="w-4 h-4 mr-3 mt-0.5 flex-shrink-0" style={{ color: '#2563eb' }} />
@@ -294,7 +294,7 @@ const FlowForgeAI = () => {
                   ))}
                 </ul>
                 <Button 
-                  className="mt-8 w-full py-3 text-lg font-bold shadow-lg transition-all duration-300"
+                  className="mt-6 sm:mt-8 w-full py-3 text-base sm:text-lg font-bold shadow-lg transition-all duration-300"
                   style={{ 
                     backgroundColor: '#2563eb', 
                     color: '#ffffff'
@@ -310,24 +310,24 @@ const FlowForgeAI = () => {
       </section>
 
       {/* How We Can Help Section */}
-      <section className="py-16" style={{ backgroundColor: '#f8fafc' }}>
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-extrabold" style={{ color: '#1f2937' }}>How We Can Help?</h2>
-            <p className="mt-4 text-lg" style={{ color: '#6b7280' }}>Discover the ways we can transform your AI journey and business processes.</p>
+      <section className="py-12 sm:py-16" style={{ backgroundColor: '#f8fafc' }}>
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="text-center mb-8 sm:mb-12">
+            <h2 className="text-3xl sm:text-4xl font-extrabold" style={{ color: '#1f2937' }}>How We Can Help?</h2>
+            <p className="mt-4 text-base sm:text-lg px-4 sm:px-0" style={{ color: '#6b7280' }}>Discover the ways we can transform your AI journey and business processes.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 max-w-6xl mx-auto">
             {helpSections.map((section, index) => (
-              <div key={index} className="p-6 rounded-xl text-center transition-all hover:-translate-y-2" style={{ 
+              <div key={index} className="p-4 sm:p-6 rounded-xl text-center transition-all hover:-translate-y-2" style={{ 
                 backgroundColor: '#ffffff',
                 boxShadow: '0 4px 20px -5px rgba(37, 99, 235, 0.15)'
               }}>
                 <div className="flex justify-center mb-4">
                   <div className="p-3 rounded-full" style={{ backgroundColor: '#dbeafe' }}>
-                    <section.icon className="w-8 h-8" style={{ color: '#2563eb' }} />
+                    <section.icon className="w-6 sm:w-8 h-6 sm:h-8" style={{ color: '#2563eb' }} />
                   </div>
                 </div>
-                <h3 className="text-lg font-bold mb-3" style={{ color: '#1f2937' }}>{section.title}</h3>
+                <h3 className="text-base sm:text-lg font-bold mb-3" style={{ color: '#1f2937' }}>{section.title}</h3>
                 <p className="text-sm" style={{ color: '#6b7280' }}>{section.description}</p>
               </div>
             ))}
