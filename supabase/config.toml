@@ -37,3 +37,6 @@ enable_signup = true
 
 [functions.cv-analysis]
 verify_jwt = false
+
+[functions.send-order-email]
+verify_jwt = false

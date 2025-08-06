@@ -153,7 +153,7 @@ const CVPro = () => {
     }
   };
 
-  const handleEnhancement = (plan: PricingPlan) => {
+  const handleEnhancement = async (plan: PricingPlan) => {
     if (!analysis) {
       toast({
         title: "Analysis Required",
@@ -163,42 +163,42 @@ const CVPro = () => {
       return;
     }
 
-    // Create email body template
     const customerName = formData.name || 'Customer';
     const customerEmail = formData.email || 'Please provide your email';
-    
-    const emailBody = `Dear CVPro Team,
 
-I would like to order the ${plan.name} package for CV enhancement.
+    try {
+      toast({
+        title: "Sending Order...",
+        description: "Please wait while we process your order.",
+      });
 
-Order Details:
-- Package: ${plan.name}
-- Price: SAR ${plan.price}
-- Description: ${plan.description}
+      const response = await supabase.functions.invoke('send-order-email', {
+        body: {
+          customerName,
+          customerEmail,
+          planName: plan.name,
+          planPrice: `SAR ${plan.price}`,
+          planDescription: plan.description,
+          planFeatures: plan.features,
+        },
+      });
 
-Customer Information:
-- Name: ${customerName}
-- Email: ${customerEmail}
+      if (response.error) {
+        throw response.error;
+      }
 
-Features Included:
-${plan.features.map(feature => `- ${feature}`).join('\n')}
-
-Please process my order and send me the payment instructions.
-
-Best regards,
-${customerName}`;
-
-    // Create mailto link
-    const subject = `CVPro Order - ${plan.name}`;
-    const mailto = `mailto:snj.khan98@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
-    
-    // Open email client
-    window.location.href = mailto;
-    
-    toast({
-      title: "Email Opened",
-      description: "Your email client should open with the order details pre-filled.",
-    });
+      toast({
+        title: "Order Sent Successfully!",
+        description: "Your order has been sent to our team. You'll receive a confirmation email with payment instructions within 24 hours.",
+      });
+    } catch (error) {
+      console.error('Error sending order:', error);
+      toast({
+        title: "Order Failed",
+        description: "There was an error sending your order. Please try again or contact support.",
+        variant: "destructive",
+      });
+    }
   };
 
 
