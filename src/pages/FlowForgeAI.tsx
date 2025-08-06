@@ -157,11 +157,11 @@ const FlowForgeAI = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <main className="container mx-auto px-4 pt-32 pb-12">
-        <header className="flex justify-between items-center mb-16">
+      <main className="container mx-auto px-4 pt-24 pb-12">
+        <header className="flex justify-between items-center mb-16 mt-8">
           <div className="flex items-center space-x-2">
             <span className="material-icons text-3xl" style={{ color: '#2563eb', fontSize: '32px' }}>auto_awesome</span>
-            <span className="text-2xl font-bold" style={{ color: '#1f2937' }}>FlowForgeAI</span>
+            <span className="text-2xl font-bold" style={{ color: '#1f2937' }}>FlowForgeAI-CVPro</span>
           </div>
         </header>
 
