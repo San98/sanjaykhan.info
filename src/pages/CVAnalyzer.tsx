@@ -224,36 +224,36 @@ const CVPro = () => {
       <Navigation />
       
       {/* Hero Section */}
-      <main className="container mx-auto px-4 py-12">
-        <header className="flex justify-between items-center mb-16">
+      <main className="container mx-auto px-4 pt-20 sm:pt-24 pb-12">
+        <header className="flex justify-center sm:justify-between items-center mb-12 sm:mb-16 mt-6 sm:mt-8">
           <div className="flex items-center space-x-2">
-            <span className="material-icons text-3xl" style={{ color: 'hsl(214 100% 60%)' }}>auto_awesome</span>
-            <span className="text-2xl font-bold" style={{ color: 'hsl(220 30% 15%)' }}>FlowForgeAI-CVPro</span>
+            <span className="material-icons text-2xl sm:text-3xl" style={{ color: 'hsl(214 100% 60%)' }}>auto_awesome</span>
+            <span className="text-xl sm:text-2xl font-bold" style={{ color: 'hsl(220 30% 15%)' }}>FlowForgeAI-CVPro</span>
           </div>
         </header>
 
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div className="space-y-6">
-              <div className="inline-flex items-center font-semibold px-4 py-2 rounded-full" style={{ 
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+            <div className="space-y-4 sm:space-y-6 text-center lg:text-left">
+              <div className="inline-flex items-center font-semibold px-3 sm:px-4 py-2 rounded-full text-sm sm:text-base" style={{ 
                 backgroundColor: 'hsl(220 20% 95%)', 
                 color: 'hsl(214 100% 60%)' 
               }}>
-                <span className="material-icons mr-2">spark</span>
+                <span className="material-icons mr-2 text-sm sm:text-base">spark</span>
                 AI-Powered Analysis
               </div>
-              <h1 className="text-5xl md:text-6xl font-extrabold leading-tight" style={{ color: 'hsl(220 30% 15%)' }}>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight" style={{ color: 'hsl(220 30% 15%)' }}>
                 AI-Powered
                 <span style={{ color: 'hsl(214 100% 60%)' }}> CV Analyzer</span>
                 and Enhancer
               </h1>
-              <p className="text-lg" style={{ color: 'hsl(220 20% 45%)' }}>
+              <p className="text-base sm:text-lg px-4 sm:px-0" style={{ color: 'hsl(220 20% 45%)' }}>
                 Get instant feedback on your CV. Our AI analyzes your resume for key strengths, weaknesses, and areas for improvement. In today's competitive job market, a professionally enhanced CV is essential to stand out among hundreds of applications and pass ATS screening systems.
               </p>
-            <div className="flex flex-wrap gap-4 pt-4">
+            <div className="flex flex-wrap gap-4 pt-4 justify-center lg:justify-start">
               <Button 
                 variant="outline"
                 onClick={() => navigate('/flowforgeai')}
-                className="font-semibold px-8 py-3 rounded-lg transition-all"
+                className="font-semibold px-6 sm:px-8 py-3 rounded-lg transition-all"
                 style={{ 
                   backgroundColor: 'hsl(0 0% 100%)', 
                   color: 'hsl(220 30% 15%)', 
@@ -266,12 +266,12 @@ const CVPro = () => {
           </div>
 
           {/* CV Upload Form */}
-          <div className="p-6 rounded-2xl" style={{ 
+          <div className="p-4 sm:p-6 rounded-2xl mx-4 sm:mx-0" style={{ 
             backgroundColor: 'hsl(0 0% 100%)', 
             boxShadow: '0 4px 20px -5px hsl(214 100% 60% / 0.15)' 
           }} id="analyzer">
-            <div className="rounded-xl p-8 text-center">
-              <h2 className="text-2xl font-bold mb-6" style={{ color: 'hsl(220 30% 15%)' }}>Get Started</h2>
+            <div className="rounded-xl p-4 sm:p-6 lg:p-8 text-center">
+              <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6" style={{ color: 'hsl(220 30% 15%)' }}>Get Started</h2>
               <form onSubmit={handleCVSubmit} className="space-y-4">
                 <div>
                   <Input
