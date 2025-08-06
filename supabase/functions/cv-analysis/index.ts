@@ -24,10 +24,22 @@ serve(async (req) => {
       cvFile: formData.get('cv') ? 'File uploaded' : 'No file'
     });
 
+    // Create new FormData with the structure N8N expects
+    const n8nFormData = new FormData();
+    n8nFormData.append('Name', formData.get('name') as string);
+    n8nFormData.append('Email', formData.get('email') as string);
+    n8nFormData.append('CV0', formData.get('cv') as File);
+
+    console.log('Sending to N8N with structure:', {
+      Name: formData.get('name'),
+      Email: formData.get('email'),
+      CV0: formData.get('cv') ? 'File attached' : 'No file'
+    });
+
     // Forward the request to N8N webhook
     const n8nResponse = await fetch('https://sanj98sa.app.n8n.cloud/webhook/cv-analyzer', {
       method: 'POST',
-      body: formData,
+      body: n8nFormData,
     });
 
     console.log('N8N response status:', n8nResponse.status);
