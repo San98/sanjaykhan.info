@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, CheckCircle, AlertTriangle, Loader2, Star, Upload } from 'lucide-react';
+import { ArrowLeft, CheckCircle, AlertTriangle, Loader2, Star, Upload, MessageCircle, Copy, CreditCard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import Navigation from '@/components/Navigation';
 import { useNavigate } from 'react-router-dom';
+import { supabase } from '@/integrations/supabase/client';
 
 interface CVAnalysis {
   score: number;
@@ -82,6 +83,8 @@ const CVPro = () => {
   const [isEnhancing, setIsEnhancing] = useState(false);
   const [analysis, setAnalysis] = useState<CVAnalysis | null>(null);
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+  const [showPaymentInstructions, setShowPaymentInstructions] = useState(false);
+  const [orderDetails, setOrderDetails] = useState<any>(null);
 
   const handleCVSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -151,10 +154,10 @@ const CVPro = () => {
   };
 
   const handleEnhancement = async (plan: PricingPlan) => {
-    if (!formData.email && !analysis) {
+    if (!analysis) {
       toast({
-        title: "Error",
-        description: "Please analyze your CV first",
+        title: "Analysis Required",
+        description: "Please analyze your CV first before enhancement.",
         variant: "destructive",
       });
       return;
@@ -164,23 +167,57 @@ const CVPro = () => {
     setIsEnhancing(true);
 
     try {
-      // Simulate enhancement request for demo purposes
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      // Create order in database
+      const orderData = {
+        user_id: null, // Guest for now
+        plan_id: plan.id,
+        plan_name: plan.name,
+        amount: plan.price * 100, // Convert to halalas
+        currency: 'sar',
+        status: 'pending_payment',
+        email: formData.email,
+        name: formData.name,
+      };
+
+      const { data: order, error } = await supabase
+        .from('orders')
+        .insert(orderData)
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      setOrderDetails(order);
+      setShowPaymentInstructions(true);
       
       toast({
-        title: "Enhancement Started!",
-        description: `Your ${plan.name} plan has been activated. You'll receive your enhanced CV via email.`,
+        title: "Order Created",
+        description: `Order created for ${plan.name}. Please follow the payment instructions below.`,
       });
     } catch (error) {
-      console.error('Enhancement error:', error);
+      console.error('Order creation error:', error);
       toast({
-        title: "Error",
-        description: "Enhancement failed. Please try again.",
+        title: "Order Creation Failed",
+        description: "There was an error creating your order. Please try again.",
         variant: "destructive",
       });
     } finally {
       setIsEnhancing(false);
     }
+  };
+
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+    toast({
+      title: "Copied!",
+      description: "Text copied to clipboard",
+    });
+  };
+
+  const openWhatsApp = () => {
+    const message = `Hi! I've made a payment for CV enhancement (Order ID: ${orderDetails?.id}). Please process my order.`;
+    const whatsappUrl = `https://wa.me/966500000000?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
   };
 
   return (
@@ -497,10 +534,10 @@ const CVPro = () => {
                         {isEnhancing && selectedPlan === plan.id ? (
                           <>
                             <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                            Processing...
+                            Creating Order...
                           </>
                         ) : (
-                          'Pay & Enhance'
+                          'Create Order'
                         )}
                       </Button>
                     </CardContent>
@@ -508,6 +545,91 @@ const CVPro = () => {
                 ))}
               </div>
             </div>
+
+            {/* Payment Instructions Modal */}
+            {showPaymentInstructions && orderDetails && (
+              <Card className="mt-12 max-w-4xl mx-auto border-primary/20 bg-primary/5">
+                <CardHeader className="text-center">
+                  <CardTitle className="text-2xl font-bold text-foreground">Payment Instructions</CardTitle>
+                  <p className="text-muted-foreground">Order ID: {orderDetails.id}</p>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    {/* Bank Transfer */}
+                    <Card className="border-border">
+                      <CardHeader>
+                        <CardTitle className="flex items-center gap-2 text-lg">
+                          <CreditCard className="w-5 h-5" />
+                          Bank Transfer
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="bg-secondary p-3 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="text-sm text-muted-foreground">IBAN:</span>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => copyToClipboard('SA0380000000608010167519')}
+                              className="h-6 px-2"
+                            >
+                              <Copy className="w-3 h-3" />
+                            </Button>
+                          </div>
+                          <p className="font-mono text-sm font-bold">SA0380000000608010167519</p>
+                        </div>
+                        <div className="bg-secondary p-3 rounded-lg">
+                          <p className="text-sm text-muted-foreground">Amount:</p>
+                          <p className="font-bold text-lg text-primary">SAR {orderDetails.amount / 100}</p>
+                        </div>
+                        <div className="bg-secondary p-3 rounded-lg">
+                          <p className="text-sm text-muted-foreground">Account Name:</p>
+                          <p className="font-semibold">Sanjay Khan</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* WhatsApp Confirmation */}
+                    <Card className="border-border">
+                      <CardHeader>
+                        <CardTitle className="flex items-center gap-2 text-lg">
+                          <MessageCircle className="w-5 h-5" />
+                          Payment Confirmation
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <p className="text-sm text-muted-foreground">
+                          After making the payment, send a screenshot via WhatsApp to confirm your order.
+                        </p>
+                        <Button
+                          onClick={openWhatsApp}
+                          className="w-full bg-green-600 hover:bg-green-700 text-white"
+                        >
+                          <MessageCircle className="w-4 h-4 mr-2" />
+                          Confirm Payment on WhatsApp
+                        </Button>
+                        <div className="text-xs text-muted-foreground">
+                          <p>WhatsApp: +966 50 000 0000</p>
+                          <p>Include your Order ID: {orderDetails.id}</p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="text-center pt-4 border-t border-border">
+                    <p className="text-sm text-muted-foreground mb-2">
+                      Your enhanced CV will be delivered within 24 hours after payment confirmation.
+                    </p>
+                    <Button
+                      variant="outline"
+                      onClick={() => setShowPaymentInstructions(false)}
+                    >
+                      Close Instructions
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
           </div>
         </section>
       )}
