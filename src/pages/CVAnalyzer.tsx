@@ -109,8 +109,11 @@ const CVPro = () => {
       formDataToSend.append('email', formData.email);
       formDataToSend.append('cv', formData.cv);
 
-      const response = await fetch('https://sanj98sa.app.n8n.cloud/webhook/cv-analyzer', {
+      const response = await fetch('https://nrtwklrasgghuywfwiwy.supabase.co/functions/v1/cv-analysis', {
         method: 'POST',
+        headers: {
+          'Authorization': `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ydHdrbHJhc2dnaHV5d2Z3aXd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQxNDI2ODIsImV4cCI6MjA2OTcxODY4Mn0.bzvNdvaoOppzoLICnwf5SEscU4dlBNm-g-Q2HyDerZI`
+        },
         body: formDataToSend,
       });
 
@@ -298,7 +301,7 @@ const CVPro = () => {
                       borderColor: 'hsl(220 30% 85%)'
                     }}
                   >
-                    Select File
+                    {formData.cv ? formData.cv.name : 'Select File'}
                   </label>
                   <p className="text-xs mt-3" style={{ color: 'hsl(220 20% 45%)' }}>Supports PDF, DOC, DOCX up to 5MB</p>
                 </div>
