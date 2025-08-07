@@ -371,73 +371,109 @@ const CVPro = () => {
       {analysis && (
         <section className="py-20 px-6" style={{ backgroundColor: 'hsl(214, 100%, 95%)' }} data-analysis-results>
           <div className="max-w-6xl mx-auto">
-            {/* Score Display */}
-            <Card className="mb-12 animate-fade-in" style={{ 
-              background: 'rgba(255, 255, 255, 0.85)',
-              backdropFilter: 'blur(10px)',
-              border: '1px solid rgba(214, 100%, 85%, 0.3)',
-              boxShadow: '0 20px 40px -12px hsl(214 100% 60% / 0.4)'
-            }}>
-              <CardContent className="p-8 text-center">
-                <div className="inline-flex items-center justify-center w-40 h-40 mb-6 relative">
-                  <svg className="w-40 h-40 transform -rotate-90" viewBox="0 0 140 140">
-                    <defs>
-                      <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="hsl(214, 100%, 60%)" />
-                        <stop offset="100%" stopColor="hsl(214, 100%, 70%)" />
-                      </linearGradient>
-                      <filter id="glow">
-                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-                        <feMerge> 
-                          <feMergeNode in="coloredBlur"/>
-                          <feMergeNode in="SourceGraphic"/>
-                        </feMerge>
-                      </filter>
-                    </defs>
-                    <circle
-                      cx="70"
-                      cy="70"
-                      r="60"
-                      stroke="hsl(220 30% 90%)"
-                      strokeWidth="12"
-                      fill="none"
-                    />
-                    <circle
-                      cx="70"
-                      cy="70"
-                      r="60"
-                      stroke="url(#scoreGradient)"
-                      strokeWidth="12"
-                      fill="none"
-                      strokeLinecap="round"
-                      strokeDasharray={`${(analysis.score / 100) * 377} 377`}
-                      filter="url(#glow)"
-                      className="animate-[stroke-dasharray_2s_ease-out]"
-                    />
-                  </svg>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
-                      {analysis.score}/100
-                    </span>
+            {/* Score Display - Restructured Layout */}
+            <div className="grid lg:grid-cols-2 gap-6 mb-12 animate-fade-in">
+              {/* Left Section: Why Your CV Won't Get Picked */}
+              <Card className="bg-white p-6 rounded-xl shadow-md">
+                <div className="space-y-4">
+                  <h3 className="text-2xl font-bold" style={{ color: 'hsl(0, 80%, 60%)' }}>
+                    Why Your CV Won't Get Picked
+                  </h3>
+                  <div className="space-y-3">
+                    {analysis.improvements.slice(0, 3).map((improvement, index) => {
+                      const improvementText = typeof improvement === 'string' ? improvement : improvement.area;
+                      return (
+                        <div key={index} className="flex items-start gap-3">
+                          <AlertTriangle className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: 'hsl(0, 80%, 60%)' }} />
+                          <p className="text-sm text-gray-700 leading-relaxed">
+                            {improvementText.length > 120 ? `${improvementText.substring(0, 120)}...` : improvementText}
+                          </p>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
-                <h3 className="text-3xl font-bold mb-3" style={{ color: 'hsl(220 30% 15%)' }}>CV Score</h3>
-                <div className="flex items-center justify-center gap-2 mb-2">
-                  <span className="text-2xl">
-                    {analysis.score >= 85 ? '🏆' : analysis.score >= 70 ? '🥈' : '📈'}
-                  </span>
-                  <p className="text-lg font-medium" style={{ color: 'hsl(220 20% 45%)' }}>
-                    {analysis.score >= 85 ? 'Excellent Score!' : analysis.score >= 70 ? 'Good Progress!' : 'Room for Growth!'}
-                  </p>
+              </Card>
+
+              {/* Right Section: CV Score Wheel */}
+              <Card className="bg-white p-6 rounded-xl shadow-md">
+                <div className="text-center">
+                  <div className="inline-flex items-center justify-center w-40 h-40 mb-6 relative">
+                    <svg className="w-40 h-40 transform -rotate-90" viewBox="0 0 140 140">
+                      <defs>
+                        <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stopColor={
+                            analysis.score < 60 ? 'hsl(0, 80%, 60%)' : 
+                            analysis.score < 90 ? 'hsl(39, 100%, 55%)' : 
+                            'hsl(148, 60%, 42%)'
+                          } />
+                          <stop offset="100%" stopColor={
+                            analysis.score < 60 ? 'hsl(0, 80%, 70%)' : 
+                            analysis.score < 90 ? 'hsl(39, 100%, 65%)' : 
+                            'hsl(148, 60%, 52%)'
+                          } />
+                        </linearGradient>
+                        <filter id="glow">
+                          <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                          <feMerge> 
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                          </feMerge>
+                        </filter>
+                      </defs>
+                      <circle
+                        cx="70"
+                        cy="70"
+                        r="60"
+                        stroke="hsl(220 30% 90%)"
+                        strokeWidth="12"
+                        fill="none"
+                      />
+                      <circle
+                        cx="70"
+                        cy="70"
+                        r="60"
+                        stroke="url(#scoreGradient)"
+                        strokeWidth="12"
+                        fill="none"
+                        strokeLinecap="round"
+                        strokeDasharray={`${(analysis.score / 100) * 377} 377`}
+                        filter="url(#glow)"
+                        className="animate-[stroke-dasharray_2s_ease-out]"
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                      <span className="text-4xl font-bold" style={{ 
+                        color: analysis.score < 60 ? 'hsl(0, 80%, 60%)' : 
+                               analysis.score < 90 ? 'hsl(39, 100%, 55%)' : 
+                               'hsl(148, 60%, 42%)'
+                      }}>
+                        {analysis.score}/100
+                      </span>
+                    </div>
+                  </div>
+                  <h3 className="text-3xl font-bold mb-3" style={{ 
+                    color: analysis.score < 60 ? 'hsl(0, 80%, 60%)' : 
+                           analysis.score < 90 ? 'hsl(39, 100%, 55%)' : 
+                           'hsl(148, 60%, 42%)'
+                  }}>CV Score</h3>
+                  <div className="flex items-center justify-center gap-2 mb-2">
+                    <span className="text-2xl">
+                      {analysis.score >= 90 ? '🏆' : analysis.score >= 60 ? '📈' : '⚠️'}
+                    </span>
+                    <p className="text-lg font-medium" style={{ color: 'hsl(220 20% 45%)' }}>
+                      {analysis.score >= 90 ? 'Excellent Score!' : analysis.score >= 60 ? 'Good Progress!' : 'Needs Work!'}
+                    </p>
+                  </div>
+                  <div className="inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold" style={{
+                    backgroundColor: analysis.score >= 90 ? 'hsl(148 60% 95%)' : analysis.score >= 60 ? 'hsl(39 100% 95%)' : 'hsl(0 80% 95%)',
+                    color: analysis.score >= 90 ? 'hsl(148 60% 42%)' : analysis.score >= 60 ? 'hsl(39 100% 45%)' : 'hsl(0 80% 60%)'
+                  }}>
+                    {analysis.score >= 90 ? 'Professional Level' : analysis.score >= 60 ? 'Moderate Level' : 'Needs Enhancement'}
+                  </div>
                 </div>
-                <div className="inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold" style={{
-                  backgroundColor: analysis.score >= 85 ? 'hsl(142 76% 95%)' : analysis.score >= 70 ? 'hsl(45 100% 95%)' : 'hsl(0 84% 95%)',
-                  color: analysis.score >= 85 ? 'hsl(142 76% 40%)' : analysis.score >= 70 ? 'hsl(45 100% 40%)' : 'hsl(0 84% 40%)'
-                }}>
-                  {analysis.score >= 85 ? 'Professional Level' : analysis.score >= 70 ? 'Moderate Level' : 'Needs Enhancement'}
-                </div>
-              </CardContent>
-            </Card>
+              </Card>
+            </div>
 
             {/* Feedback Grid */}
             <div className="grid md:grid-cols-3 gap-8 mb-12">
