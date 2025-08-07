@@ -1,13 +1,10 @@
 import { useState } from 'react';
-// Testimonials section fully removed
-import { ArrowLeft, CheckCircle, AlertTriangle, Loader2, Star, Upload, MessageCircle, Copy, CreditCard } from 'lucide-react';
+import { CheckCircle, AlertTriangle, Loader2, Upload, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { useToast } from '@/hooks/use-toast';
-import Navigation from '@/components/Navigation';
-import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 
 interface CVAnalysis {
@@ -58,7 +55,6 @@ const pricingPlans: PricingPlan[] = [
 
 const CVPro = () => {
   const { toast } = useToast();
-  const navigate = useNavigate();
   const [formData, setFormData] = useState({ name: '', email: '', cv: null as File | null });
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisProgress, setAnalysisProgress] = useState(0);
@@ -221,14 +217,13 @@ const CVPro = () => {
       fontFamily: 'Inter, sans-serif',
       minHeight: '100vh'
     }}>
-      <Navigation />
       
       {/* Hero Section */}
-      <main className="container mx-auto px-4 pt-20 sm:pt-24 pb-12">
-        <header className="flex justify-center sm:justify-between items-center mb-12 sm:mb-16 mt-6 sm:mt-8">
-          <div className="flex items-center space-x-2">
-            <span className="material-icons text-2xl sm:text-3xl" style={{ color: 'hsl(214 100% 60%)' }}>auto_awesome</span>
-            <span className="text-xl sm:text-2xl font-bold" style={{ color: 'hsl(220 30% 15%)' }}>FlowForgeAI-CVPro</span>
+      <main className="container mx-auto px-4 pt-12 pb-12">
+        <header className="text-center mb-12 sm:mb-16 mt-6 sm:mt-8">
+          <div className="flex items-center justify-center space-x-2 mb-6">
+            <span className="text-2xl sm:text-3xl" style={{ color: 'hsl(214 100% 60%)' }}>🚀</span>
+            <span className="text-xl sm:text-2xl font-bold" style={{ color: 'hsl(220 30% 15%)' }}>CV-Pro</span>
           </div>
         </header>
 
@@ -238,7 +233,7 @@ const CVPro = () => {
                 backgroundColor: 'hsl(220 20% 95%)', 
                 color: 'hsl(214 100% 60%)' 
               }}>
-                <span className="material-icons mr-2 text-sm sm:text-base">spark</span>
+                <span className="mr-2 text-sm sm:text-base">✨</span>
                 AI-Powered Analysis
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight" style={{ color: 'hsl(220 30% 15%)' }}>
@@ -249,21 +244,7 @@ const CVPro = () => {
               <p className="text-base sm:text-lg px-4 sm:px-0" style={{ color: 'hsl(220 20% 45%)' }}>
                 Get instant feedback on your CV. Our AI analyzes your resume for key strengths, weaknesses, and areas for improvement. In today's competitive job market, a professionally enhanced CV is essential to stand out among hundreds of applications and pass ATS screening systems.
               </p>
-            <div className="flex flex-wrap gap-4 pt-4 justify-center lg:justify-start">
-              <Button 
-                variant="outline"
-                onClick={() => navigate('/flowforgeai')}
-                className="font-semibold px-6 sm:px-8 py-3 rounded-lg transition-all"
-                style={{ 
-                  backgroundColor: 'hsl(0 0% 100%)', 
-                  color: 'hsl(220 30% 15%)', 
-                  borderColor: 'hsl(220 30% 85%)'
-                }}
-              >
-                Learn More
-              </Button>
             </div>
-          </div>
 
           {/* CV Upload Form */}
           <div className="p-4 sm:p-6 rounded-2xl mx-4 sm:mx-0" style={{ 
