@@ -373,24 +373,37 @@ const CVPro = () => {
           <div className="max-w-6xl mx-auto">
             {/* Score Display - Restructured Layout */}
             <div className="grid lg:grid-cols-2 gap-6 mb-12 animate-fade-in">
-              {/* Left Section: Why Your CV Won't Get Picked */}
+              {/* Left Section: Why You're Missing Job Opportunities */}
               <Card className="bg-white p-6 rounded-xl shadow-md">
                 <div className="space-y-4">
                   <h3 className="text-2xl font-bold" style={{ color: 'hsl(0, 80%, 60%)' }}>
-                    Why Your CV Won't Get Picked
+                    Why You're Missing Job Opportunities
                   </h3>
                   <div className="space-y-3">
-                    {analysis.improvements.slice(0, 3).map((improvement, index) => {
-                      const improvementText = typeof improvement === 'string' ? improvement : improvement.area;
-                      return (
-                        <div key={index} className="flex items-start gap-3">
-                          <AlertTriangle className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: 'hsl(0, 80%, 60%)' }} />
-                          <p className="text-sm text-gray-700 leading-relaxed">
-                            {improvementText.length > 120 ? `${improvementText.substring(0, 120)}...` : improvementText}
-                          </p>
-                        </div>
-                      );
-                    })}
+                    <div className="flex items-start gap-3">
+                      <AlertTriangle className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: 'hsl(0, 80%, 60%)' }} />
+                      <p className="text-sm text-gray-700 leading-relaxed">
+                        ATS not optimized – your CV may not pass through screening bots
+                      </p>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <AlertTriangle className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: 'hsl(0, 80%, 60%)' }} />
+                      <p className="text-sm text-gray-700 leading-relaxed">
+                        Vague content – lacks quantified achievements and clear metrics
+                      </p>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <AlertTriangle className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: 'hsl(0, 80%, 60%)' }} />
+                      <p className="text-sm text-gray-700 leading-relaxed">
+                        Poor structure – missing key sections or cluttered layout
+                      </p>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <AlertTriangle className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: 'hsl(0, 80%, 60%)' }} />
+                      <p className="text-sm text-gray-700 leading-relaxed">
+                        Weak summary – no strong opening pitch to recruiters
+                      </p>
+                    </div>
                   </div>
                 </div>
               </Card>
