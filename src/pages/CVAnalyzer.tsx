@@ -238,7 +238,7 @@ const CVPro = () => {
                 <span style={{
               color: 'hsl(214 100% 60%)'
             }}> CV Analyzer</span>
-                and Enhancer
+                {" "}and Enhancer
               </h1>
               <p className="text-base sm:text-lg px-4 sm:px-0" style={{
             color: 'hsl(220 20% 45%)'
