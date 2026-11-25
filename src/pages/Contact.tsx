@@ -1,5 +1,7 @@
 import Navigation from '@/components/Navigation';
-import { Mail, Phone, MapPin, Send, MessageSquare, Briefcase } from 'lucide-react';
+import { Mail, MapPin, Send, MessageSquare, Briefcase, Linkedin } from 'lucide-react';
+import Footer from '@/components/Footer';
+import { LINKEDIN_URL } from '@/components/Navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useState } from 'react';
@@ -22,19 +24,21 @@ const Contact = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log('Form submitted:', formData);
+    // Opens the visitor's email app with the message pre-filled
+    const subject = `[${formData.inquiryType}] ${formData.subject}`;
+    const body = `${formData.message}\n\n${formData.name}\n${formData.email}`;
+    window.location.href = `mailto:snj.khan@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
       
-      <div className="pt-24 pb-16">
+      <div className="pt-32 pb-20">
         <div className="max-w-6xl mx-auto px-6">
           {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
+            <h1 className="text-5xl font-medium mb-4 text-foreground">
               Let's Connect
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -55,17 +59,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="font-medium text-foreground">Email</p>
-                    <p className="text-muted-foreground">snj.khan@gmail.com</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center">
-                    <Phone className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-foreground">Phone</p>
-                    <p className="text-muted-foreground">0532759478</p>
+                    <a href="mailto:snj.khan@gmail.com" className="text-muted-foreground hover:text-foreground">snj.khan@gmail.com</a>
                   </div>
                 </div>
                 
@@ -79,6 +73,10 @@ const Contact = () => {
                   </div>
                 </div>
               </div>
+
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="mb-8 inline-flex items-center gap-2 rounded-full bg-foreground text-background px-5 py-2.5 text-sm font-medium hover:bg-primary transition-colors">
+                <Linkedin className="w-4 h-4" /> Connect on LinkedIn
+              </a>
 
               {/* Service Cards */}
               <div className="space-y-4">
@@ -100,7 +98,7 @@ const Contact = () => {
                   <CardHeader className="pb-3">
                     <div className="flex items-center space-x-3">
                       <MessageSquare className="w-5 h-5 text-accent" />
-                      <CardTitle className="text-lg">Consulting & Training</CardTitle>
+                      <CardTitle className="text-lg">Advisory</CardTitle>
                     </div>
                   </CardHeader>
                   <CardContent>
@@ -118,7 +116,7 @@ const Contact = () => {
                 <CardHeader>
                   <CardTitle className="text-2xl">Send a Message</CardTitle>
                   <CardDescription>
-                    Fill out the form below and I'll get back to you within 24 hours.
+                    This opens your email app with the message ready to send.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -171,8 +169,7 @@ const Contact = () => {
                         <option value="general">General Inquiry</option>
                         <option value="employment">Employment Opportunity</option>
                         <option value="consulting">Consulting Services</option>
-                        <option value="training">Training & Workshops</option>
-                        <option value="collaboration">Collaboration</option>
+                                                <option value="collaboration">Collaboration</option>
                       </select>
                     </div>
 
@@ -211,17 +208,10 @@ const Contact = () => {
                     <div className="flex flex-col sm:flex-row gap-4">
                       <Button 
                         type="submit" 
-                        className="flex-1 bg-gradient-primary hover:opacity-90 transition-opacity"
+                        className="flex-1 bg-primary rounded-full hover:opacity-90 transition-opacity"
                       >
                         <Send className="w-4 h-4 mr-2" />
                         Send Message
-                      </Button>
-                      <Button 
-                        type="button" 
-                        variant="outline" 
-                        className="flex-1 border-primary/30 hover:border-primary"
-                      >
-                        Schedule a Call
                       </Button>
                     </div>
                   </form>
@@ -239,6 +229,7 @@ const Contact = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import Navigation from '@/components/Navigation';
-import { Download, Calendar, MapPin, Mail, Phone } from 'lucide-react';
+import { Download, Calendar, MapPin, Mail } from 'lucide-react';
+import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 
 const Resume = () => {
@@ -10,27 +11,27 @@ const Resume = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       
-      <div className="pt-24 pb-16">
+      <div className="pt-32 pb-20">
         <div className="max-w-4xl mx-auto px-6">
           {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold mb-2 bg-gradient-primary bg-clip-text text-transparent">
+            <h1 className="text-5xl font-medium mb-3 text-foreground">
               Sanjay Khan
             </h1>
             <p className="text-xl text-muted-foreground mb-4">
-              Product Manager / Insurance Technology Consultant
+              Insurance Product Manager
             </p>
             <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-6 text-muted-foreground">
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4" />
-                <span>snj.khan@gmail.com</span>
+                <a href="mailto:snj.khan@gmail.com" className="hover:text-foreground">snj.khan@gmail.com</a>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4" />
-                <span>0532759478</span>
+                <MapPin className="w-4 h-4" />
+                <span>Riyadh, Saudi Arabia</span>
               </div>
             </div>
-            <Button className="bg-gradient-primary hover:opacity-90" onClick={handleDownloadPDF}>
+            <Button className="bg-primary hover:opacity-90 rounded-full print:hidden" onClick={handleDownloadPDF}>
               <Download className="w-4 h-4 mr-2" />
               Download PDF
             </Button>
@@ -38,7 +39,7 @@ const Resume = () => {
 
           {/* Summary Section */}
           <section className="mb-12">
-            <h2 className="text-3xl font-bold mb-6 text-foreground">Professional Summary</h2>
+            <h2 className="text-3xl font-medium mb-6 text-foreground">Professional Summary</h2>
             <div className="bg-card p-6 rounded-lg border border-border shadow-elegant">
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Accomplished Insurance Product Manager with over 10 years of experience in the General Insurance domain, with deep specialization in Motor Insurance and exposure to multiple lines of business including Health, Travel, Cyber, and Medical Malpractice. Extensive expertise in product lifecycle management, business process modeling, digital transformation, and system integration across complex insurance ecosystems.
@@ -55,7 +56,7 @@ const Resume = () => {
 
           {/* Experience Section */}
           <section className="mb-12">
-            <h2 className="text-3xl font-bold mb-8 text-foreground">Professional Experience</h2>
+            <h2 className="text-3xl font-medium mb-8 text-foreground">Professional Experience</h2>
             
             <div className="space-y-8">
               {/* Current Role */}
@@ -63,7 +64,7 @@ const Resume = () => {
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
                   <div>
                     <h3 className="text-xl font-semibold text-foreground">Product Manager - Motor</h3>
-                    <p className="text-primary font-medium">Alrajhi Takaful Insurance</p>
+                    <p className="text-primary font-medium">Al Rajhi Takaful</p>
                   </div>
                   <div className="flex items-center text-muted-foreground text-sm mt-2 md:mt-0">
                     <Calendar className="w-4 h-4 mr-1" />
@@ -128,7 +129,7 @@ const Resume = () => {
 
           {/* Skills Section */}
           <section className="mb-12">
-            <h2 className="text-3xl font-bold mb-8 text-foreground">Technical Skills</h2>
+            <h2 className="text-3xl font-medium mb-8 text-foreground">Technical Skills</h2>
             
             <div className="grid md:grid-cols-2 gap-8">
               <div>
@@ -190,7 +191,7 @@ const Resume = () => {
 
           {/* Education Section */}
           <section className="mb-12">
-            <h2 className="text-3xl font-bold mb-8 text-foreground">Education</h2>
+            <h2 className="text-3xl font-medium mb-8 text-foreground">Education</h2>
             
             <div className="bg-card p-6 rounded-lg border border-border shadow-elegant">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between">
@@ -208,7 +209,7 @@ const Resume = () => {
 
           {/* Certifications */}
           <section>
-            <h2 className="text-3xl font-bold mb-8 text-foreground">Certifications</h2>
+            <h2 className="text-3xl font-medium mb-8 text-foreground">Certifications</h2>
             
             <div className="grid md:grid-cols-2 gap-4">
               {[
@@ -228,6 +229,7 @@ const Resume = () => {
           </section>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };
