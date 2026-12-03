@@ -297,8 +297,8 @@ const Story = () => {
                     Ten years, nine chapters. Scroll down!
                   </p>
                 </div>
-                <div className="relative border-t-4 md:border-t-0 md:border-l-4 border-black min-h-[320px]">
-                  <img src={profileImage} alt="Sanjay Khan" className="comic-photo absolute inset-0 w-full h-full object-cover object-top" />
+                <div className="relative border-t-4 md:border-t-0 md:border-l-4 border-black h-[min(calc(100vw-48px),560px)] md:h-auto md:min-h-[320px]">
+                  <img src={profileImage} alt="Sanjay Khan" className="comic-photo absolute inset-0 w-full h-full object-cover object-[center_30%]" />
                   <div className="comic-bubble absolute top-5 left-5 max-w-[70%]">Hi, I'm Sanjay!</div>
                   <span className="comic-sfx absolute bottom-5 right-5 text-4xl">10+ YRS!</span>
                 </div>
