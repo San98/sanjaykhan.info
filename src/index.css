@@ -241,3 +241,56 @@ All colors MUST be HSL.
   }
   .comic-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
 }
+
+/* ---------- Horizontal comic timeline (/story) ---------- */
+@layer components {
+  .hz-story { position: relative; }
+  .hz-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; padding-top: 64px; }
+  .hz-rail { position: relative; height: 110px; flex: 0 0 auto; margin: 0 6vw; }
+  .hz-line { position: absolute; left: 0; right: 0; top: 54px; height: 8px; background: #000; border-radius: 4px; }
+  .hz-fill { position: absolute; left: 0; top: 56px; height: 4px; background: #facc15; border-radius: 2px; transition: width .1s linear; }
+  .hz-dot { position: absolute; top: 30px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; background: none; border: 0; cursor: pointer; }
+  .hz-ball { width: 52px; height: 52px; border: 4px solid #000; border-radius: 9999px; background: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Bangers', Impact, sans-serif; font-size: 16px; color: #000; box-shadow: 3px 3px 0 #000; transition: transform .35s cubic-bezier(.175,.885,.32,1.6), background .3s; }
+  .hz-lbl { font-family: 'Comic Neue', sans-serif; font-weight: 700; font-size: 12px; color: #000; white-space: nowrap; opacity: 0; transition: opacity .3s; }
+  .hz-dot.is-done .hz-ball { background: #facc15; }
+  .hz-dot.is-active .hz-ball { background: #facc15; transform: scale(1.3) rotate(-6deg); }
+  .hz-dot.is-active .hz-lbl { opacity: 1; }
+
+  .hz-track { flex: 1; display: flex; align-items: center; gap: 6vw; padding: 0 6vw; will-change: transform; }
+  .hz-chapter { position: relative; flex: 0 0 min(760px, 84vw); display: grid; grid-template-columns: 1fr 1.1fr; min-height: min(380px, 58vh);
+    transform: scale(.86) rotate(var(--tilt)); opacity: .45; filter: saturate(.4);
+    transition: transform .6s cubic-bezier(.175,.885,.32,1.3), opacity .5s, filter .5s; }
+  .hz-chapter.is-active { transform: none; opacity: 1; filter: none; }
+  .hz-art { position: relative; border-right: 4px solid #000; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .hz-art svg { transition: transform .7s cubic-bezier(.175,.885,.32,1.5); }
+  .hz-chapter:not(.is-active) .hz-art svg { transform: translateY(16px) scale(.85); }
+  .hz-sfx { position: absolute; top: 14px; right: 14px; transform: scale(0) rotate(-30deg); transition: transform .45s cubic-bezier(.175,.885,.32,1.8) .25s; }
+  .hz-chapter.is-active .hz-sfx { transform: scale(1) rotate(-8deg); }
+  .hz-copy { position: relative; padding: 26px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .hz-bubble { transform: scale(0); transform-origin: 20px 100%; transition: transform .4s cubic-bezier(.175,.885,.32,1.6) .45s; margin-top: 6px; }
+  .hz-chapter.is-active .hz-bubble { transform: scale(1); }
+
+  .hz-controls { position: absolute; bottom: 24px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 14px; }
+  .hz-controls button { width: 52px; height: 52px; border: 3px solid #000; border-radius: 9999px; background: #fff; color: #000; box-shadow: 3px 3px 0 #000; display: flex; align-items: center; justify-content: center; }
+  .hz-controls button:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 #000; }
+
+  @media (max-width: 767px) {
+    .hz-story { height: auto !important; }
+    .hz-sticky { position: relative; height: auto; padding-top: 8px; padding-bottom: 96px; overflow: visible; }
+    .hz-rail { margin: 0 26px; height: 80px; }
+    .hz-line { top: 30px; height: 6px; }
+    .hz-fill { top: 31px; }
+    .hz-dot { top: 20px; }
+    .hz-ball { width: 26px; height: 26px; font-size: 0; border-width: 3px; box-shadow: 2px 2px 0 #000; }
+    .hz-dot.is-active .hz-ball { transform: scale(1.25); }
+    .hz-lbl { font-size: 13px; }
+    .hz-track { overflow-x: auto; scroll-snap-type: x mandatory; transform: none !important; padding: 20px 8vw 30px; gap: 5vw; scrollbar-width: none; }
+    .hz-track::-webkit-scrollbar { display: none; }
+    .hz-chapter { scroll-snap-align: center; grid-template-columns: 1fr; flex-basis: 84vw; }
+    .hz-art { border-right: 0; border-bottom: 4px solid #000; height: 180px; }
+    .hz-controls { bottom: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hz-chapter, .hz-art svg, .hz-sfx, .hz-bubble, .hz-ball { transition: none !important; }
+  }
+}
