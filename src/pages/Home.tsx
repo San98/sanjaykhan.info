@@ -5,13 +5,6 @@ import Footer from '@/components/Footer';
 
 const profileImage = '/sanjay-khan.jpg';
 
-const stats = [
-  { value: '10+', label: 'years in general insurance' },
-  { value: '45%', label: 'fewer false positives in claims fraud detection' },
-  { value: '5', label: 'lines of business: Motor, Health, Travel, Cyber, Med-Mal' },
-  { value: '24', label: 'lines of business on the Reliance General rating engine I modelled' },
-];
-
 const highlights = [
   {
     icon: ShieldCheck,
@@ -118,18 +111,6 @@ const Home = () => {
           </div>
         </div>
       </header>
-
-      {/* Stats */}
-      <section className="border-y border-border bg-card">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 grid grid-cols-2 lg:grid-cols-4 gap-8">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <div className="font-display text-4xl sm:text-5xl text-primary mb-2">{s.value}</div>
-              <div className="text-sm text-muted-foreground leading-snug">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* Highlights */}
       <section className="py-24">
