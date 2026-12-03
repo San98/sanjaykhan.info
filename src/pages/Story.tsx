@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Navigation, { LINKEDIN_URL } from '@/components/Navigation';
@@ -276,37 +277,176 @@ const Reveal = ({ children, delay = 0 }: { children: ReactNode; delay?: number }
   );
 };
 
-/* ---------- Panel ---------- */
+/* ---------- Horizontal panel ---------- */
 
-const Panel = ({ c, index }: { c: Chapter; index: number }) => {
-  const tilt = index % 2 === 0 ? 'lg:-rotate-[0.6deg]' : 'lg:rotate-[0.6deg]';
-  return (
-    <article className={`comic-panel relative ${tilt}`} style={{ background: c.color }}>
-      <div className="halftone absolute inset-0 pointer-events-none" />
-      <div className="relative grid sm:grid-cols-[1fr_1.1fr] gap-0">
-        <div className="relative h-48 sm:h-auto sm:min-h-[260px] border-b-4 sm:border-b-0 sm:border-r-4 border-black p-6 flex items-center justify-center">
-          <div className="w-full max-w-[220px] aspect-[200/140]">{c.art}</div>
-          {c.sfx && <span className="comic-sfx absolute top-3 right-3">{c.sfx}</span>}
+const HPanel = ({ c, index, active, end }: { c: Chapter; index: number; active: boolean; end?: boolean }) => (
+  <article
+    className={`hz-chapter comic-panel ${active ? 'is-active' : ''} ${end ? 'hz-end' : ''}`}
+    style={{ background: end ? '#0f172a' : c.color, ['--tilt' as string]: index % 2 === 0 ? '-1.2deg' : '1.2deg' }}
+    aria-current={active ? 'step' : undefined}
+  >
+    <div className={`halftone absolute inset-0 pointer-events-none ${end ? 'opacity-25' : ''}`} />
+    <div className="hz-art" style={end ? { background: '#38bdf8' } : undefined}>
+      <div className="w-full max-w-[240px] aspect-[200/140]">{c.art}</div>
+      {c.sfx && <span className="comic-sfx hz-sfx">{c.sfx}</span>}
+    </div>
+    <div className="hz-copy">
+      <div className="comic-caption self-start">{c.chapter}{/^\d/.test(c.year) ? ` · ${c.year}` : ''}</div>
+      <h3 className={`comic-title text-3xl sm:text-[2.6rem] leading-[0.95] ${end ? '!text-[#facc15]' : ''}`}>{c.title}</h3>
+      <p className={`comic-body text-[15px] leading-relaxed ${end ? 'text-white/85' : 'text-black/85'}`}>{c.caption}</p>
+      {c.bubble && <div className="comic-bubble hz-bubble self-start">{c.bubble}</div>}
+      {end && (
+        <div className="flex flex-wrap gap-3 mt-1">
+          <Link to="/contact" className="comic-btn bg-[#facc15] text-black">Get in touch <ArrowRight className="w-4 h-4" /></Link>
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="comic-btn bg-white text-black">LinkedIn</a>
         </div>
-        <div className="p-5 sm:p-6 flex flex-col">
-          <div className="comic-caption self-start mb-4">{c.chapter} · {c.year}</div>
-          <h3 className="comic-title text-3xl sm:text-4xl mb-3">{c.title}</h3>
-          <p className="comic-body text-[15px] leading-relaxed text-black/85">{c.caption}</p>
-          {c.bubble && (
-            <div className="comic-bubble mt-5 self-start">{c.bubble}</div>
-          )}
+      )}
+    </div>
+  </article>
+);
+
+const endChapter: Chapter = {
+  year: 'Next',
+  chapter: `Chapter ${chapters.length + 1} · Next`,
+  title: 'To be continued…',
+  caption: 'The next chapter: leading product and digital insurance in Saudi Arabia. Want to be in it? Let\'s talk.',
+  color: '#0f172a',
+  art: <Mountain />,
+};
+const allChapters = [...chapters, endChapter];
+const shortLabel = (c: Chapter) => c.year === 'Next' ? 'What\'s next' : c.title.replace(/^(The|A|Out with the|One|Everywhere|Building with|Rebuilding the|Master of the|Enter) /i, '').split(' ')[0].replace(/^./, (ch) => ch.toUpperCase());
+
+/* ---------- Horizontal timeline ---------- */
+
+const HorizontalStory = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const n = allChapters.length;
+
+  const isMobile = () => window.matchMedia('(max-width: 767px)').matches;
+  const panels = () => Array.from(trackRef.current?.children ?? []) as HTMLElement[];
+  const centerX = (k: number) => {
+    const el = panels()[k];
+    return el ? el.offsetLeft + el.offsetWidth / 2 - window.innerWidth / 2 : 0;
+  };
+
+  const onScroll = useCallback(() => {
+    const section = sectionRef.current, track = trackRef.current;
+    if (!section || !track || isMobile()) return;
+    const start = section.offsetTop;
+    const dist = section.offsetHeight - window.innerHeight;
+    const p = Math.max(0, Math.min(1, (window.scrollY - start) / Math.max(1, dist)));
+    const f = p * (n - 1), k = Math.min(n - 2, Math.floor(f)), t = f - k;
+    const x = centerX(k) + (centerX(k + 1) - centerX(k)) * t;
+    track.style.transform = `translateX(${-x}px)`;
+    setProgress(p);
+    setActive(Math.round(f));
+  }, [n]);
+
+  const layout = useCallback(() => {
+    const section = sectionRef.current, track = trackRef.current;
+    if (!section || !track) return;
+    if (isMobile()) {
+      section.style.height = 'auto';
+      track.style.transform = '';
+      return;
+    }
+    section.style.height = `${window.innerHeight + (centerX(n - 1) - centerX(0))}px`;
+    onScroll();
+  }, [n, onScroll]);
+
+  const onSwipe = () => {
+    const track = trackRef.current;
+    if (!track || !isMobile()) return;
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, bd = Infinity;
+    panels().forEach((el, i) => {
+      const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid);
+      if (d < bd) { bd = d; best = i; }
+    });
+    setActive(best);
+    setProgress(best / (n - 1));
+  };
+
+  const go = (i: number) => {
+    i = Math.max(0, Math.min(n - 1, i));
+    if (isMobile()) {
+      panels()[i]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      return;
+    }
+    const section = sectionRef.current;
+    if (!section) return;
+    const dist = section.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: section.offsetTop + dist * (i / (n - 1)) + 1, behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    layout();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', layout);
+    document.fonts?.ready.then(layout);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', layout);
+    };
+  }, [layout, onScroll]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const s = sectionRef.current;
+      if (!s) return;
+      const r = s.getBoundingClientRect();
+      if (r.top > window.innerHeight || r.bottom < 0) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  return (
+    <section ref={sectionRef} className="hz-story" aria-label="Career timeline">
+      <div className="hz-sticky">
+        <div className="hz-rail">
+          <div className="hz-line" />
+          <div className="hz-fill" style={{ width: `${progress * 100}%` }} />
+          {allChapters.map((c, i) => (
+            <button
+              key={c.title}
+              className={`hz-dot ${i === active ? 'is-active' : ''} ${i < active ? 'is-done' : ''}`}
+              style={{ left: `${(i / (n - 1)) * 100}%` }}
+              onClick={() => go(i)}
+              aria-label={`${c.chapter}: ${c.title}`}
+            >
+              <span className="hz-ball">{/^\d/.test(c.year) ? c.year : c.year === 'Next' ? 'NEXT' : '★'}</span>
+              <span className="hz-lbl">{/^\d/.test(c.year) ? `${c.year} · ` : ''}{shortLabel(c)}</span>
+            </button>
+          ))}
+        </div>
+
+        <div ref={trackRef} className="hz-track" onScroll={onSwipe}>
+          {allChapters.map((c, i) => (
+            <HPanel key={c.title} c={c} index={i} active={i === active} end={i === n - 1} />
+          ))}
+        </div>
+
+        <div className="hz-controls">
+          <button onClick={() => go(active - 1)} aria-label="Previous chapter"><ArrowLeft className="w-5 h-5" /></button>
+          <span className="comic-title text-xl min-w-[70px] text-center">{active + 1} / {n}</span>
+          <button onClick={() => go(active + 1)} aria-label="Next chapter"><ArrowRight className="w-5 h-5" /></button>
         </div>
       </div>
-    </article>
+    </section>
   );
 };
 
 /* ---------- Page ---------- */
 
-const Story = () => {
-  return (
-    <div className="min-h-screen bg-[#fffaf0]">
-      <Navigation />
+const Story = () => (
+  <div className="min-h-screen bg-[#fffaf0]">
+    <Navigation />
 
       {/* Cover */}
       <header className="pt-28 pb-14 sm:pt-32">
@@ -322,7 +462,7 @@ const Story = () => {
                   </h1>
                   <p className="comic-body text-lg text-black/85 max-w-md">
                     From civil engineering in India to building motor insurance products in Riyadh.
-                    Ten years, ten chapters. Scroll down!
+                    Ten years, ten chapters. Scroll down to travel through the timeline →
                   </p>
                 </div>
                 <div className="relative border-t-4 md:border-t-0 md:border-l-4 border-black h-[min(calc(100vw-48px),560px)] md:h-auto md:min-h-[320px]">
@@ -336,63 +476,14 @@ const Story = () => {
         </div>
       </header>
 
-      {/* Timeline */}
-      <main className="pb-16">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 relative">
-          <div className="absolute left-[38px] sm:left-[46px] top-0 bottom-0 w-1.5 bg-black rounded-full hidden md:block" aria-hidden="true" />
-          <ol className="space-y-10 sm:space-y-12">
-            {chapters.map((c, i) => (
-              <li key={c.title} className="md:pl-24 relative">
-                <div className="hidden md:flex absolute left-0 top-6 w-[82px] sm:w-[98px] justify-center" aria-hidden="true">
-                  <span className="comic-year">{c.year === 'Mission' || c.year === 'After hours' ? '★' : c.year}</span>
-                </div>
-                <Reveal delay={60}>
-                  <Panel c={c} index={i} />
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </main>
+      <HorizontalStory />
 
-      {/* To be continued */}
-      <section className="pb-24">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8">
-          <Reveal>
-            <div className="comic-panel relative bg-[#0f172a] text-white overflow-hidden">
-              <div className="halftone halftone-light absolute inset-0 pointer-events-none" />
-              <div className="relative grid md:grid-cols-[1fr_1.3fr] items-center">
-                <div className="h-48 md:h-full p-6 bg-[#38bdf8] border-b-4 md:border-b-0 md:border-r-4 border-black flex items-center justify-center">
-                  <div className="w-full max-w-[220px] aspect-[200/140]"><Mountain /></div>
-                </div>
-                <div className="p-7 sm:p-10">
-                  <div className="comic-caption self-start mb-4 inline-block">Chapter 11 · Next</div>
-                  <h2 className="comic-title text-4xl sm:text-5xl text-[#facc15] mb-4">To be continued…</h2>
-                  <p className="comic-body text-lg text-white/85 mb-7">
-                    The next chapter: leading product and digital insurance in Saudi Arabia.
-                    Want to be in it? Let's talk.
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <Link to="/contact" className="comic-btn bg-[#facc15] text-black">
-                      Get in touch <ArrowRight className="w-4 h-4" />
-                    </Link>
-                    <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="comic-btn bg-white text-black">
-                      LinkedIn
-                    </a>
-                    <Link to="/resume" className="comic-btn bg-white text-black">
-                      Plain-text resume
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
+      <section className="py-16 text-center">
+        <Link to="/resume" className="comic-btn bg-white text-black">Prefer plain text? Read the resume</Link>
       </section>
 
       <Footer />
-    </div>
-  );
-};
+  </div>
+);
 
 export default Story;
