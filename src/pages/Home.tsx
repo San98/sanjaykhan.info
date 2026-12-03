@@ -20,7 +20,7 @@ const highlights = [
   },
   {
     icon: Network,
-    title: 'Core system migration',
+    title: 'Core system modernization',
     body: 'Took Motor from a legacy core system to a new Policy Administration System, from proof of concept through go-live.',
   },
   {
@@ -51,6 +51,8 @@ const experience = [
 ];
 
 const expertise = [
+  'Core system modernization',
+  'Digital transformation',
   'Insurance product lifecycle',
   'Pricing & underwriting systems',
   'Claims & fraud analytics',
@@ -78,9 +80,11 @@ const Home = () => {
               I build insurance products that work, from pricing engine to customer channel.
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-10">
-              I'm Sanjay Khan, a product manager with 10+ years in general insurance. I lead motor products at
-              Al Rajhi Takaful in Riyadh, where I've delivered AI fraud detection, a core system migration and
-              multi-channel rating integrations.
+              I'm Sanjay Khan, a product manager with 10+ years in general insurance, focused on
+              <strong className="text-foreground font-medium"> core system modernization</strong> and
+              <strong className="text-foreground font-medium"> digital transformation</strong>. I lead motor products
+              at Al Rajhi Takaful in Riyadh, where I've moved Motor onto a new policy administration system,
+              digitised sales and claims journeys, and delivered AI fraud detection.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
