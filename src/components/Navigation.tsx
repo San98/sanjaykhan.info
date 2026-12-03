@@ -6,6 +6,7 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/sanjay-khan-a90363104';
 
 const navItems = [
   { label: 'Home', path: '/' },
+  { label: 'My Story', path: '/story' },
   { label: 'Resume', path: '/resume' },
   { label: 'Projects', path: '/projects' },
   { label: 'Contact', path: '/contact' },

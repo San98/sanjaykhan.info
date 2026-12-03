@@ -166,9 +166,14 @@ const Home = () => {
                 </li>
               ))}
             </ol>
-            <Link to="/resume" className="mt-10 inline-flex items-center gap-2 text-primary font-medium hover:gap-3 transition-all">
-              Full resume <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="mt-10 flex flex-wrap gap-6">
+              <Link to="/story" className="inline-flex items-center gap-2 text-primary font-medium hover:gap-3 transition-all">
+                Read it as a comic <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link to="/resume" className="inline-flex items-center gap-2 text-muted-foreground font-medium hover:text-foreground hover:gap-3 transition-all">
+                Full resume <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
 
           <div>
