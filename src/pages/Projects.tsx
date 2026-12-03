@@ -1,5 +1,7 @@
 import Navigation from '@/components/Navigation';
-import { ExternalLink, Play, Settings, Calendar } from 'lucide-react';
+import { ExternalLink, Play, Settings } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -40,36 +42,22 @@ const Projects = () => {
     }
   ];
 
-  const categories = ['All', 'Insurance', 'HR Automation'];
 
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
       
-      <div className="pt-24 pb-16">
+      <div className="pt-32 pb-20">
         <div className="max-w-7xl mx-auto px-6">
           {/* Header */}
           <div className="text-center mb-12">
-            <h1 className="text-4xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
-              N8N/Automation Samples
+            <h1 className="text-5xl font-medium mb-4 text-foreground">
+              AI Automation Projects
             </h1>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
               Advanced workflow automation solutions designed for insurance and business process optimization. 
-              These samples demonstrate practical applications of N8N for complex business scenarios.
+              These samples show practical applications of n8n for complex business scenarios.
             </p>
-          </div>
-
-          {/* Filter Tabs */}
-          <div className="flex flex-wrap justify-center gap-2 mb-12">
-            {categories.map((category) => (
-              <Button
-                key={category}
-                variant={category === 'All' ? 'default' : 'outline'}
-                className={category === 'All' ? 'bg-gradient-primary' : 'border-primary/30 hover:border-primary'}
-              >
-                {category}
-              </Button>
-            ))}
           </div>
 
           {/* Automation Workflows Grid */}
@@ -137,16 +125,6 @@ const Projects = () => {
                     </div>
                   </div>
                   
-                  <div className="flex gap-2">
-                    <Button size="sm" variant="outline" className="flex-1 border-primary/30 hover:border-primary">
-                      <Play className="w-3 h-3 mr-1" />
-                      View Workflow
-                    </Button>
-                    <Button size="sm" className="flex-1 bg-gradient-primary hover:opacity-90">
-                      <ExternalLink className="w-3 h-3 mr-1" />
-                      Demo
-                    </Button>
-                  </div>
                 </CardContent>
               </Card>
             ))}
@@ -192,12 +170,13 @@ const Projects = () => {
               I specialize in creating tailored automation workflows for insurance and business processes. 
               Let's discuss how automation can transform your operations.
             </p>
-            <Button className="bg-gradient-primary hover:opacity-90">
-              Get In Touch
+            <Button asChild className="bg-primary rounded-full hover:opacity-90">
+              <Link to="/contact">Get In Touch</Link>
             </Button>
           </div>
         </div>
       </div>
+      <Footer />
     </div>
   );
 };

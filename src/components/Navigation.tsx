@@ -1,52 +1,85 @@
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, User, FileText, Code, BookOpen, Mail } from 'lucide-react';
+import { Menu, X, Linkedin } from 'lucide-react';
+
+const LINKEDIN_URL = 'https://www.linkedin.com/in/sanjay-khan-a90363104';
+
+const navItems = [
+  { label: 'Home', path: '/' },
+  { label: 'My Story', path: '/story' },
+  { label: 'Resume', path: '/resume' },
+  { label: 'Projects', path: '/projects' },
+  { label: 'Contact', path: '/contact' },
+];
 
 const Navigation = () => {
   const location = useLocation();
-  
-  const navItems = [
-    { icon: Home, label: 'Home', path: '/' },
-    { icon: User, label: 'About', path: '/about' },
-    { icon: FileText, label: 'Resume', path: '/resume' },
-    { icon: Code, label: 'Projects', path: '/projects' },
-    { icon: BookOpen, label: 'Blog', path: '/blog' },
-    { icon: Mail, label: 'Contact', path: '/contact' },
-  ];
+  const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-lg border-b border-border">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
-        <div className="flex items-center justify-between">
-          <Link 
-            to="/" 
-            className="text-lg sm:text-xl font-bold bg-gradient-primary bg-clip-text text-transparent"
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/85 backdrop-blur-lg border-b border-border print:hidden">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+        <Link to="/" className="font-display text-xl font-semibold text-foreground tracking-tight">
+          Sanjay Khan
+        </Link>
+
+        <div className="hidden md:flex items-center gap-8">
+          {navItems.map((item) => {
+            const isActive = location.pathname === item.path;
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`text-sm font-medium transition-colors ${
+                  isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium hover:bg-primary transition-colors"
           >
-            Sanjay Khan
-          </Link>
-          
-          <div className="flex items-center space-x-4 sm:space-x-8">
-            {navItems.map((item) => {
-              const isActive = location.pathname === item.path;
-              return (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className={`flex items-center space-x-1 sm:space-x-2 transition-all duration-300 ${
-                    isActive 
-                      ? 'text-accent' 
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                >
-                  <item.icon size={16} className="sm:w-[18px] sm:h-[18px]" />
-                  <span className="hidden sm:inline text-sm sm:text-base">{item.label}</span>
-                </Link>
-              );
-            })}
-          </div>
+            <Linkedin className="w-4 h-4" />
+            LinkedIn
+          </a>
         </div>
+
+        <button
+          className="md:hidden p-2 -mr-2 text-foreground"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
       </div>
+
+      {open && (
+        <div className="md:hidden border-t border-border bg-background px-5 py-4 space-y-1">
+          {navItems.map((item) => (
+            <Link
+              key={item.path}
+              to={item.path}
+              onClick={() => setOpen(false)}
+              className={`block py-2 text-base ${
+                location.pathname === item.path ? 'text-primary font-medium' : 'text-foreground'
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="block py-2 text-base text-foreground">
+            LinkedIn
+          </a>
+        </div>
+      )}
     </nav>
   );
 };
 
+export { LINKEDIN_URL };
 export default Navigation;
