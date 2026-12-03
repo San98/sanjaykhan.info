@@ -77,7 +77,7 @@ const Home = () => {
               Open to product & InsurTech leadership roles
             </p>
             <h1 className="text-4xl sm:text-6xl font-medium leading-[1.05] text-foreground mb-6">
-              I build insurance products that work, from pricing engine to customer channel.
+              Modernizing insurance, from legacy core to digital customer.
             </h1>
             <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl mb-10">
               I'm Sanjay Khan, a product manager with 10+ years in general insurance, focused on
