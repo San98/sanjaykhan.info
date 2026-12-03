@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, MapPin, Mail, ShieldCheck, Database, Workflow
 import Navigation, { LINKEDIN_URL } from '@/components/Navigation';
 import Footer from '@/components/Footer';
 
-const profileImage = '/lovable-uploads/0a88c07a-ad14-4d27-afdc-c3da2c9b1b30.png';
+const profileImage = '/sanjay-khan.jpg';
 
 const stats = [
   { value: '10+', label: 'years in general insurance' },
