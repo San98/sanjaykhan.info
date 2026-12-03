@@ -68,6 +68,24 @@ const Plane = () => (
   </Ink>
 );
 
+const PricingEngine = () => (
+  <Ink>
+    <rect x="10" y="50" width="50" height="46" fill="#9ca3af" />
+    <path d="M18 62 h34 M18 74 h34 M18 86 h22" />
+    <path d="M20 44 l4 -10 M44 44 l-2 -12" />
+    <text x="14" y="118" fontSize="16" fill="#111" stroke="none" fontFamily="Bangers, Impact, sans-serif">LEGACY</text>
+    <path d="M70 73 h30" strokeWidth={8} />
+    <path d="M94 59 l14 14 l-14 14" strokeWidth={8} />
+    <circle cx="152" cy="68" r="30" fill="#fff" />
+    <circle cx="152" cy="68" r="10" fill="#0d9488" />
+    {[0, 60, 120, 180, 240, 300].map((a) => (
+      <rect key={a} x="146" y="30" width="12" height="12" fill="#111" transform={`rotate(${a} 152 68)`} />
+    ))}
+    <text x="122" y="122" fontSize="16" fill="#111" stroke="none" fontFamily="Bangers, Impact, sans-serif">IFOUNDRY</text>
+    <path d="M186 22 l6 -8 M190 36 l8 -2" />
+  </Ink>
+);
+
 const Migration = () => (
   <Ink>
     <rect x="14" y="40" width="56" height="64" fill="#9ca3af" />
@@ -180,6 +198,16 @@ const chapters: Chapter[] = [
   {
     year: 'Mission',
     chapter: 'Chapter 5',
+    title: 'Rebuilding the pricing engine',
+    caption: 'First big mission in Riyadh, and a critical one: modernizing the legacy pricing engine onto the advanced iFoundry rating platform, the system every motor quote depends on.',
+    bubble: 'Every quote runs through this. No pressure!',
+    sfx: 'VROOM!',
+    color: '#fef08a',
+    art: <PricingEngine />,
+  },
+  {
+    year: 'Mission',
+    chapter: 'Chapter 6',
     title: 'Out with the legacy core',
     caption: 'Takes Motor from a legacy core system to a new Policy Administration System, from proof of concept all the way to go-live.',
     sfx: 'KA-CHUNK!',
@@ -188,7 +216,7 @@ const chapters: Chapter[] = [
   },
   {
     year: 'Mission',
-    chapter: 'Chapter 6',
+    chapter: 'Chapter 7',
     title: 'The fraud hunt',
     caption: 'Replaces the legacy FRISS fraud system with an AI-driven platform. Result: 45% fewer false positives, so genuine customers get through faster.',
     bubble: 'Minus 45% false alarms!',
@@ -198,7 +226,7 @@ const chapters: Chapter[] = [
   },
   {
     year: 'Mission',
-    chapter: 'Chapter 7',
+    chapter: 'Chapter 8',
     title: 'One source of truth',
     caption: 'Leads the enterprise Master Data Management platform, so every line of business and system sees the same, accurate data.',
     color: '#bfdbfe',
@@ -206,7 +234,7 @@ const chapters: Chapter[] = [
   },
   {
     year: 'Mission',
-    chapter: 'Chapter 8',
+    chapter: 'Chapter 9',
     title: 'Everywhere customers are',
     caption: 'Wires iFoundry and FICO Blaze rating into web sales, agent portals, aggregators, bancassurance, leasing partners and government platforms.',
     sfx: 'ZAP!',
@@ -215,7 +243,7 @@ const chapters: Chapter[] = [
   },
   {
     year: 'After hours',
-    chapter: 'Chapter 9',
+    chapter: 'Chapter 10',
     title: 'Building with AI',
     caption: 'Off the clock he builds n8n workflows that put generative AI to work on claims intake, fraud triage and document screening.',
     bubble: 'What if the robot reads the claim form?',
@@ -294,11 +322,11 @@ const Story = () => {
                   </h1>
                   <p className="comic-body text-lg text-black/85 max-w-md">
                     From civil engineering in India to building motor insurance products in Riyadh.
-                    Ten years, nine chapters. Scroll down!
+                    Ten years, ten chapters. Scroll down!
                   </p>
                 </div>
-                <div className="relative border-t-4 md:border-t-0 md:border-l-4 border-black min-h-[320px]">
-                  <img src={profileImage} alt="Sanjay Khan" className="comic-photo absolute inset-0 w-full h-full object-cover object-top" />
+                <div className="relative border-t-4 md:border-t-0 md:border-l-4 border-black h-[min(calc(100vw-48px),560px)] md:h-auto md:min-h-[320px]">
+                  <img src={profileImage} alt="Sanjay Khan" className="comic-photo absolute inset-0 w-full h-full object-cover object-[center_30%]" />
                   <div className="comic-bubble absolute top-5 left-5 max-w-[70%]">Hi, I'm Sanjay!</div>
                   <span className="comic-sfx absolute bottom-5 right-5 text-4xl">10+ YRS!</span>
                 </div>
@@ -338,7 +366,7 @@ const Story = () => {
                   <div className="w-full max-w-[220px] aspect-[200/140]"><Mountain /></div>
                 </div>
                 <div className="p-7 sm:p-10">
-                  <div className="comic-caption self-start mb-4 inline-block">Chapter 10 · Next</div>
+                  <div className="comic-caption self-start mb-4 inline-block">Chapter 11 · Next</div>
                   <h2 className="comic-title text-4xl sm:text-5xl text-[#facc15] mb-4">To be continued…</h2>
                   <p className="comic-body text-lg text-white/85 mb-7">
                     The next chapter: leading product and digital insurance in Saudi Arabia.
