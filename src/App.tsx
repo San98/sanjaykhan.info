@@ -9,6 +9,8 @@ import Story from "./pages/Story";
 import Resume from "./pages/Resume";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import FlowForgeAI from "./pages/FlowForgeAI";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
@@ -28,7 +30,8 @@ const App = () => (
             <Route path="/story" element={<Story />} />
             <Route path="/resume" element={<Resume />} />
             <Route path="/projects" element={<Projects />} />
-            <Route path="/blog" element={<Navigate to="/" replace />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/flowforgeai" element={<FlowForgeAI />} />
             <Route path="/cv-analyzer" element={<Navigate to="/" replace />} />

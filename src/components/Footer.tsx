@@ -8,6 +8,7 @@ const Footer = () => (
       <div className="flex gap-6">
         <Link to="/resume" className="hover:text-foreground">Resume</Link>
         <Link to="/projects" className="hover:text-foreground">Projects</Link>
+        <Link to="/blog" className="hover:text-foreground">Blog</Link>
         <a href="mailto:snj.khan@gmail.com" className="hover:text-foreground">Email</a>
         <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">LinkedIn</a>
       </div>
