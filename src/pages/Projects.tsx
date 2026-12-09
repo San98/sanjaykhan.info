@@ -1,5 +1,5 @@
 import Navigation from '@/components/Navigation';
-import { ExternalLink, Play, Settings } from 'lucide-react';
+import { ArrowRight, ExternalLink, Play, Settings } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -59,6 +59,32 @@ const Projects = () => {
               These samples show practical applications of n8n for complex business scenarios.
             </p>
           </div>
+
+          {/* Featured case study */}
+          <Link
+            to="/projects/fleet-underwriting-agent"
+            className="group mb-16 grid lg:grid-cols-2 gap-0 overflow-hidden rounded-2xl border border-border bg-card hover:border-primary/50 transition-all duration-300"
+          >
+            <img src="/blog/fleet-underwriting-part-1/cover-part1.png" alt="" className="w-full h-full object-cover min-h-[220px]" />
+            <div className="p-6 sm:p-10 flex flex-col justify-center">
+              <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-3">Featured case study · Concept with live prototype</p>
+              <h2 className="text-2xl sm:text-3xl font-medium text-foreground mb-3 group-hover:text-primary transition-colors">
+                AI agents for fleet and leasing underwriting
+              </h2>
+              <p className="text-muted-foreground mb-5">
+                A team of specialist agents that takes the data work off corporate motor underwriters, with written limits, a release gate and a tamper-evident
+                audit trail. Includes an interactive prototype, system design, architecture and technical stack.
+              </p>
+              <div className="flex flex-wrap gap-1 mb-6">
+                {['Agentic AI', 'LangGraph', 'MCP', 'Underwriting', 'Governance'].map((t) => (
+                  <span key={t} className="px-2 py-1 bg-muted text-muted-foreground text-xs rounded">{t}</span>
+                ))}
+              </div>
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-primary">
+                View the case study <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </div>
+          </Link>
 
           {/* Automation Workflows Grid */}
           <div className="grid md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
