@@ -9,6 +9,7 @@ const navItems = [
   { label: 'My Story', path: '/story' },
   { label: 'Resume', path: '/resume' },
   { label: 'Projects', path: '/projects' },
+  { label: 'Blog', path: '/blog' },
   { label: 'Contact', path: '/contact' },
 ];
 
@@ -25,7 +26,7 @@ const Navigation = () => {
 
         <div className="hidden md:flex items-center gap-8">
           {navItems.map((item) => {
-            const isActive = location.pathname === item.path;
+            const isActive = item.path === '/' ? location.pathname === '/' : location.pathname.startsWith(item.path);
             return (
               <Link
                 key={item.path}
